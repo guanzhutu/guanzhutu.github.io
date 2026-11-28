@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,7 +31,7 @@
 }
 </script>
 <script>
-  // Apply saved theme before paint (default: dark)
+  // Apply saved theme before paint (default: light)
   try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,11 +63,8 @@
   .small { font-size: 14px; }
   [data-lang="zh"] .en, [data-lang="en"] .zh { display: none; }
 
-  /* Icons: SVG files used as masks so they follow the current color */
-  .ic {
-    display: inline-block; width: 1em; height: 1em; flex: none; background: currentColor;
-    -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat;
-  }
+  /* Icons: inline SVG sprite (see top of <body>) */
+  .ic { display: inline-block; width: 1em; height: 1em; flex: none; vertical-align: -.125em; }
 
   /* ---------- Header ---------- */
   header {
@@ -92,8 +89,9 @@
     border-radius: 999px; padding: 4px 12px; font-size: 13px; font-family: inherit; margin-left: 6px;
   }
   .langbtn:hover { border-color: var(--accent); }
-  #themeBtn .ic { --i: url(icons/sun.svg); }
-  :root:not([data-theme="dark"]) #themeBtn .ic { --i: url(icons/moon.svg); }
+  #themeBtn .i-sun { display: none; }
+  :root[data-theme="dark"] #themeBtn .i-sun { display: inline-block; }
+  :root[data-theme="dark"] #themeBtn .i-moon { display: none; }
 
   /* ---------- Hero ---------- */
   .hero { position: relative; min-height: 92vh; display: grid; place-items: center; overflow: hidden; }
@@ -223,6 +221,30 @@
 </style>
 </head>
 <body data-lang="en">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- Icons: Lucide (ISC license) and Simple Icons (CC0) -->
+  <symbol id="i-atom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1" /> <path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z" /> <path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z" /></g></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></g></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></g></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></g></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></g></symbol>
+  <symbol id="i-gamepad-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></g></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /></g></symbol>
+  <symbol id="i-googlescholar" viewBox="0 0 24 24"><g fill="currentColor"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></g></symbol>
+  <symbol id="i-graduation-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></g></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /> <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /> <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></g></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></g></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <line x1="12" x2="12" y1="19" y2="22" /></g></symbol>
+  <symbol id="i-microscope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></g></symbol>
+  <symbol id="i-newspaper" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" /> <path d="M18 14h-8" /> <path d="M15 18h-5" /> <path d="M10 6h8v4h-8V6Z" /></g></symbol>
+  <symbol id="i-orbit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /> <circle cx="19" cy="5" r="2" /> <circle cx="5" cy="19" r="2" /> <path d="M10.4 21.9a10 10 0 0 0 9.941-15.416" /> <path d="M13.5 2.1a10 10 0 0 0-9.841 15.416" /></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></g></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></g></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /> <path d="m10 15 5-3-5-3z" /></g></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></g></symbol>
+</svg>
 <header>
   <div class="wrap">
     <nav>
@@ -235,11 +257,11 @@
         <a href="#contact"><span class="en">Contact</span><span class="zh">聯絡</span></a>
       </div>
       <div class="social">
-        <a class="iconbtn opt" href="https://scholar.google.com/citations?user=ehaftlwAAAAJ" title="Google Scholar" aria-label="Google Scholar"><i class="ic" style="--i:url(icons/googlescholar.svg)"></i></a>
-        <a class="iconbtn opt" href="https://www.linkedin.com/in/kuan-chu-tu" title="LinkedIn" aria-label="LinkedIn"><i class="ic" style="--i:url(icons/linkedin.svg)"></i></a>
-        <a class="iconbtn opt" href="https://github.com/guanzhutu" title="GitHub" aria-label="GitHub"><i class="ic" style="--i:url(icons/github.svg)"></i></a>
-        <a class="iconbtn opt mailto" href="#contact" title="Email" aria-label="Email"><i class="ic" style="--i:url(icons/mail.svg)"></i></a>
-        <button class="iconbtn" id="themeBtn" type="button" title="Toggle light / dark" aria-label="Toggle light or dark mode"><i class="ic"></i></button>
+        <a class="iconbtn opt" href="https://scholar.google.com/citations?user=ehaftlwAAAAJ" title="Google Scholar" aria-label="Google Scholar"><svg class="ic" aria-hidden="true"><use href="#i-googlescholar"/></svg></a>
+        <a class="iconbtn opt" href="https://www.linkedin.com/in/kuan-chu-tu" title="LinkedIn" aria-label="LinkedIn"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+        <a class="iconbtn opt" href="https://github.com/guanzhutu" title="GitHub" aria-label="GitHub"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></a>
+        <a class="iconbtn opt mailto" href="#contact" title="Email" aria-label="Email"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></a>
+        <button class="iconbtn" id="themeBtn" type="button" title="Toggle light / dark" aria-label="Toggle light or dark mode"><svg class="ic i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
       </div>
       <button class="langbtn" id="langBtn" type="button">中文</button>
     </nav>
@@ -260,14 +282,14 @@
 
 <main class="wrap">
   <nav class="tiles" aria-label="Quick links">
-    <a class="tile" href="#research"><i class="ic" style="--i:url(icons/atom.svg)"></i><span class="en">Research</span><span class="zh">研究方向</span></a>
-    <a class="tile" href="#publications"><i class="ic" style="--i:url(icons/book-open.svg)"></i><span class="en">Publications</span><span class="zh">論文發表</span></a>
-    <a class="tile" href="#presentations"><i class="ic" style="--i:url(icons/mic.svg)"></i><span class="en">Talks</span><span class="zh">研討會發表</span></a>
-    <a class="tile" href="cv.pdf"><i class="ic" style="--i:url(icons/file-text.svg)"></i>CV</a>
+    <a class="tile" href="#research"><svg class="ic" aria-hidden="true"><use href="#i-atom"/></svg><span class="en">Research</span><span class="zh">研究方向</span></a>
+    <a class="tile" href="#publications"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg><span class="en">Publications</span><span class="zh">論文發表</span></a>
+    <a class="tile" href="#presentations"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><span class="en">Talks</span><span class="zh">研討會發表</span></a>
+    <a class="tile" href="cv.pdf"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>CV</a>
   </nav>
 
   <section id="about" class="about reveal">
-    <h2><i class="ic" style="--i:url(icons/user.svg)"></i><span class="en">About Me</span><span class="zh">關於我</span></h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span class="en">About Me</span><span class="zh">關於我</span></h2>
     <div class="panel">
       <p>
         <span class="en">I am a Ph.D. student in Materials Science and Engineering at Stanford University.
@@ -283,15 +305,15 @@
         此前我在國立臺灣大學化學系取得學士與碩士學位，也是 Chang-Ming Jiang 教授研究室的第一位大學部專題生。</span>
       </p>
       <div class="btns">
-        <a class="btn primary" href="cv.pdf" download><i class="ic" style="--i:url(icons/download.svg)"></i><span class="en">Download CV</span><span class="zh">下載履歷</span></a>
-        <a class="btn" href="https://scholar.google.com/citations?user=ehaftlwAAAAJ"><i class="ic" style="--i:url(icons/googlescholar.svg)"></i>Google Scholar</a>
-        <a class="btn" href="https://www.linkedin.com/in/kuan-chu-tu"><i class="ic" style="--i:url(icons/linkedin.svg)"></i>LinkedIn</a>
+        <a class="btn primary" href="cv.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span class="en">Download CV</span><span class="zh">下載履歷</span></a>
+        <a class="btn" href="https://scholar.google.com/citations?user=ehaftlwAAAAJ"><svg class="ic" aria-hidden="true"><use href="#i-googlescholar"/></svg>Google Scholar</a>
+        <a class="btn" href="https://www.linkedin.com/in/kuan-chu-tu"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
       </div>
     </div>
   </section>
 
   <section id="news" class="reveal">
-    <h2><i class="ic" style="--i:url(icons/newspaper.svg)"></i><span class="en">News</span><span class="zh">最新消息</span></h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-newspaper"/></svg><span class="en">News</span><span class="zh">最新消息</span></h2>
     <ul class="plain news">
       <li><span class="date">2026</span><span>
         <span class="en">Co-authored paper on Mo-doped BiVO<sub>4</sub> for benzyl alcohol oxidation published in <em>Sustainable Energy &amp; Fuels</em>.</span>
@@ -312,7 +334,7 @@
   </section>
 
   <section id="research" class="reveal">
-    <h2><i class="ic" style="--i:url(icons/atom.svg)"></i><span class="en">Research</span><span class="zh">研究方向</span></h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-atom"/></svg><span class="en">Research</span><span class="zh">研究方向</span></h2>
     <div class="topic">
       <h3><span class="en">Solution-based oxide epitaxy</span><span class="zh">溶液法氧化物磊晶</span></h3>
       <p><span class="en">Developed a solution-based route to epitaxial BiVO<sub>4</sub> and established its rapid-thermal-annealing conversion mechanism, validated by XRD and synchrotron measurements. (010) films show ~50% higher photocatalytic activity than (001) films.</span>
@@ -353,7 +375,7 @@
   </section>
 
   <section id="publications" class="reveal">
-    <h2><i class="ic" style="--i:url(icons/book-open.svg)"></i><span class="en">Publications</span><span class="zh">論文發表</span></h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg><span class="en">Publications</span><span class="zh">論文發表</span></h2>
     <h3 class="pubhead"><span class="en">Published</span><span class="zh">已發表</span></h3>
     <ul class="plain pubs">
       <li>
@@ -395,7 +417,7 @@
   </section>
 
   <section id="presentations" class="reveal">
-    <h2><i class="ic" style="--i:url(icons/mic.svg)"></i><span class="en">Conferences &amp; Presentations</span><span class="zh">研討會發表</span></h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><span class="en">Conferences &amp; Presentations</span><span class="zh">研討會發表</span></h2>
     <ul class="timeline">
       <li><span class="chip pink">Oral</span><strong>2025 E-MRS Spring Meeting</strong> <span class="muted">· Strasbourg, France</span><br>
         <span class="muted">Solution-Derived Epitaxial BiVO<sub>4</sub> Films for Photoelectrochemical Applications</span></li>
@@ -411,22 +433,22 @@
   </section>
 
   <section id="skills" class="reveal">
-    <h2><i class="ic" style="--i:url(icons/microscope.svg)"></i><span class="en">Techniques</span><span class="zh">實驗技術</span></h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-microscope"/></svg><span class="en">Techniques</span><span class="zh">實驗技術</span></h2>
     <div class="grid2">
       <div class="card">
-        <h3><i class="ic" style="--i:url(icons/layers.svg)"></i><span class="en">Thin-film synthesis</span><span class="zh">薄膜製備</span></h3>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span class="en">Thin-film synthesis</span><span class="zh">薄膜製備</span></h3>
         <div class="tags"><span>Spin coating</span><span>PLD</span><span>Sputtering</span><span>Rapid Thermal Annealing</span></div>
       </div>
       <div class="card">
-        <h3><i class="ic" style="--i:url(icons/microscope.svg)"></i><span class="en">Characterization</span><span class="zh">材料分析</span></h3>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-microscope"/></svg><span class="en">Characterization</span><span class="zh">材料分析</span></h3>
         <div class="tags"><span>XRD</span><span>XPS</span><span>UV-Vis</span><span>Raman</span><span>SEM</span><span>HRTEM</span><span>ICP</span></div>
       </div>
       <div class="card">
-        <h3><i class="ic" style="--i:url(icons/zap.svg)"></i><span class="en">(Photo)electrochemistry</span><span class="zh">（光）電化學</span></h3>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg><span class="en">(Photo)electrochemistry</span><span class="zh">（光）電化學</span></h3>
         <div class="tags"><span>PEC analysis</span><span>j–V</span><span>C–V</span><span>EIS</span><span>Gas Chromatography</span></div>
       </div>
       <div class="card">
-        <h3><i class="ic" style="--i:url(icons/orbit.svg)"></i><span class="en">Synchrotron (NSRRC)</span><span class="zh">同步輻射（NSRRC）</span></h3>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg><span class="en">Synchrotron (NSRRC)</span><span class="zh">同步輻射（NSRRC）</span></h3>
         <div class="tags"><span>XAS (TLS17C / TPS44A)</span><span>VT-XRD (TPS09A)</span><span>RSM</span><span>Pump–probe resonant scattering</span></div>
       </div>
     </div>
@@ -434,7 +456,7 @@
 
   <div class="grid2" style="margin-top:0">
     <section id="awards" class="reveal">
-      <h2><i class="ic" style="--i:url(icons/award.svg)"></i><span class="en">Honors &amp; Awards</span><span class="zh">榮譽與獎項</span></h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg><span class="en">Honors &amp; Awards</span><span class="zh">榮譽與獎項</span></h2>
       <ul class="plain">
         <li><span class="date">2025</span><span class="en">Yen Thesis Award, NTU</span><span class="zh">Yen Thesis Award，臺大</span></li>
         <li><span class="date">2025</span><span class="en">Member, Phi Tau Phi Scholastic Honor Society</span><span class="zh">斐陶斐榮譽學會 會員</span></li>
@@ -447,7 +469,7 @@
     </section>
 
     <section id="education" class="reveal">
-      <h2><i class="ic" style="--i:url(icons/graduation-cap.svg)"></i><span class="en">Education &amp; Experience</span><span class="zh">學歷與經歷</span></h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg><span class="en">Education &amp; Experience</span><span class="zh">學歷與經歷</span></h2>
       <ul class="timeline">
         <li><div class="row"><strong><span class="en">Ph.D., Materials Science &amp; Engineering</span><span class="zh">材料科學與工程 博士班</span></strong><span class="when"><span class="en">Present</span><span class="zh">在學中</span></span></div>
           <span class="muted small"><span class="en">Stanford University</span><span class="zh">史丹佛大學</span></span></li>
@@ -462,30 +484,30 @@
   </div>
 
   <section id="beyond" class="reveal">
-    <h2><i class="ic" style="--i:url(icons/gamepad-2.svg)"></i><span class="en">Beyond Research</span><span class="zh">研究之外</span></h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-gamepad-2"/></svg><span class="en">Beyond Research</span><span class="zh">研究之外</span></h2>
     <div class="grid2">
       <div class="card">
-        <h3><i class="ic" style="--i:url(icons/youtube.svg)"></i><a href="https://www.youtube.com/@aggregate-zone">YouTube · Aggregate</a></h3>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg><a href="https://www.youtube.com/@aggregate-zone">YouTube · Aggregate</a></h3>
         <p><span class="en">I run a gaming channel featuring Yu-Gi-Oh! Master Duel ranked matches and viewer-submitted replays, with occasional Arknights, StarCraft II and MapleStory videos.</span>
           <span class="zh">我經營一個遊戲頻道，主要分享遊戲王 Master Duel 天梯對戰與觀眾投稿的回放，偶爾也有明日方舟、星海爭霸 2、新楓之谷的影片。</span></p>
         <p style="margin-top:10px"><a href="https://script.google.com/macros/s/AKfycbxRKQg0Zzu6HNSQNCJJQ2k3tYBy5Ib47PfIRQ-tMu3O0T3Qxajd7GyUqfl6_mYR3BM/exec"><span class="en">→ Submit a replay</span><span class="zh">→ 投稿表單</span></a></p>
       </div>
       <div class="card">
-        <h3><i class="ic" style="--i:url(icons/youtube.svg)"></i><a href="https://www.youtube.com/@kuanchutu0107">YouTube · Kuan Chu Tu</a></h3>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg><a href="https://www.youtube.com/@kuanchutu0107">YouTube · Kuan Chu Tu</a></h3>
         <p><span class="en">My personal YouTube channel.</span><span class="zh">我的個人 YouTube 頻道。</span></p>
       </div>
     </div>
   </section>
 
   <section id="contact" class="reveal">
-    <h2><i class="ic" style="--i:url(icons/mail.svg)"></i><span class="en">Contact</span><span class="zh">聯絡方式</span></h2>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span class="en">Contact</span><span class="zh">聯絡方式</span></h2>
     <div class="panel">
       <p style="margin:0 0 16px"><span class="en">Feel free to reach out about research, collaborations, or anything else.</span><span class="zh">歡迎聯絡我討論研究、合作或任何問題。</span></p>
       <div class="contact-links">
-        <a class="btn primary mailto" href="#contact"><i class="ic" style="--i:url(icons/mail.svg)"></i><span id="email">gztu [at] stanford [dot] edu</span></a>
-        <a class="btn" href="https://scholar.google.com/citations?user=ehaftlwAAAAJ"><i class="ic" style="--i:url(icons/googlescholar.svg)"></i>Google Scholar</a>
-        <a class="btn" href="https://www.linkedin.com/in/kuan-chu-tu"><i class="ic" style="--i:url(icons/linkedin.svg)"></i>LinkedIn</a>
-        <a class="btn" href="https://github.com/guanzhutu"><i class="ic" style="--i:url(icons/github.svg)"></i>GitHub</a>
+        <a class="btn primary mailto" href="#contact"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span id="email">gztu [at] stanford [dot] edu</span></a>
+        <a class="btn" href="https://scholar.google.com/citations?user=ehaftlwAAAAJ"><svg class="ic" aria-hidden="true"><use href="#i-googlescholar"/></svg>Google Scholar</a>
+        <a class="btn" href="https://www.linkedin.com/in/kuan-chu-tu"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/guanzhutu"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
       </div>
     </div>
   </section>
@@ -495,11 +517,11 @@
   <div class="wrap">
     <span>© 2026 <span class="en">Guan-Zhu Tu</span><span class="zh">凃冠竹</span> · <span class="en">Hosted on GitHub Pages</span><span class="zh">架設於 GitHub Pages</span></span>
     <span class="social" style="margin:0">
-      <a class="iconbtn" href="https://scholar.google.com/citations?user=ehaftlwAAAAJ" aria-label="Google Scholar"><i class="ic" style="--i:url(icons/googlescholar.svg)"></i></a>
-      <a class="iconbtn" href="https://www.linkedin.com/in/kuan-chu-tu" aria-label="LinkedIn"><i class="ic" style="--i:url(icons/linkedin.svg)"></i></a>
-      <a class="iconbtn" href="https://github.com/guanzhutu" aria-label="GitHub"><i class="ic" style="--i:url(icons/github.svg)"></i></a>
-      <a class="iconbtn" href="https://www.youtube.com/@aggregate-zone" aria-label="YouTube"><i class="ic" style="--i:url(icons/youtube.svg)"></i></a>
-      <a class="iconbtn mailto" href="#contact" aria-label="Email"><i class="ic" style="--i:url(icons/mail.svg)"></i></a>
+      <a class="iconbtn" href="https://scholar.google.com/citations?user=ehaftlwAAAAJ" aria-label="Google Scholar"><svg class="ic" aria-hidden="true"><use href="#i-googlescholar"/></svg></a>
+      <a class="iconbtn" href="https://www.linkedin.com/in/kuan-chu-tu" aria-label="LinkedIn"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+      <a class="iconbtn" href="https://github.com/guanzhutu" aria-label="GitHub"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></a>
+      <a class="iconbtn" href="https://www.youtube.com/@aggregate-zone" aria-label="YouTube"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg></a>
+      <a class="iconbtn mailto" href="#contact" aria-label="Email"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></a>
     </span>
   </div>
 </footer>
@@ -520,7 +542,7 @@
   setLang(store.get('lang') || 'en');
   document.getElementById('langBtn').onclick = () => setLang(body.dataset.lang === 'zh' ? 'en' : 'zh');
 
-  // Theme (default dark)
+  // Theme (default light)
   document.getElementById('themeBtn').onclick = () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     store.set('theme', root.dataset.theme);

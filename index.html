@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,127 +30,195 @@
   ]
 }
 </script>
+<script>
+  // Apply saved theme before paint (default: dark)
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fbfaf8; --surface: #ffffff; --text: #1d1d1f; --muted: #5f6368;
-    --line: #e6e3de; --accent: #8c1515; --accent-soft: #f6ecec;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #141416; --surface: #1c1c1f; --text: #ececee; --muted: #a0a0a8;
-      --line: #2d2d32; --accent: #e5736f; --accent-soft: #2a1d1d;
-    }
+    --bg: #f7f8fa; --bg-2: #eef1f5; --surface: #ffffff; --text: #15171c; --muted: #5d6470;
+    --line: #e2e6ec; --accent: #0e7490; --accent-soft: #e0f2f7;
+    --c1: #0891b2; --c2: #d97706; --c3: #db2777; --c4: #16a34a;
+    --atom-a: 14, 116, 144; --atom-b: 217, 119, 6; --bond: 21, 23, 28;
   }
   :root[data-theme="dark"] {
-    --bg: #141416; --surface: #1c1c1f; --text: #ececee; --muted: #a0a0a8;
-    --line: #2d2d32; --accent: #e5736f; --accent-soft: #2a1d1d;
+    --bg: #0b0d12; --bg-2: #10131a; --surface: #141821; --text: #eceef3; --muted: #9aa2b1;
+    --line: #232a36; --accent: #22d3ee; --accent-soft: #0f2a33;
+    --c1: #22d3ee; --c2: #fbbf24; --c3: #f472b6; --c4: #4ade80;
+    --atom-a: 34, 211, 238; --atom-b: 251, 191, 36; --bond: 236, 238, 243;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
     font-family: Inter, "Noto Sans TC", system-ui, sans-serif; line-height: 1.65;
+    transition: background-color .25s, color .25s;
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
-
-  header {
-    position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
-  }
-  nav { display: flex; align-items: center; gap: 10px; height: 56px; }
-  nav .brand { font-weight: 700; color: var(--text); margin-right: auto; }
-  nav .links a { color: var(--muted); font-size: 14px; margin-left: 14px; }
-  nav .links a:hover { color: var(--text); text-decoration: none; }
-  .toggle {
-    border: 1px solid var(--line); background: var(--surface); color: var(--text);
-    border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; font-family: inherit;
-  }
-
-  .hero { display: grid; grid-template-columns: 170px 1fr; gap: 36px; align-items: center; padding: 56px 0 40px; }
-  .avatar {
-    width: 170px; height: 170px; border-radius: 50%; object-fit: cover;
-    background: var(--accent-soft); border: 1px solid var(--line);
-    display: grid; place-items: center; color: var(--accent); font-size: 52px; font-weight: 700;
-  }
-  .hero h1 { margin: 0 0 4px; font-size: 34px; line-height: 1.2; }
-  .hero .role { color: var(--muted); margin: 0 0 14px; }
-  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .pills a {
-    border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
-    padding: 5px 14px; font-size: 14px; color: var(--text);
-  }
-  .pills a:hover { border-color: var(--accent); text-decoration: none; }
-
-  section { padding: 30px 0; border-top: 1px solid var(--line); }
-  section h2 { font-size: 20px; margin: 0 0 16px; }
-  ul.plain { list-style: none; padding: 0; margin: 0; }
-  ul.plain > li { margin-bottom: 14px; }
-  .date { color: var(--muted); font-variant-numeric: tabular-nums; display: inline-block; min-width: 92px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
   .muted { color: var(--muted); }
   .small { font-size: 14px; }
-  .me { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-  .venue { font-style: italic; }
-  .tag {
-    display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px;
-    background: var(--accent-soft); color: var(--accent); margin-right: 6px; vertical-align: 1px;
-  }
-  .pubhead { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 10px; }
-  .pubhead:first-of-type { margin-top: 0; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-  .card h3 { margin: 0 0 6px; font-size: 16px; }
-  .card p { margin: 0; color: var(--muted); font-size: 14px; }
-  .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .row .when { color: var(--muted); font-size: 14px; white-space: nowrap; }
-  .skills dt { font-weight: 600; margin-top: 10px; }
-  .skills dd { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
-  footer { color: var(--muted); font-size: 13px; padding: 32px 0 48px; border-top: 1px solid var(--line); }
+  [data-lang="zh"] .en, [data-lang="en"] .zh { display: none; }
 
-  /* Icons: SVG files used as masks so they follow the text color in light and dark mode */
-  .ic, section > h2::before {
+  /* Icons: SVG files used as masks so they follow the current color */
+  .ic {
     display: inline-block; width: 1em; height: 1em; flex: none; background: currentColor;
     -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat;
   }
-  .pills a { display: inline-flex; align-items: center; gap: 7px; }
-  .pills .ic { width: 15px; height: 15px; color: var(--accent); }
-  section > h2 { display: flex; align-items: center; gap: 10px; }
-  section > h2::before {
-    content: ""; width: 20px; height: 20px; color: var(--accent);
-  }
-  #news > h2         { --i: url(icons/newspaper.svg); }
-  #research > h2     { --i: url(icons/atom.svg); }
-  #publications > h2 { --i: url(icons/book-open.svg); }
-  #presentations > h2{ --i: url(icons/mic.svg); }
-  #awards > h2       { --i: url(icons/award.svg); }
-  #education > h2    { --i: url(icons/graduation-cap.svg); }
-  #skills > h2       { --i: url(icons/microscope.svg); }
-  #beyond > h2       { --i: url(icons/gamepad-2.svg); }
-  #contact > h2      { --i: url(icons/mail.svg); }
-  section > h2::before { background: var(--accent); }
 
-  /* Research topics with figures */
-  .topic { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 16px; }
-  .topic h3 { margin: 0 0 6px; font-size: 17px; }
+  /* ---------- Header ---------- */
+  header {
+    position: fixed; inset: 0 0 auto 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(10px);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  nav { display: flex; align-items: center; gap: 6px; height: 60px; }
+  .brand { font-weight: 800; color: var(--text); margin-right: auto; letter-spacing: -.01em; }
+  .brand:hover { text-decoration: none; }
+  .links a { color: var(--muted); font-size: 14px; padding: 6px 10px; border-radius: 8px; }
+  .links a:hover { color: var(--text); background: var(--bg-2); text-decoration: none; }
+  .social { display: flex; gap: 2px; margin-left: 6px; }
+  .iconbtn {
+    display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
+    color: var(--muted); background: transparent; border: 0; cursor: pointer; font: inherit;
+  }
+  .iconbtn:hover { color: var(--text); background: var(--bg-2); text-decoration: none; }
+  .iconbtn .ic { width: 17px; height: 17px; }
+  .langbtn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer;
+    border-radius: 999px; padding: 4px 12px; font-size: 13px; font-family: inherit; margin-left: 6px;
+  }
+  .langbtn:hover { border-color: var(--accent); }
+  #themeBtn .ic { --i: url(icons/sun.svg); }
+  :root:not([data-theme="dark"]) #themeBtn .ic { --i: url(icons/moon.svg); }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; min-height: 92vh; display: grid; place-items: center; overflow: hidden; }
+  #lattice { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero::after {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 40%; pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+  }
+  .hero-inner { position: relative; z-index: 1; text-align: center; padding: 100px 20px 140px; pointer-events: none; }
+  .hero-inner a, .hero-inner button { pointer-events: auto; }
+  .hello { color: var(--accent); font-weight: 600; letter-spacing: .08em; font-size: 14px; margin: 0 0 10px; }
+  .hero h1 { margin: 0; font-size: clamp(44px, 8vw, 84px); line-height: 1.05; font-weight: 900; letter-spacing: -.02em; }
+  .hero h1 .alt { display: block; font-size: .32em; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-top: 12px; }
+  .hero .role { color: var(--muted); font-size: clamp(15px, 2vw, 18px); margin: 18px 0 0; }
+  .hero .role strong { color: var(--text); font-weight: 600; }
+
+  /* ---------- Quick tiles ---------- */
+  .tiles { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: -90px; }
+  .tile {
+    --c: var(--c1);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    min-height: 120px; padding: 18px 12px; border-radius: 16px; color: var(--text); font-weight: 600;
+    background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(6px);
+    border: 2px solid color-mix(in srgb, var(--c) 70%, transparent);
+    box-shadow: 0 0 0 0 transparent; transition: transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .tile:hover {
+    transform: translateY(-4px); text-decoration: none; border-color: var(--c);
+    box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--c) 60%, transparent);
+  }
+  .tile .ic { width: 26px; height: 26px; color: var(--c); }
+  .tile:nth-child(2) { --c: var(--c2); }
+  .tile:nth-child(3) { --c: var(--c3); }
+  .tile:nth-child(4) { --c: var(--c4); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 64px 0 8px; }
+  section > h2 { font-size: 26px; margin: 0 0 26px; display: inline-flex; align-items: center; gap: 10px; position: relative; padding-bottom: 10px; }
+  section > h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 48px; height: 3px; border-radius: 3px; background: var(--accent); }
+  section > h2 .ic { color: var(--accent); width: 22px; height: 22px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px; }
+
+  .about p { margin: 0 0 18px; font-size: 16.5px; }
+  .about p strong { color: var(--text); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px;
+    font-weight: 600; font-size: 14px; border: 1px solid var(--line); color: var(--text); background: var(--bg-2);
+  }
+  .btn:hover { text-decoration: none; border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  :root[data-theme="dark"] .btn.primary { color: #071317; }
+  .btn .ic { width: 16px; height: 16px; }
+
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  ul.plain > li { margin-bottom: 14px; }
+  .date { color: var(--muted); font-variant-numeric: tabular-nums; display: inline-block; min-width: 72px; font-weight: 600; }
+  .news li { display: flex; gap: 12px; }
+  .news .date { color: var(--accent); }
+
+  .topic { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin-bottom: 18px; }
+  .topic h3 { margin: 0 0 6px; font-size: 18px; }
   .topic p { margin: 0; color: var(--muted); font-size: 15px; }
-  .topic figure { margin: 16px 0 0; }
-  .topic figure a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .topic figure { margin: 18px 0 0; }
+  .topic figure a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; transition: transform .2s; }
+  .topic figure a:hover { transform: scale(1.01); }
   .topic figure img { display: block; width: 100%; height: auto; }
+  .topic figcaption { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
   .topic figure.narrow { max-width: 380px; margin-left: auto; margin-right: auto; }
   .topic figure.narrow figcaption { text-align: center; }
-  .topic figcaption { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+  .ahead { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; color: var(--muted); font-size: 15px; margin: 6px 0 0; }
 
-  [data-lang="zh"] .en, [data-lang="en"] .zh { display: none; }
+  .pubhead { font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 26px 0 12px; }
+  .pubhead:first-of-type { margin-top: 0; }
+  .pubs li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+  .pubs .title { display: block; color: var(--text); font-weight: 600; margin: 2px 0; }
+  .pubs .authors { color: var(--muted); font-size: 14px; }
+  .me { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .venue { font-style: italic; }
+  .chip {
+    display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; margin-right: 6px; vertical-align: 1px;
+    color: var(--accent); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .chip.amber { color: var(--c2); background: color-mix(in srgb, var(--c2) 12%, transparent); border-color: color-mix(in srgb, var(--c2) 30%, transparent); }
+  .chip.pink  { color: var(--c3); background: color-mix(in srgb, var(--c3) 12%, transparent); border-color: color-mix(in srgb, var(--c3) 30%, transparent); }
 
+  .timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 22px 22px; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .row .when { color: var(--muted); font-size: 14px; white-space: nowrap; }
+
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; transition: border-color .2s, transform .2s; }
+  .card:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+  .card h3 { margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+  .card h3 .ic { color: var(--accent); width: 20px; height: 20px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); color: var(--text); }
+
+  .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  footer { margin-top: 72px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 26px 20px 40px; color: var(--muted); font-size: 13px; }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 860px) { .links { display: none; } }
   @media (max-width: 700px) {
-    nav .links { display: none; }
-    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 36px; }
-    .avatar { margin: 0 auto; width: 130px; height: 130px; font-size: 40px; }
-    .pills { justify-content: center; }
-    .date { display: block; min-width: 0; }
+    .social .opt { display: none; }
+    .tiles { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: -70px; }
+    .tile { min-height: 96px; }
+    .grid2 { grid-template-columns: 1fr; }
+    .news li { flex-direction: column; gap: 0; }
+    .panel, .topic { padding: 18px; }
   }
 </style>
 </head>
@@ -158,32 +226,49 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="brand" href="#"><span class="en">Guan-Zhu Tu</span><span class="zh">凃冠竹</span></a>
+      <a class="brand" href="#top"><span class="en">Guan-Zhu Tu</span><span class="zh">凃冠竹</span></a>
       <div class="links">
+        <a href="#about"><span class="en">About</span><span class="zh">關於我</span></a>
         <a href="#research"><span class="en">Research</span><span class="zh">研究</span></a>
         <a href="#publications"><span class="en">Publications</span><span class="zh">論文</span></a>
         <a href="#presentations"><span class="en">Talks</span><span class="zh">發表</span></a>
-        <a href="#awards"><span class="en">Awards</span><span class="zh">獲獎</span></a>
-        <a href="#education"><span class="en">Education</span><span class="zh">學歷</span></a>
         <a href="#contact"><span class="en">Contact</span><span class="zh">聯絡</span></a>
       </div>
-      <button class="toggle" id="langBtn" type="button">中文</button>
-      <button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+      <div class="social">
+        <a class="iconbtn opt" href="https://scholar.google.com/citations?user=ehaftlwAAAAJ" title="Google Scholar" aria-label="Google Scholar"><i class="ic" style="--i:url(icons/googlescholar.svg)"></i></a>
+        <a class="iconbtn opt" href="https://www.linkedin.com/in/kuan-chu-tu" title="LinkedIn" aria-label="LinkedIn"><i class="ic" style="--i:url(icons/linkedin.svg)"></i></a>
+        <a class="iconbtn opt" href="https://github.com/guanzhutu" title="GitHub" aria-label="GitHub"><i class="ic" style="--i:url(icons/github.svg)"></i></a>
+        <a class="iconbtn opt mailto" href="#contact" title="Email" aria-label="Email"><i class="ic" style="--i:url(icons/mail.svg)"></i></a>
+        <button class="iconbtn" id="themeBtn" type="button" title="Toggle light / dark" aria-label="Toggle light or dark mode"><i class="ic"></i></button>
+      </div>
+      <button class="langbtn" id="langBtn" type="button">中文</button>
     </nav>
   </div>
 </header>
 
+<div class="hero" id="top">
+  <canvas id="lattice" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="hello"><span class="en">HI, I'M</span><span class="zh">你好，我是</span></p>
+    <h1><span class="en">Guan-Zhu Tu<span class="alt">凃冠竹</span></span><span class="zh">凃冠竹<span class="alt">Guan-Zhu Tu</span></span></h1>
+    <p class="role">
+      <span class="en"><strong>Ph.D. Student</strong> · Materials Science &amp; Engineering · Stanford University</span>
+      <span class="zh"><strong>博士生</strong> · 材料科學與工程學系 · 史丹佛大學</span>
+    </p>
+  </div>
+</div>
+
 <main class="wrap">
-  <div class="hero">
-    <!-- To add a photo: put photo.jpg in this folder and replace the div below with
-         <img class="avatar" src="photo.jpg" alt="Guan-Zhu Tu"> -->
-    <div class="avatar">GT</div>
-    <div>
-      <h1><span class="en">Guan-Zhu Tu</span><span class="zh">凃冠竹 <span class="muted" style="font-size:20px;font-weight:500">Guan-Zhu Tu</span></span></h1>
-      <p class="role">
-        <span class="en">Ph.D. Student · Materials Science &amp; Engineering · Stanford University</span>
-        <span class="zh">博士生 · 材料科學與工程學系 · 史丹佛大學</span>
-      </p>
+  <nav class="tiles" aria-label="Quick links">
+    <a class="tile" href="#research"><i class="ic" style="--i:url(icons/atom.svg)"></i><span class="en">Research</span><span class="zh">研究方向</span></a>
+    <a class="tile" href="#publications"><i class="ic" style="--i:url(icons/book-open.svg)"></i><span class="en">Publications</span><span class="zh">論文發表</span></a>
+    <a class="tile" href="#presentations"><i class="ic" style="--i:url(icons/mic.svg)"></i><span class="en">Talks</span><span class="zh">研討會發表</span></a>
+    <a class="tile" href="cv.pdf"><i class="ic" style="--i:url(icons/file-text.svg)"></i>CV</a>
+  </nav>
+
+  <section id="about" class="about reveal">
+    <h2><i class="ic" style="--i:url(icons/user.svg)"></i><span class="en">About Me</span><span class="zh">關於我</span></h2>
+    <div class="panel">
       <p>
         <span class="en">I am a Ph.D. student in Materials Science and Engineering at Stanford University.
         I want to understand how <strong>epitaxial structure, defect chemistry, and interfacial energetics</strong>
@@ -197,40 +282,37 @@
         探討晶體對稱性、應變與氧空缺如何影響載子動力學與（光）電催化表現。
         此前我在國立臺灣大學化學系取得學士與碩士學位，也是 Chang-Ming Jiang 教授研究室的第一位大學部專題生。</span>
       </p>
-      <div class="pills">
-        <a href="cv.pdf"><i class="ic" style="--i:url(icons/file-text.svg)"></i>CV</a>
-        <a href="https://scholar.google.com/citations?user=ehaftlwAAAAJ"><i class="ic" style="--i:url(icons/googlescholar.svg)"></i>Google Scholar</a>
-        <a href="https://www.linkedin.com/in/kuan-chu-tu"><i class="ic" style="--i:url(icons/linkedin.svg)"></i>LinkedIn</a>
-        <a href="https://github.com/guanzhutu"><i class="ic" style="--i:url(icons/github.svg)"></i>GitHub</a>
-        <a href="#contact"><i class="ic" style="--i:url(icons/mail.svg)"></i>Email</a>
-        <a href="#publications"><i class="ic" style="--i:url(icons/book-open.svg)"></i><span class="en">Publications</span><span class="zh">論文</span></a>
+      <div class="btns">
+        <a class="btn primary" href="cv.pdf" download><i class="ic" style="--i:url(icons/download.svg)"></i><span class="en">Download CV</span><span class="zh">下載履歷</span></a>
+        <a class="btn" href="https://scholar.google.com/citations?user=ehaftlwAAAAJ"><i class="ic" style="--i:url(icons/googlescholar.svg)"></i>Google Scholar</a>
+        <a class="btn" href="https://www.linkedin.com/in/kuan-chu-tu"><i class="ic" style="--i:url(icons/linkedin.svg)"></i>LinkedIn</a>
       </div>
     </div>
-  </div>
+  </section>
 
-  <section id="news">
-    <h2><span class="en">News</span><span class="zh">最新消息</span></h2>
-    <ul class="plain">
-      <li><span class="date">2026</span>
+  <section id="news" class="reveal">
+    <h2><i class="ic" style="--i:url(icons/newspaper.svg)"></i><span class="en">News</span><span class="zh">最新消息</span></h2>
+    <ul class="plain news">
+      <li><span class="date">2026</span><span>
         <span class="en">Co-authored paper on Mo-doped BiVO<sub>4</sub> for benzyl alcohol oxidation published in <em>Sustainable Energy &amp; Fuels</em>.</span>
-        <span class="zh">共同作者論文（Mo 摻雜 BiVO<sub>4</sub> 光電催化苯甲醇氧化）發表於 <em>Sustainable Energy &amp; Fuels</em>。</span></li>
-      <li><span class="date">2025</span>
+        <span class="zh">共同作者論文（Mo 摻雜 BiVO<sub>4</sub> 光電催化苯甲醇氧化）發表於 <em>Sustainable Energy &amp; Fuels</em>。</span></span></li>
+      <li><span class="date">2025</span><span>
         <span class="en">Gave an oral presentation at the <strong>E-MRS Spring Meeting</strong> in Strasbourg, France.</span>
-        <span class="zh">於法國史特拉斯堡 <strong>E-MRS 春季會議</strong>進行口頭報告。</span></li>
-      <li><span class="date">2025</span>
+        <span class="zh">於法國史特拉斯堡 <strong>E-MRS 春季會議</strong>進行口頭報告。</span></span></li>
+      <li><span class="date">2025</span><span>
         <span class="en">Received the Dean's Award, College of Science, NTU, and was inducted into the Phi Tau Phi Scholastic Honor Society.</span>
-        <span class="zh">獲臺大理學院院長獎，並獲選為斐陶斐榮譽學會會員。</span></li>
-      <li><span class="date">2025</span>
+        <span class="zh">獲臺大理學院院長獎，並獲選為斐陶斐榮譽學會會員。</span></span></li>
+      <li><span class="date">2025</span><span>
         <span class="en">Completed my M.S. in Chemistry at National Taiwan University.</span>
-        <span class="zh">取得國立臺灣大學化學碩士學位。</span></li>
-      <li><span class="date">2024</span>
+        <span class="zh">取得國立臺灣大學化學碩士學位。</span></span></li>
+      <li><span class="date">2024</span><span>
         <span class="en">First-author paper published in <em>ACS Applied Electronic Materials</em>.</span>
-        <span class="zh">第一作者論文發表於 <em>ACS Applied Electronic Materials</em>。</span></li>
+        <span class="zh">第一作者論文發表於 <em>ACS Applied Electronic Materials</em>。</span></span></li>
     </ul>
   </section>
 
-  <section id="research">
-    <h2><span class="en">Research</span><span class="zh">研究方向</span></h2>
+  <section id="research" class="reveal">
+    <h2><i class="ic" style="--i:url(icons/atom.svg)"></i><span class="en">Research</span><span class="zh">研究方向</span></h2>
     <div class="topic">
       <h3><span class="en">Solution-based oxide epitaxy</span><span class="zh">溶液法氧化物磊晶</span></h3>
       <p><span class="en">Developed a solution-based route to epitaxial BiVO<sub>4</sub> and established its rapid-thermal-annealing conversion mechanism, validated by XRD and synchrotron measurements. (010) films show ~50% higher photocatalytic activity than (001) films.</span>
@@ -264,149 +346,164 @@
           <span class="zh">未摻雜、3 at% Mo 摻雜與 6 at% Co 摻雜 BiVO<sub>4</sub> 的 V K-edge XAS，並與 V<sub>2</sub>O<sub>5</sub>、V<sub>2</sub>O<sub>3</sub> 標準品比較；前緣峰與吸收邊位置可反映 V 的氧化態與 VO<sub>4</sub> 局部對稱性。</span></figcaption>
       </figure>
     </div>
-    <p class="muted small" style="margin-top:16px">
+    <p class="ahead">
       <span class="en">Looking ahead, I aim to build oxide heterostructure platforms that reveal the fundamental links among structure, defects, and transport — using operando characterization to follow defect evolution and interfacial charge transfer in working materials.</span>
       <span class="zh">未來我希望建立氧化物異質結構平台，釐清結構、缺陷與傳輸之間的根本關聯，並透過臨場（operando）表徵追蹤材料運作中的缺陷演變與介面電荷轉移。</span>
     </p>
   </section>
 
-  <section id="publications">
-    <h2><span class="en">Publications</span><span class="zh">論文發表</span></h2>
+  <section id="publications" class="reveal">
+    <h2><i class="ic" style="--i:url(icons/book-open.svg)"></i><span class="en">Publications</span><span class="zh">論文發表</span></h2>
     <h3 class="pubhead"><span class="en">Published</span><span class="zh">已發表</span></h3>
-    <ul class="plain">
+    <ul class="plain pubs">
       <li>
-        Kuang, C.-C.; Chen, Y.-W.; <span class="me">Tu, G.-Z.</span>; Chen, H.-L.; Fong, J.-L.; Wang, Y.-S.; Chang, C.-W.; Wu, J.-Y.; Chang, T.-T.; Chang, C.-H.; Tian, H.-K.; Jiang, C.-M.
-        “Mitigating Redox Mediator-Induced Surface Recombination for Efficient Photoelectrocatalytic Benzyl Alcohol Oxidation on Mo-Doped BiVO<sub>4</sub>.”
-        <span class="venue">Sustain. Energy Fuels</span> <strong>2026</strong>, <em>10</em>, 2090–2100.
-        <a href="https://pubs.rsc.org/en/content/articlelanding/2026/se/d6se00110f">[Link]</a>
+        <span class="chip amber">2026</span><span class="venue">Sustain. Energy Fuels</span> <em>10</em>, 2090–2100 · <a href="https://pubs.rsc.org/en/content/articlelanding/2026/se/d6se00110f">Link</a>
+        <span class="title">Mitigating Redox Mediator-Induced Surface Recombination for Efficient Photoelectrocatalytic Benzyl Alcohol Oxidation on Mo-Doped BiVO<sub>4</sub></span>
+        <span class="authors">Kuang, C.-C.; Chen, Y.-W.; <span class="me">Tu, G.-Z.</span>; Chen, H.-L.; Fong, J.-L.; Wang, Y.-S.; Chang, C.-W.; Wu, J.-Y.; Chang, T.-T.; Chang, C.-H.; Tian, H.-K.; Jiang, C.-M.</span>
       </li>
       <li>
-        <span class="me">Tu, G.-Z.</span>; Chen, J.-Y.; Zhen, Z.-X.; Li, Y.; Chang, C.-W.; Chang, W.-J.; Chen, H. M.; Jiang, C.-M.
-        “Elucidating the Epitaxial Growth Mechanisms of Solution-Derived BiVO<sub>4</sub> Thin Films Utilizing Rapid Thermal Annealing.”
-        <span class="venue">ACS Appl. Electron. Mater.</span> <strong>2024</strong>, <em>6</em>, 1872–1885.
-        <a href="https://pubs.acs.org/doi/10.1021/acsaelm.3c01785">[DOI]</a>
+        <span class="chip amber">2024</span><span class="chip"><span class="en">First author</span><span class="zh">第一作者</span></span><span class="venue">ACS Appl. Electron. Mater.</span> <em>6</em>, 1872–1885 · <a href="https://pubs.acs.org/doi/10.1021/acsaelm.3c01785">DOI</a>
+        <span class="title">Elucidating the Epitaxial Growth Mechanisms of Solution-Derived BiVO<sub>4</sub> Thin Films Utilizing Rapid Thermal Annealing</span>
+        <span class="authors"><span class="me">Tu, G.-Z.</span>; Chen, J.-Y.; Zhen, Z.-X.; Li, Y.; Chang, C.-W.; Chang, W.-J.; Chen, H. M.; Jiang, C.-M.</span>
       </li>
     </ul>
     <h3 class="pubhead"><span class="en">Under Review</span><span class="zh">審稿中</span></h3>
-    <ul class="plain">
+    <ul class="plain pubs">
       <li>
-        <span class="me">Tu, G.-Z.</span>; Tsai, J.-C.; Chen, S.-Y.; Wang, Y.-S.; Chen, P.-T.; Chuang, C.-Y.; Cheng, P.-W.; Lee, H.-K.; Chen, C.-h.; Jiang, C.-M.
-        “Solution-Derived Epitaxial BiVO<sub>4</sub>(001) Photoanodes Reveal Reaction-Dependent Interfacial Chemistry.”
-        <span class="muted"><span class="en">Revised and resubmitted.</span><span class="zh">修訂後重新投稿。</span></span>
-        <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv-2025-q1vl6/v2">[ChemRxiv]</a>
+        <span class="chip"><span class="en">First author</span><span class="zh">第一作者</span></span><span class="muted"><span class="en">Revised and resubmitted</span><span class="zh">修訂後重新投稿</span></span> · <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv-2025-q1vl6/v2">ChemRxiv</a>
+        <span class="title">Solution-Derived Epitaxial BiVO<sub>4</sub>(001) Photoanodes Reveal Reaction-Dependent Interfacial Chemistry</span>
+        <span class="authors"><span class="me">Tu, G.-Z.</span>; Tsai, J.-C.; Chen, S.-Y.; Wang, Y.-S.; Chen, P.-T.; Chuang, C.-Y.; Cheng, P.-W.; Lee, H.-K.; Chen, C.-h.; Jiang, C.-M.</span>
       </li>
       <li>
-        Li, Y.; Huang, H.-Y.; Chen, S.-Y.; Urru, A.; Okamoto, J.; Su, J.-S.; Tsou, C.-Y.; Jiang, B.; <span class="me">Tu, G.-Z.</span>; Chen, J.-Y.; Chen, P.-T.; Shih, Y.-H.; Reyes-Lillo, S. E.; Chen, H. M.; Hsu, L.-Y.; Huang, D.-J.; Jiang, C.-M.
-        “Reconciling Negative Charge-Transfer Electronic Structure with Surface Reconstruction during Oxygen Evolution on AgNiO<sub>2</sub>.”
-        <span class="muted"><span class="en">In revision.</span><span class="zh">修訂中。</span></span>
+        <span class="muted"><span class="en">In revision</span><span class="zh">修訂中</span></span>
+        <span class="title">Reconciling Negative Charge-Transfer Electronic Structure with Surface Reconstruction during Oxygen Evolution on AgNiO<sub>2</sub></span>
+        <span class="authors">Li, Y.; Huang, H.-Y.; Chen, S.-Y.; Urru, A.; Okamoto, J.; Su, J.-S.; Tsou, C.-Y.; Jiang, B.; <span class="me">Tu, G.-Z.</span>; Chen, J.-Y.; Chen, P.-T.; Shih, Y.-H.; Reyes-Lillo, S. E.; Chen, H. M.; Hsu, L.-Y.; Huang, D.-J.; Jiang, C.-M.</span>
       </li>
     </ul>
     <h3 class="pubhead"><span class="en">In Preparation</span><span class="zh">準備中</span></h3>
-    <ul class="plain">
+    <ul class="plain pubs">
       <li>
-        Lee, H.-K.; Chen, S.-Y.; Fong, J.-L.; Lai, B.-Y.; Chang, J.-H.; <span class="me">Tu, G.-Z.</span>; Shih, Y.-H.; Chang, T.-T.; Tsou, C.-Y.; Chang, C.-H.; Chang, W.-J.; Chang, Y.-C.; Chen, H. M.; Tsai, M.-K.; Jiang, C.-M.
-        “Composition-Dependent Electrochemical Nitrate Reduction Performance of Tungsten Nitride.”
+        <span class="title">Composition-Dependent Electrochemical Nitrate Reduction Performance of Tungsten Nitride</span>
+        <span class="authors">Lee, H.-K.; Chen, S.-Y.; Fong, J.-L.; Lai, B.-Y.; Chang, J.-H.; <span class="me">Tu, G.-Z.</span>; Shih, Y.-H.; Chang, T.-T.; Tsou, C.-Y.; Chang, C.-H.; Chang, W.-J.; Chang, Y.-C.; Chen, H. M.; Tsai, M.-K.; Jiang, C.-M.</span>
       </li>
       <li>
-        Li, Y.; Chen, S.-Y.; Huang, H.-Y.; Chen, G.-J.; Su, J.-S.; Singh, A.; <span class="me">Tu, G.-Z.</span>; Yeh, C.-H.; Chang, C.-W.; Hsing, C.-R.; Weng, S.-C.; Hsu, L.-Y.; Huang, D.-J.; Jiang, C.-M.
-        “Resonance- and Polarization-Dependent Phonon Excitations in CuFeO<sub>2</sub>.”
+        <span class="title">Resonance- and Polarization-Dependent Phonon Excitations in CuFeO<sub>2</sub></span>
+        <span class="authors">Li, Y.; Chen, S.-Y.; Huang, H.-Y.; Chen, G.-J.; Su, J.-S.; Singh, A.; <span class="me">Tu, G.-Z.</span>; Yeh, C.-H.; Chang, C.-W.; Hsing, C.-R.; Weng, S.-C.; Hsu, L.-Y.; Huang, D.-J.; Jiang, C.-M.</span>
       </li>
     </ul>
     <p class="muted small"><span class="en">Full list:</span><span class="zh">完整列表：</span> <a href="https://scholar.google.com/citations?user=ehaftlwAAAAJ">Google Scholar</a></p>
   </section>
 
-  <section id="presentations">
-    <h2><span class="en">Conferences &amp; Presentations</span><span class="zh">研討會發表</span></h2>
-    <ul class="plain">
-      <li><span class="tag">Oral</span><strong>2025 E-MRS Spring Meeting</strong> <span class="muted">· Strasbourg, France</span><br>
-        Solution-Derived Epitaxial BiVO<sub>4</sub> Films for Photoelectrochemical Applications</li>
-      <li><span class="tag">Poster</span><strong><span class="en">2025 Chemistry National Meeting</span><span class="zh">2025 化學年會</span></strong> <span class="muted">· <span class="en">Taichung, Taiwan</span><span class="zh">臺中</span></span><br>
-        Solution-Derived Epitaxial BiVO<sub>4</sub> Films for Photoelectrochemical Applications: Synthesis, Characterization, and Catalytic Performance</li>
-      <li><span class="tag">Poster</span><strong><span class="en">2024 Chemistry National Meeting</span><span class="zh">2024 化學年會</span></strong> <span class="muted">· <span class="en">Taipei, Taiwan</span><span class="zh">臺北</span></span><br>
-        Elucidating the Epitaxial Growth Mechanisms of Solution-Derived BiVO<sub>4</sub> Thin Films Utilizing Rapid Thermal Annealing</li>
-      <li><span class="tag">Poster</span><strong><span class="en">2023 Chemistry National Meeting</span><span class="zh">2023 化學年會</span></strong> <span class="muted">· <span class="en">Kaohsiung, Taiwan</span><span class="zh">高雄</span></span><br>
-        Solution-Based Synthesis of Epitaxial BiVO<sub>4</sub> Thin Films for Electron and Structural Dynamics Studies</li>
-      <li><span class="tag">Poster</span><strong><span class="en">2022 NSRRC Users' Meeting &amp; Workshops</span><span class="zh">2022 國家同步輻射研究中心用戶年會</span></strong> <span class="muted">· <span class="en">Hsinchu, Taiwan</span><span class="zh">新竹</span></span><br>
-        Solution-Based Synthesis of Epitaxial Metal Oxide Thin Films</li>
+  <section id="presentations" class="reveal">
+    <h2><i class="ic" style="--i:url(icons/mic.svg)"></i><span class="en">Conferences &amp; Presentations</span><span class="zh">研討會發表</span></h2>
+    <ul class="timeline">
+      <li><span class="chip pink">Oral</span><strong>2025 E-MRS Spring Meeting</strong> <span class="muted">· Strasbourg, France</span><br>
+        <span class="muted">Solution-Derived Epitaxial BiVO<sub>4</sub> Films for Photoelectrochemical Applications</span></li>
+      <li><span class="chip">Poster</span><strong><span class="en">2025 Chemistry National Meeting</span><span class="zh">2025 化學年會</span></strong> <span class="muted">· <span class="en">Taichung, Taiwan</span><span class="zh">臺中</span></span><br>
+        <span class="muted">Solution-Derived Epitaxial BiVO<sub>4</sub> Films for Photoelectrochemical Applications: Synthesis, Characterization, and Catalytic Performance</span></li>
+      <li><span class="chip">Poster</span><strong><span class="en">2024 Chemistry National Meeting</span><span class="zh">2024 化學年會</span></strong> <span class="muted">· <span class="en">Taipei, Taiwan</span><span class="zh">臺北</span></span><br>
+        <span class="muted">Elucidating the Epitaxial Growth Mechanisms of Solution-Derived BiVO<sub>4</sub> Thin Films Utilizing Rapid Thermal Annealing</span></li>
+      <li><span class="chip">Poster</span><strong><span class="en">2023 Chemistry National Meeting</span><span class="zh">2023 化學年會</span></strong> <span class="muted">· <span class="en">Kaohsiung, Taiwan</span><span class="zh">高雄</span></span><br>
+        <span class="muted">Solution-Based Synthesis of Epitaxial BiVO<sub>4</sub> Thin Films for Electron and Structural Dynamics Studies</span></li>
+      <li><span class="chip">Poster</span><strong><span class="en">2022 NSRRC Users' Meeting &amp; Workshops</span><span class="zh">2022 國家同步輻射研究中心用戶年會</span></strong> <span class="muted">· <span class="en">Hsinchu, Taiwan</span><span class="zh">新竹</span></span><br>
+        <span class="muted">Solution-Based Synthesis of Epitaxial Metal Oxide Thin Films</span></li>
     </ul>
   </section>
 
-  <section id="awards">
-    <h2><span class="en">Honors &amp; Awards</span><span class="zh">榮譽與獎項</span></h2>
-    <ul class="plain">
-      <li><span class="date">2025</span><span class="en">Yen Thesis Award, National Taiwan University</span><span class="zh">Yen Thesis Award，國立臺灣大學</span></li>
-      <li><span class="date">2025</span><span class="en">Member, The Phi Tau Phi Scholastic Honor Society</span><span class="zh">斐陶斐榮譽學會 會員</span></li>
-      <li><span class="date">2025</span><span class="en">Dean's Award, College of Science, NTU (Chemistry Department Graduation Awards)</span><span class="zh">臺大理學院 院長獎（化學系畢業獎項）</span></li>
-      <li><span class="date">2024</span><span class="en">Outstanding Teaching Assistant Award, National Taiwan University</span><span class="zh">國立臺灣大學 優良教學助理</span></li>
-      <li><span class="date">2023</span><span class="en">Dean's List, Department of Chemistry, NTU</span><span class="zh">臺大化學系 書卷獎</span></li>
-      <li><span class="date">2022</span><span class="en">NSTC College Student Research Program Scholarship</span><span class="zh">國科會 大專學生研究計畫</span></li>
-      <li><span class="date">2023</span><span class="en">Certification: Semiconductor Process Engineer Competency Assessment</span><span class="zh">證照：半導體製程工程師能力鑑定</span></li>
-    </ul>
-  </section>
-
-  <section id="education">
-    <h2><span class="en">Education &amp; Experience</span><span class="zh">學歷與經歷</span></h2>
-    <ul class="plain edu">
-      <li><div>
-        <div class="row"><strong><span class="en">Ph.D. in Materials Science &amp; Engineering, Stanford University</span><span class="zh">史丹佛大學 材料科學與工程學系 博士班</span></strong><span class="when"><span class="en">Present</span><span class="zh">在學中</span></span></div></div></li>
-      <li><div>
-        <div class="row"><strong><span class="en">M.S. in Chemistry, National Taiwan University</span><span class="zh">國立臺灣大學 化學系 碩士</span></strong><span class="when">2023 – 2025</span></div>
-        <span class="muted small"><span class="en">Thesis: Solution-Derived Epitaxial BiVO<sub>4</sub> Films for Photoelectrocatalytic Applications · Advisor: Prof. Chang-Ming Jiang</span>
-        <span class="zh">論文：溶液法磊晶 BiVO<sub>4</sub> 薄膜於光電催化之應用 · 指導教授：Chang-Ming Jiang</span></span></div></li>
-      <li><div>
-        <div class="row"><strong><span class="en">B.S. in Chemistry, National Taiwan University</span><span class="zh">國立臺灣大學 化學系 學士</span></strong><span class="when">2019 – 2023</span></div>
-        <span class="muted small"><span class="en">Undergraduate researcher, Jiang group (2021 – 2023)</span><span class="zh">大學部專題研究生，Jiang 研究室（2021 – 2023）</span></span></div></li>
-      <li><div>
-        <div class="row"><strong><span class="en">Teaching Assistant, General Chemistry, NTU</span><span class="zh">臺大 普通化學 教學助理</span></strong><span class="when">2023 – 2024</span></div></div></li>
-      <li><div>
-        <div class="row"><strong><span class="en">President, Event Planning Dept., NTU Chemistry Winter Camp</span><span class="zh">臺大化學營 活動部 部長</span></strong><span class="when">2021 – 2022</span></div></div></li>
-    </ul>
-  </section>
-
-  <section id="skills">
-    <h2><span class="en">Techniques</span><span class="zh">實驗技術</span></h2>
-    <dl class="skills">
-      <dt><span class="en">Thin-film synthesis</span><span class="zh">薄膜製備</span></dt>
-      <dd>Spin coating, Pulsed Laser Deposition (PLD), Sputtering, Rapid Thermal Annealing</dd>
-      <dt><span class="en">Characterization</span><span class="zh">材料分析</span></dt>
-      <dd>XRD, XPS, UV-Vis, Raman, SEM, HRTEM, ICP</dd>
-      <dt><span class="en">(Photo)electrochemistry</span><span class="zh">（光）電化學</span></dt>
-      <dd>Photoelectrochemical analysis, j–V, C–V, EIS, Gas Chromatography</dd>
-      <dt><span class="en">Synchrotron (NSRRC)</span><span class="zh">同步輻射（NSRRC）</span></dt>
-      <dd>XAS (TLS17C / TPS44A), Variable-temperature XRD (TPS09A)</dd>
-    </dl>
-  </section>
-
-  <section id="beyond">
-    <h2><span class="en">Beyond Research</span><span class="zh">研究之外</span></h2>
-    <div class="cards">
+  <section id="skills" class="reveal">
+    <h2><i class="ic" style="--i:url(icons/microscope.svg)"></i><span class="en">Techniques</span><span class="zh">實驗技術</span></h2>
+    <div class="grid2">
       <div class="card">
-        <h3><a href="https://www.youtube.com/@aggregate-zone" style="display:inline-flex;align-items:center;gap:8px"><i class="ic" style="--i:url(icons/youtube.svg)"></i>YouTube · Aggregate</a></h3>
+        <h3><i class="ic" style="--i:url(icons/layers.svg)"></i><span class="en">Thin-film synthesis</span><span class="zh">薄膜製備</span></h3>
+        <div class="tags"><span>Spin coating</span><span>PLD</span><span>Sputtering</span><span>Rapid Thermal Annealing</span></div>
+      </div>
+      <div class="card">
+        <h3><i class="ic" style="--i:url(icons/microscope.svg)"></i><span class="en">Characterization</span><span class="zh">材料分析</span></h3>
+        <div class="tags"><span>XRD</span><span>XPS</span><span>UV-Vis</span><span>Raman</span><span>SEM</span><span>HRTEM</span><span>ICP</span></div>
+      </div>
+      <div class="card">
+        <h3><i class="ic" style="--i:url(icons/zap.svg)"></i><span class="en">(Photo)electrochemistry</span><span class="zh">（光）電化學</span></h3>
+        <div class="tags"><span>PEC analysis</span><span>j–V</span><span>C–V</span><span>EIS</span><span>Gas Chromatography</span></div>
+      </div>
+      <div class="card">
+        <h3><i class="ic" style="--i:url(icons/orbit.svg)"></i><span class="en">Synchrotron (NSRRC)</span><span class="zh">同步輻射（NSRRC）</span></h3>
+        <div class="tags"><span>XAS (TLS17C / TPS44A)</span><span>VT-XRD (TPS09A)</span><span>RSM</span><span>Pump–probe resonant scattering</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid2" style="margin-top:0">
+    <section id="awards" class="reveal">
+      <h2><i class="ic" style="--i:url(icons/award.svg)"></i><span class="en">Honors &amp; Awards</span><span class="zh">榮譽與獎項</span></h2>
+      <ul class="plain">
+        <li><span class="date">2025</span><span class="en">Yen Thesis Award, NTU</span><span class="zh">Yen Thesis Award，臺大</span></li>
+        <li><span class="date">2025</span><span class="en">Member, Phi Tau Phi Scholastic Honor Society</span><span class="zh">斐陶斐榮譽學會 會員</span></li>
+        <li><span class="date">2025</span><span class="en">Dean's Award, College of Science, NTU</span><span class="zh">臺大理學院 院長獎</span></li>
+        <li><span class="date">2024</span><span class="en">Outstanding Teaching Assistant Award, NTU</span><span class="zh">臺大 優良教學助理</span></li>
+        <li><span class="date">2023</span><span class="en">Dean's List, Dept. of Chemistry, NTU</span><span class="zh">臺大化學系 書卷獎</span></li>
+        <li><span class="date">2023</span><span class="en">Semiconductor Process Engineer Certification</span><span class="zh">半導體製程工程師能力鑑定</span></li>
+        <li><span class="date">2022</span><span class="en">NSTC College Student Research Scholarship</span><span class="zh">國科會 大專學生研究計畫</span></li>
+      </ul>
+    </section>
+
+    <section id="education" class="reveal">
+      <h2><i class="ic" style="--i:url(icons/graduation-cap.svg)"></i><span class="en">Education &amp; Experience</span><span class="zh">學歷與經歷</span></h2>
+      <ul class="timeline">
+        <li><div class="row"><strong><span class="en">Ph.D., Materials Science &amp; Engineering</span><span class="zh">材料科學與工程 博士班</span></strong><span class="when"><span class="en">Present</span><span class="zh">在學中</span></span></div>
+          <span class="muted small"><span class="en">Stanford University</span><span class="zh">史丹佛大學</span></span></li>
+        <li><div class="row"><strong><span class="en">M.S., Chemistry</span><span class="zh">化學系 碩士</span></strong><span class="when">2023 – 2025</span></div>
+          <span class="muted small"><span class="en">National Taiwan University · Advisor: Prof. Chang-Ming Jiang</span><span class="zh">國立臺灣大學 · 指導教授：Chang-Ming Jiang</span></span></li>
+        <li><div class="row"><strong><span class="en">B.S., Chemistry</span><span class="zh">化學系 學士</span></strong><span class="when">2019 – 2023</span></div>
+          <span class="muted small"><span class="en">National Taiwan University · Undergraduate researcher, Jiang group</span><span class="zh">國立臺灣大學 · Jiang 研究室專題生</span></span></li>
+        <li><div class="row"><strong><span class="en">Teaching Assistant, General Chemistry</span><span class="zh">普通化學 教學助理</span></strong><span class="when">2023 – 2024</span></div>
+          <span class="muted small"><span class="en">National Taiwan University</span><span class="zh">國立臺灣大學</span></span></li>
+        <li><div class="row"><strong><span class="en">President, Event Planning, Chemistry Winter Camp</span><span class="zh">化學營 活動部 部長</span></strong><span class="when">2021 – 2022</span></div>
+          <span class="muted small"><span class="en">National Taiwan University</span><span class="zh">國立臺灣大學</span></span></li>
+      </ul>
+    </section>
+  </div>
+
+  <section id="beyond" class="reveal">
+    <h2><i class="ic" style="--i:url(icons/gamepad-2.svg)"></i><span class="en">Beyond Research</span><span class="zh">研究之外</span></h2>
+    <div class="grid2">
+      <div class="card">
+        <h3><i class="ic" style="--i:url(icons/youtube.svg)"></i><a href="https://www.youtube.com/@aggregate-zone">YouTube · Aggregate</a></h3>
         <p><span class="en">I run a gaming channel featuring Yu-Gi-Oh! Master Duel ranked matches and viewer-submitted replays, with occasional Arknights, StarCraft II and MapleStory videos.</span>
           <span class="zh">我經營一個遊戲頻道，主要分享遊戲王 Master Duel 天梯對戰與觀眾投稿的回放，偶爾也有明日方舟、星海爭霸 2、新楓之谷的影片。</span></p>
         <p style="margin-top:10px"><a href="https://script.google.com/macros/s/AKfycbxRKQg0Zzu6HNSQNCJJQ2k3tYBy5Ib47PfIRQ-tMu3O0T3Qxajd7GyUqfl6_mYR3BM/exec"><span class="en">→ Submit a replay</span><span class="zh">→ 投稿表單</span></a></p>
       </div>
       <div class="card">
-        <h3><a href="https://www.youtube.com/@kuanchutu0107" style="display:inline-flex;align-items:center;gap:8px"><i class="ic" style="--i:url(icons/youtube.svg)"></i>YouTube · Kuan Chu Tu</a></h3>
-        <p><span class="en">My personal YouTube channel.</span>
-          <span class="zh">我的個人 YouTube 頻道。</span></p>
+        <h3><i class="ic" style="--i:url(icons/youtube.svg)"></i><a href="https://www.youtube.com/@kuanchutu0107">YouTube · Kuan Chu Tu</a></h3>
+        <p><span class="en">My personal YouTube channel.</span><span class="zh">我的個人 YouTube 頻道。</span></p>
       </div>
     </div>
   </section>
 
-  <section id="contact">
-    <h2><span class="en">Contact</span><span class="zh">聯絡方式</span></h2>
-    <p>
-      <span class="en">Email: </span><span class="zh">電子郵件：</span><span id="email">gztu [at] stanford [dot] edu</span><br>
-      GitHub: <a href="https://github.com/guanzhutu">github.com/guanzhutu</a><br>
-      LinkedIn: <a href="https://www.linkedin.com/in/kuan-chu-tu">linkedin.com/in/kuan-chu-tu</a><br>
-      Google Scholar: <a href="https://scholar.google.com/citations?user=ehaftlwAAAAJ"><span class="en">Profile</span><span class="zh">個人頁面</span></a>
-    </p>
+  <section id="contact" class="reveal">
+    <h2><i class="ic" style="--i:url(icons/mail.svg)"></i><span class="en">Contact</span><span class="zh">聯絡方式</span></h2>
+    <div class="panel">
+      <p style="margin:0 0 16px"><span class="en">Feel free to reach out about research, collaborations, or anything else.</span><span class="zh">歡迎聯絡我討論研究、合作或任何問題。</span></p>
+      <div class="contact-links">
+        <a class="btn primary mailto" href="#contact"><i class="ic" style="--i:url(icons/mail.svg)"></i><span id="email">gztu [at] stanford [dot] edu</span></a>
+        <a class="btn" href="https://scholar.google.com/citations?user=ehaftlwAAAAJ"><i class="ic" style="--i:url(icons/googlescholar.svg)"></i>Google Scholar</a>
+        <a class="btn" href="https://www.linkedin.com/in/kuan-chu-tu"><i class="ic" style="--i:url(icons/linkedin.svg)"></i>LinkedIn</a>
+        <a class="btn" href="https://github.com/guanzhutu"><i class="ic" style="--i:url(icons/github.svg)"></i>GitHub</a>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 <span class="en">Guan-Zhu Tu</span><span class="zh">凃冠竹</span> ·<span class="en">Hosted on GitHub Pages</span><span class="zh">架設於 GitHub Pages</span></div>
+  <div class="wrap">
+    <span>© 2026 <span class="en">Guan-Zhu Tu</span><span class="zh">凃冠竹</span> · <span class="en">Hosted on GitHub Pages</span><span class="zh">架設於 GitHub Pages</span></span>
+    <span class="social" style="margin:0">
+      <a class="iconbtn" href="https://scholar.google.com/citations?user=ehaftlwAAAAJ" aria-label="Google Scholar"><i class="ic" style="--i:url(icons/googlescholar.svg)"></i></a>
+      <a class="iconbtn" href="https://www.linkedin.com/in/kuan-chu-tu" aria-label="LinkedIn"><i class="ic" style="--i:url(icons/linkedin.svg)"></i></a>
+      <a class="iconbtn" href="https://github.com/guanzhutu" aria-label="GitHub"><i class="ic" style="--i:url(icons/github.svg)"></i></a>
+      <a class="iconbtn" href="https://www.youtube.com/@aggregate-zone" aria-label="YouTube"><i class="ic" style="--i:url(icons/youtube.svg)"></i></a>
+      <a class="iconbtn mailto" href="#contact" aria-label="Email"><i class="ic" style="--i:url(icons/mail.svg)"></i></a>
+    </span>
+  </div>
 </footer>
 
 <script>
@@ -415,6 +512,8 @@
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
+
+  // Language
   function setLang(l) {
     body.dataset.lang = l; root.lang = l === 'zh' ? 'zh-Hant' : 'en';
     document.getElementById('langBtn').textContent = l === 'zh' ? 'EN' : '中文';
@@ -423,15 +522,85 @@
   setLang(store.get('lang') || 'en');
   document.getElementById('langBtn').onclick = () => setLang(body.dataset.lang === 'zh' ? 'en' : 'zh');
 
-  const savedTheme = store.get('theme'); if (savedTheme) root.dataset.theme = savedTheme;
+  // Theme (default dark)
   document.getElementById('themeBtn').onclick = () => {
-    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    root.dataset.theme = dark ? 'light' : 'dark'; store.set('theme', root.dataset.theme);
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    store.set('theme', root.dataset.theme);
   };
 
-  // Turn the obfuscated address into a clickable mailto link at runtime (reduces spam scraping)
-  const u = 'gztu', d = 'stanford.edu', el = document.getElementById('email');
-  el.innerHTML = '<a href="mailto:' + u + '@' + d + '">' + u + '@' + d + '</a>';
+  // Email: assembled at runtime to reduce spam scraping
+  const addr = 'gztu' + '@' + 'stanford.edu';
+  document.getElementById('email').textContent = addr;
+  document.querySelectorAll('.mailto').forEach(a => a.href = 'mailto:' + addr);
+
+  // Reveal sections on scroll
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.08 }) : null;
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+  // Interactive crystal lattice: atoms are pushed away by the cursor and spring back
+  (function () {
+    const cv = document.getElementById('lattice'), ctx = cv.getContext('2d');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W, H, dpr, atoms = [], mouse = { x: -1e4, y: -1e4 }, t0 = performance.now();
+    const css = n => getComputedStyle(root).getPropertyValue(n).trim();
+
+    function build() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const a = W < 700 ? 46 : 58;               // lattice spacing (px)
+      atoms = [];
+      for (let j = -1, row = 0; j * a * 0.866 < H + a; j++, row++) {
+        for (let i = -1; i * a < W + a; i++) {
+          const x = i * a + (row % 2 ? a / 2 : 0), y = j * a * 0.866;   // triangular (close-packed) lattice
+          atoms.push({ x0: x, y0: y, x, y, vx: 0, vy: 0, b: (i + row) % 3 === 0, row });
+        }
+      }
+    }
+
+    function frame(now) {
+      const t = (now - t0) / 1000;
+      ctx.clearRect(0, 0, W, H);
+      const A = css('--atom-a'), B = css('--atom-b'), L = css('--bond');
+      const R = 130;
+      for (const p of atoms) {
+        // gentle thermal vibration
+        const tx = p.x0 + Math.sin(t * 1.3 + p.y0 * 0.05) * 2.2;
+        const ty = p.y0 + Math.cos(t * 1.1 + p.x0 * 0.05) * 2.2;
+        // cursor repulsion
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 2.4; p.vx += dx / d * f; p.vy += dy / d * f; }
+        p.vx += (tx - p.x) * 0.06; p.vy += (ty - p.y) * 0.06;
+        p.vx *= 0.82; p.vy *= 0.82; p.x += p.vx; p.y += p.vy;
+      }
+      // bonds to near neighbours
+      ctx.lineWidth = 1;
+      for (let i = 0; i < atoms.length; i++) {
+        const p = atoms[i];
+        for (let k = i + 1; k < Math.min(i + 40, atoms.length); k++) {
+          const q = atoms[k], dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy);
+          if (d < 72) { ctx.strokeStyle = `rgba(${L},${0.10 * (1 - d / 72) + 0.02})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+        }
+      }
+      // atoms (glow stronger near cursor)
+      for (const p of atoms) {
+        const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y), glow = Math.max(0, 1 - dm / 220);
+        const c = p.b ? B : A, rad = p.b ? 3.6 : 2.4;
+        ctx.fillStyle = `rgba(${c},${0.35 + glow * 0.6})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, rad + glow * 1.6, 0, 6.283); ctx.fill();
+      }
+      if (!reduce) requestAnimationFrame(frame);
+    }
+
+    const hero = cv.parentElement;
+    hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; });
+    window.addEventListener('resize', () => { build(); if (reduce) frame(performance.now()); });
+    document.getElementById('themeBtn').addEventListener('click', () => { if (reduce) frame(performance.now()); });
+    build(); requestAnimationFrame(frame);
+  })();
 </script>
 </body>
 </html>

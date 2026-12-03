@@ -80,6 +80,22 @@
   .brand:hover { text-decoration: none; }
   .links a { color: var(--muted); font-size: 14px; padding: 6px 10px; border-radius: 8px; }
   .links a:hover { color: var(--text); background: var(--bg-2); text-decoration: none; }
+  .links { display: flex; align-items: center; }
+  .dd { position: relative; }
+  .card[id] { scroll-margin-top: 20px; }
+  .dd-btn { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px; background: transparent; border: 0; cursor: pointer; }
+  .dd-btn:hover, .dd.open .dd-btn { color: var(--text); background: var(--bg-2); }
+  .dd-btn .chev { width: 14px; height: 14px; transition: transform .2s; }
+  .dd.open .dd-btn .chev { transform: rotate(180deg); }
+  .dd-menu { position: absolute; top: calc(100% + 8px); left: 50%; transform: translate(-50%, -4px); min-width: 250px; padding: 6px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.12);
+    opacity: 0; visibility: hidden; transition: opacity .15s, transform .15s, visibility .15s; }
+  .dd-menu::before { content: ""; position: absolute; inset: -10px 0 auto 0; height: 10px; }
+  .dd.open .dd-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  @media (hover: hover) { .dd:not(.picked):hover .dd-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); } .dd:not(.picked):hover .dd-btn .chev { transform: rotate(180deg); } }
+  .links .dd-menu a { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; color: var(--text); font-size: 14px; border-radius: 8px; }
+  .links .dd-menu a .ic { color: var(--accent); width: 17px; height: 17px; margin-top: 2px; }
+  .dd-menu small { display: block; color: var(--muted); font-size: 12px; margin-top: 1px; }
   .social { display: flex; gap: 2px; margin-left: 6px; }
   .iconbtn {
     display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
@@ -250,6 +266,7 @@
   <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></g></symbol>
   <symbol id="i-book-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></g></symbol>
   <symbol id="i-chart-line" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="m19 9-5 5-4-4-3 3" /></g></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></g></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></g></symbol>
   <symbol id="i-file-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></g></symbol>
   <symbol id="i-gamepad-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></g></symbol>
@@ -278,7 +295,15 @@
         <a href="#about"><span class="en">About</span><span class="zh">關於我</span></a>
         <a href="#research"><span class="en">Research</span><span class="zh">研究</span></a>
         <a href="#publications"><span class="en">Publications</span><span class="zh">論文</span></a>
-        <a href="#projects"><span class="en">Projects</span><span class="zh">作品</span></a>
+        <div class="dd" id="projDD">
+          <button class="dd-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="en">Projects</span><span class="zh">作品</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <div class="dd-menu" role="menu">
+            <a role="menuitem" href="#manuals"><svg class="ic" aria-hidden="true"><use href="#i-microscope"/></svg><span><span class="en">Lab Manuals</span><span class="zh">儀器教學影片</span><small><span class="en">152 instrument tutorials</span><span class="zh">152 部儀器教學</span></small></span></a>
+            <a role="menuitem" href="#focuslock"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg><span>FocusLock<small><span class="en">Website &amp; app blocker</span><span class="zh">網站／程式封鎖工具</span></small></span></a>
+            <a role="menuitem" href="#yt-aggregate"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg><span>YouTube · Aggregate<small><span class="en">Gaming channel</span><span class="zh">遊戲頻道</span></small></span></a>
+            <a role="menuitem" href="#yt-personal"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg><span>YouTube · Kuan Chu Tu<small><span class="en">Personal channel</span><span class="zh">個人頻道</span></small></span></a>
+          </div>
+        </div>
         <a href="#contact"><span class="en">Contact</span><span class="zh">聯絡</span></a>
       </div>
       <div class="social">
@@ -479,6 +504,57 @@
     </div>
   </section>
 
+  <div class="grid2" style="margin-top:0">
+    <section id="awards" class="reveal">
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg><span class="en">Honors &amp; Awards</span><span class="zh">榮譽與獎項</span></h2>
+      <ul class="plain">
+        <li><span class="date">2025</span><span class="en">Yen Thesis Award, NTU</span><span class="zh">Yen Thesis Award，臺大</span></li>
+        <li><span class="date">2025</span><span class="en">Member, Phi Tau Phi Scholastic Honor Society</span><span class="zh">斐陶斐榮譽學會 會員</span></li>
+        <li><span class="date">2025</span><span class="en">Dean's Award, College of Science, NTU</span><span class="zh">臺大理學院 院長獎</span></li>
+        <li><span class="date">2024</span><span class="en">Outstanding Teaching Assistant Award, NTU</span><span class="zh">臺大 優良教學助理</span></li>
+        <li><span class="date">2023</span><span class="en">Dean's List, Dept. of Chemistry, NTU</span><span class="zh">臺大化學系 書卷獎</span></li>
+        <li><span class="date">2023</span><span class="en">Semiconductor Process Engineer Certification</span><span class="zh">半導體製程工程師能力鑑定</span></li>
+        <li><span class="date">2022</span><span class="en">NSTC College Student Research Scholarship</span><span class="zh">國科會 大專學生研究計畫</span></li>
+      </ul>
+    </section>
+
+    <section id="education" class="reveal">
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg><span class="en">Education &amp; Experience</span><span class="zh">學歷與經歷</span></h2>
+      <ul class="timeline">
+        <li><div class="row"><strong><span class="en">Ph.D., Materials Science &amp; Engineering</span><span class="zh">材料科學與工程 博士班</span></strong><span class="when"><span class="en">Present</span><span class="zh">在學中</span></span></div>
+          <span class="muted small"><span class="en">Stanford University</span><span class="zh">史丹佛大學</span></span></li>
+        <li><div class="row"><strong><span class="en">M.S., Chemistry</span><span class="zh">化學系 碩士</span></strong><span class="when">2023 – 2025</span></div>
+          <span class="muted small"><span class="en">National Taiwan University · Advisor: Prof. Chang-Ming Jiang</span><span class="zh">國立臺灣大學 · 指導教授：Chang-Ming Jiang</span></span></li>
+        <li><div class="row"><strong><span class="en">B.S., Chemistry</span><span class="zh">化學系 學士</span></strong><span class="when">2019 – 2023</span></div>
+          <span class="muted small"><span class="en">National Taiwan University · Undergraduate researcher, Jiang group</span><span class="zh">國立臺灣大學 · Jiang 研究室專題生</span></span></li>
+        <li><div class="row"><strong><span class="en">Teaching Assistant, General Chemistry</span><span class="zh">普通化學 教學助理</span></strong><span class="when">2023 – 2024</span></div>
+          <span class="muted small"><span class="en">National Taiwan University</span><span class="zh">國立臺灣大學</span></span></li>
+      </ul>
+    </section>
+  </div>
+
+  <section id="projects" class="reveal">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-gamepad-2"/></svg><span class="en">Projects</span><span class="zh">作品</span></h2>
+    <div class="grid2">
+      <div class="card" id="yt-aggregate">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg><a href="https://www.youtube.com/@aggregate-zone">YouTube · Aggregate</a></h3>
+        <p><span class="en">I run a gaming channel featuring Yu-Gi-Oh! Master Duel ranked matches and viewer-submitted replays, with occasional Arknights, StarCraft II and MapleStory videos.</span>
+          <span class="zh">我經營一個遊戲頻道，主要分享遊戲王 Master Duel 天梯對戰與觀眾投稿的回放，偶爾也有明日方舟、星海爭霸 2、新楓之谷的影片。</span></p>
+        <p style="margin-top:10px"><a href="https://script.google.com/macros/s/AKfycbxRKQg0Zzu6HNSQNCJJQ2k3tYBy5Ib47PfIRQ-tMu3O0T3Qxajd7GyUqfl6_mYR3BM/exec"><span class="en">→ Submit a replay</span><span class="zh">→ 投稿表單</span></a></p>
+      </div>
+      <div class="card" id="yt-personal">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg><a href="https://www.youtube.com/@kuanchutu0107">YouTube · Kuan Chu Tu</a></h3>
+        <p><span class="en">My personal YouTube channel.</span><span class="zh">我的個人 YouTube 頻道。</span></p>
+      </div>
+      <div class="card" id="focuslock">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg><a href="https://github.com/guanzhutu/FocusLock" data-goatcounter-click="focuslock" data-goatcounter-title="FocusLock (GitHub)">FocusLock</a></h3>
+        <p><span class="en">An open-source Windows website and app blocker I built: strict locks that can't be stopped early, daily time allowances, schedules and Pomodoro — and extra time is earned by finishing English listening lessons and quizzes.</span>
+          <span class="zh">我自己做的開源 Windows 網站／程式封鎖工具：開始後無法提前停止的嚴格封鎖、每日使用額度、定時封鎖與番茄鐘，想多用一點時間就要聽完英文課並通過測驗。</span></p>
+        <p style="margin-top:10px"><a href="https://github.com/guanzhutu/FocusLock" data-goatcounter-click="focuslock-more" data-goatcounter-title="FocusLock (GitHub link)"><span class="en">→ View on GitHub</span><span class="zh">→ 到 GitHub 看看</span></a></p>
+      </div>
+    </div>
+  </section>
+
   <section id="manuals" class="reveal">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg><span class="en">Lab Manuals</span><span class="zh">儀器教學影片</span></h2>
     <p class="muted" style="margin:0 0 16px"><span class="en">152 instrument and data-analysis tutorials I recorded and compiled for the Jiang group at NTU (2022–2025). Open an instrument to see every video, or search by keyword.</span><span class="zh">我在臺大 Jiang 研究室期間（2022–2025）錄製整理的 152 部儀器操作與數據分析教學影片。點開儀器可看到每一部影片，也可以直接搜尋關鍵字。</span></p>
@@ -538,57 +614,6 @@
     </div>
     <p id="mnone" class="muted" hidden><span class="en">No videos match.</span><span class="zh">找不到符合的影片。</span></p>
     <p style="margin-top:14px"><a href="https://www.youtube.com/playlist?list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF" data-goatcounter-click="manuals-playlist" data-goatcounter-title="Lab manuals playlist"><span class="en">→ Full playlist on YouTube</span><span class="zh">→ 到 YouTube 看完整播放清單</span></a></p>
-  </section>
-
-  <div class="grid2" style="margin-top:0">
-    <section id="awards" class="reveal">
-      <h2><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg><span class="en">Honors &amp; Awards</span><span class="zh">榮譽與獎項</span></h2>
-      <ul class="plain">
-        <li><span class="date">2025</span><span class="en">Yen Thesis Award, NTU</span><span class="zh">Yen Thesis Award，臺大</span></li>
-        <li><span class="date">2025</span><span class="en">Member, Phi Tau Phi Scholastic Honor Society</span><span class="zh">斐陶斐榮譽學會 會員</span></li>
-        <li><span class="date">2025</span><span class="en">Dean's Award, College of Science, NTU</span><span class="zh">臺大理學院 院長獎</span></li>
-        <li><span class="date">2024</span><span class="en">Outstanding Teaching Assistant Award, NTU</span><span class="zh">臺大 優良教學助理</span></li>
-        <li><span class="date">2023</span><span class="en">Dean's List, Dept. of Chemistry, NTU</span><span class="zh">臺大化學系 書卷獎</span></li>
-        <li><span class="date">2023</span><span class="en">Semiconductor Process Engineer Certification</span><span class="zh">半導體製程工程師能力鑑定</span></li>
-        <li><span class="date">2022</span><span class="en">NSTC College Student Research Scholarship</span><span class="zh">國科會 大專學生研究計畫</span></li>
-      </ul>
-    </section>
-
-    <section id="education" class="reveal">
-      <h2><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg><span class="en">Education &amp; Experience</span><span class="zh">學歷與經歷</span></h2>
-      <ul class="timeline">
-        <li><div class="row"><strong><span class="en">Ph.D., Materials Science &amp; Engineering</span><span class="zh">材料科學與工程 博士班</span></strong><span class="when"><span class="en">Present</span><span class="zh">在學中</span></span></div>
-          <span class="muted small"><span class="en">Stanford University</span><span class="zh">史丹佛大學</span></span></li>
-        <li><div class="row"><strong><span class="en">M.S., Chemistry</span><span class="zh">化學系 碩士</span></strong><span class="when">2023 – 2025</span></div>
-          <span class="muted small"><span class="en">National Taiwan University · Advisor: Prof. Chang-Ming Jiang</span><span class="zh">國立臺灣大學 · 指導教授：Chang-Ming Jiang</span></span></li>
-        <li><div class="row"><strong><span class="en">B.S., Chemistry</span><span class="zh">化學系 學士</span></strong><span class="when">2019 – 2023</span></div>
-          <span class="muted small"><span class="en">National Taiwan University · Undergraduate researcher, Jiang group</span><span class="zh">國立臺灣大學 · Jiang 研究室專題生</span></span></li>
-        <li><div class="row"><strong><span class="en">Teaching Assistant, General Chemistry</span><span class="zh">普通化學 教學助理</span></strong><span class="when">2023 – 2024</span></div>
-          <span class="muted small"><span class="en">National Taiwan University</span><span class="zh">國立臺灣大學</span></span></li>
-      </ul>
-    </section>
-  </div>
-
-  <section id="projects" class="reveal">
-    <h2><svg class="ic" aria-hidden="true"><use href="#i-gamepad-2"/></svg><span class="en">Projects</span><span class="zh">作品</span></h2>
-    <div class="grid2">
-      <div class="card">
-        <h3><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg><a href="https://www.youtube.com/@aggregate-zone">YouTube · Aggregate</a></h3>
-        <p><span class="en">I run a gaming channel featuring Yu-Gi-Oh! Master Duel ranked matches and viewer-submitted replays, with occasional Arknights, StarCraft II and MapleStory videos.</span>
-          <span class="zh">我經營一個遊戲頻道，主要分享遊戲王 Master Duel 天梯對戰與觀眾投稿的回放，偶爾也有明日方舟、星海爭霸 2、新楓之谷的影片。</span></p>
-        <p style="margin-top:10px"><a href="https://script.google.com/macros/s/AKfycbxRKQg0Zzu6HNSQNCJJQ2k3tYBy5Ib47PfIRQ-tMu3O0T3Qxajd7GyUqfl6_mYR3BM/exec"><span class="en">→ Submit a replay</span><span class="zh">→ 投稿表單</span></a></p>
-      </div>
-      <div class="card">
-        <h3><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg><a href="https://www.youtube.com/@kuanchutu0107">YouTube · Kuan Chu Tu</a></h3>
-        <p><span class="en">My personal YouTube channel.</span><span class="zh">我的個人 YouTube 頻道。</span></p>
-      </div>
-      <div class="card">
-        <h3><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg><a href="https://github.com/guanzhutu/FocusLock" data-goatcounter-click="focuslock" data-goatcounter-title="FocusLock (GitHub)">FocusLock</a></h3>
-        <p><span class="en">An open-source Windows website and app blocker I built: strict locks that can't be stopped early, daily time allowances, schedules and Pomodoro — and extra time is earned by finishing English listening lessons and quizzes.</span>
-          <span class="zh">我自己做的開源 Windows 網站／程式封鎖工具：開始後無法提前停止的嚴格封鎖、每日使用額度、定時封鎖與番茄鐘，想多用一點時間就要聽完英文課並通過測驗。</span></p>
-        <p style="margin-top:10px"><a href="https://github.com/guanzhutu/FocusLock" data-goatcounter-click="focuslock-more" data-goatcounter-title="FocusLock (GitHub link)"><span class="en">→ View on GitHub</span><span class="zh">→ 到 GitHub 看看</span></a></p>
-      </div>
-    </div>
   </section>
 
   <section id="contact" class="reveal">
@@ -750,6 +775,19 @@
   q.addEventListener('input', run);
   const ph = () => q.placeholder = q.dataset[document.body.dataset.lang === 'zh' ? 'phZh' : 'phEn'];
   new MutationObserver(ph).observe(document.body, { attributes: true, attributeFilter: ['data-lang'] }); ph();
+})();
+</script>
+<script>
+// Projects dropdown in the header
+(() => {
+  const dd = document.getElementById('projDD'); if (!dd) return;
+  const btn = dd.querySelector('.dd-btn');
+  const set = open => { dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+  btn.addEventListener('click', e => { e.stopPropagation(); set(!dd.classList.contains('open')); });
+  dd.querySelectorAll('.dd-menu a').forEach(a => a.addEventListener('click', () => { set(false); btn.blur(); dd.classList.add('picked'); }));
+  dd.addEventListener('mouseleave', () => dd.classList.remove('picked'));
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
 </script>
 <script data-goatcounter="https://justustu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

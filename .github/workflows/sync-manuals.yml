@@ -1,0 +1,47 @@
+name: Sync Lab Manuals
+
+# Rebuilds the Lab Manuals section of index.html from the YouTube playlist every day,
+# and commits only when titles, lengths or videos changed.
+on:
+  schedule:
+    - cron: "0 10 * * *"   # daily 10:00 UTC (02:00 Pacific / 18:00 Taiwan)
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+  push:
+    branches: [main]
+    paths:
+      - tools/update_manuals.py
+      - .github/workflows/sync-manuals.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-manuals
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install yt-dlp
+        run: pip install --upgrade yt-dlp
+
+      - name: Rebuild Lab Manuals
+        run: python tools/update_manuals.py
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then
+            echo "Playlist unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Sync Lab Manuals with YouTube playlist"
+          git push

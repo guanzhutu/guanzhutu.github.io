@@ -54,10 +54,16 @@ def fmt(sec):
     return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
 
 def fetch():
-    out = subprocess.run([sys.executable, "-m", "yt_dlp", "--flat-playlist", "-J",
-                          f"https://www.youtube.com/playlist?list={PLAYLIST}"],
-                         capture_output=True, text=True, encoding="utf-8", check=True).stdout
-    return [e for e in json.loads(out)["entries"] if e.get("title") not in (None, "[Private video]", "[Deleted video]")]
+    r = subprocess.run([sys.executable, "-m", "yt_dlp", "--flat-playlist", "-J",
+                        f"https://www.youtube.com/playlist?list={PLAYLIST}"],
+                       capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        sys.exit("yt-dlp failed:\n" + r.stderr[-2000:])
+    entries = [e for e in json.loads(r.stdout)["entries"]
+               if e.get("title") not in (None, "[Private video]", "[Deleted video]")]
+    if not entries:   # never wipe the section because of a bad fetch
+        sys.exit("Playlist came back empty; index.html left unchanged.")
+    return entries
 
 def build(entries):
     e = html.escape

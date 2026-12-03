@@ -43,5 +43,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Sync Lab Manuals with YouTube playlist"
+          git add index.html tools/manuals_titles.json
+          git commit -m "Sync Lab Manuals with YouTube playlist"
           git push

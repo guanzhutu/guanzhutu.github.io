@@ -8,10 +8,11 @@ in square brackets, e.g. "[UV-Vis] Reflection Measurement Part 1". Tags are grou
 into cards by CATS below; a tag not listed there goes into an "Other" card, so a new
 instrument still shows up, and the script prints a note so you can file it properly.
 """
-import html, json, pathlib, re, subprocess, sys
+import html, json, pathlib, re, subprocess, sys, urllib.parse, urllib.request
 
 PLAYLIST = "PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF"
 SITE = pathlib.Path(__file__).resolve().parent.parent / "index.html"
+STATE = pathlib.Path(__file__).resolve().parent / "manuals_titles.json"   # last accepted full titles
 
 # (card icon, English heading, Chinese heading, [(display name, tag in brackets, extra search words)])
 CATS = [
@@ -65,6 +66,33 @@ def fetch():
         sys.exit("Playlist came back empty; index.html left unchanged.")
     return entries
 
+def oembed_title(vid):
+    url = "https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(f"https://www.youtube.com/watch?v={vid}")
+    try:
+        with urllib.request.urlopen(url, timeout=20) as r:
+            return json.load(r)["title"]
+    except Exception as ex:
+        print(f"  oEmbed failed for {vid}: {ex}")
+        return None
+
+def reconcile(entries):
+    """YouTube's playlist listing is sometimes served from a stale cache (seen on GitHub's
+    servers), which would undo a rename. Accept a changed title only when the video's own
+    oEmbed title agrees; otherwise keep the last accepted title and try again next run."""
+    prev = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+    for v in entries:
+        old = prev.get(v["id"])
+        if old is None or old == v["title"]:
+            continue
+        check = oembed_title(v["id"])
+        if check == v["title"]:
+            print(f"  renamed: {old!r} -> {v['title']!r}")
+        else:
+            print(f"  kept {old!r} (playlist says {v['title']!r}, video page says {check!r})")
+            v["title"] = old
+    STATE.write_text(json.dumps({v["id"]: v["title"] for v in entries}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    return entries
+
 def build(entries):
     e = html.escape
     groups, order = {}, []
@@ -106,7 +134,7 @@ def build(entries):
 
 def main():
     s = SITE.read_text(encoding="utf-8")
-    cards, total = build(fetch())
+    cards, total = build(reconcile(fetch()))
     s, n = re.subn(r'(<div class="grid2 manuals">\n).*?(\n    </div>\n    <p id="mnone")',
                    lambda m: m.group(1) + cards + m.group(2), s, count=1, flags=re.S)
     assert n == 1, "Lab Manuals card grid not found in index.html"

@@ -248,7 +248,25 @@
     html { scroll-behavior: auto; }
   }
 
-  @media (max-width: 860px) { .links { display: none; } }
+  .menubtn, .mnav { display: none; }
+  .menubtn .i-x { display: none; }
+  @media (max-width: 860px) {
+    .links { display: none; }
+    .menubtn { display: inline-grid; margin-left: 4px; }
+    .menu-open .menubtn .i-menu { display: none; }
+    .menu-open .menubtn .i-x { display: inline-block; }
+    .mnav { display: block; max-height: 0; overflow: hidden; transition: max-height .25s ease; border-top: 1px solid transparent; }
+    .menu-open .mnav { max-height: calc(100vh - 60px); overflow-y: auto; border-top-color: var(--line); }
+    .mnav .wrap { display: flex; flex-direction: column; padding-top: 8px; padding-bottom: 14px; }
+    .mnav a { color: var(--text); padding: 11px 8px; border-radius: 8px; font-size: 15.5px; }
+    .mnav a:hover, .mnav a:active { background: var(--bg-2); text-decoration: none; }
+    .mnav-group { color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 12px 8px 2px; }
+    .mnav a.sub { display: flex; align-items: center; gap: 10px; padding-left: 14px; font-size: 15px; }
+    .mnav a.sub .ic { color: var(--accent); width: 17px; height: 17px; }
+    .mnav-social { display: flex; align-items: center; gap: 4px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .mnav-social .iconbtn { padding: 0; color: var(--muted); }
+    .mnav-social .cvlink { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; }
+  }
   @media (max-width: 700px) {
     .social .opt { display: none; }
     .tiles { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: -70px; }
@@ -276,6 +294,7 @@
   <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /> <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /> <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></g></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /></g></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></g></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <line x1="12" x2="12" y1="19" y2="22" /></g></symbol>
   <symbol id="i-microscope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></g></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></g></symbol>
@@ -284,6 +303,7 @@
   <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></g></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></g></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></g></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></g></symbol>
   <symbol id="i-youtube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /> <path d="m10 15 5-3-5-3z" /></g></symbol>
   <symbol id="i-zap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></g></symbol>
 </svg>
@@ -314,7 +334,28 @@
         <button class="iconbtn" id="themeBtn" type="button" title="Toggle light / dark" aria-label="Toggle light or dark mode"><svg class="ic i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
       </div>
       <button class="langbtn" id="langBtn" type="button">中文</button>
+      <button class="iconbtn menubtn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg class="ic i-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ic i-x" aria-hidden="true"><use href="#i-x"/></svg></button>
     </nav>
+  </div>
+  <div class="mnav" id="mnav">
+    <div class="wrap">
+      <a href="#about"><span class="en">About</span><span class="zh">關於我</span></a>
+      <a href="#research"><span class="en">Research</span><span class="zh">研究</span></a>
+      <a href="#publications"><span class="en">Publications</span><span class="zh">論文</span></a>
+      <div class="mnav-group"><span class="en">Projects</span><span class="zh">作品</span></div>
+      <a class="sub" href="#manuals"><svg class="ic" aria-hidden="true"><use href="#i-microscope"/></svg><span class="en">Lab Manuals</span><span class="zh">儀器教學影片</span></a>
+      <a class="sub" href="#focuslock"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>FocusLock</a>
+      <a class="sub" href="#yt-aggregate"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube · Aggregate</a>
+      <a class="sub" href="#yt-personal"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube · Kuan Chu Tu</a>
+      <a href="#contact"><span class="en">Contact</span><span class="zh">聯絡</span></a>
+      <div class="mnav-social">
+        <a class="iconbtn" href="https://scholar.google.com/citations?user=ehaftlwAAAAJ" aria-label="Google Scholar"><svg class="ic" aria-hidden="true"><use href="#i-googlescholar"/></svg></a>
+        <a class="iconbtn" href="https://www.linkedin.com/in/kuan-chu-tu" aria-label="LinkedIn"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+        <a class="iconbtn" href="https://github.com/guanzhutu" aria-label="GitHub"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></a>
+        <a class="iconbtn mailto" href="#contact" aria-label="Email"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></a>
+        <a class="cvlink" href="cv.pdf" data-goatcounter-click="cv-mobile-menu" data-goatcounter-title="CV (mobile menu)"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>CV</a>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -788,6 +829,18 @@
   dd.addEventListener('mouseleave', () => dd.classList.remove('picked'));
   document.addEventListener('click', e => { if (!dd.contains(e.target)) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
+</script>
+<script>
+// Mobile menu
+(() => {
+  const btn = document.getElementById('menuBtn'), hdr = document.querySelector('header'); if (!btn) return;
+  const set = open => { hdr.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu'); };
+  btn.addEventListener('click', e => { e.stopPropagation(); set(!hdr.classList.contains('menu-open')); });
+  document.querySelectorAll('#mnav a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('click', e => { if (!hdr.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  matchMedia('(min-width: 861px)').addEventListener('change', e => { if (e.matches) set(false); });
 })();
 </script>
 <script data-goatcounter="https://justustu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

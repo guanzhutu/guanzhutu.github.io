@@ -198,6 +198,10 @@
   .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tags span { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); color: var(--text); }
+  .tags a { font-size: 13px; padding: 3px 4px 3px 10px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: border-color .2s, color .2s; }
+  .tags a:hover { border-color: var(--accent); color: var(--accent); }
+  .tags a b { font-weight: 600; font-size: 11.5px; min-width: 20px; text-align: center; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+  .manuals .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
   .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
 
@@ -229,6 +233,7 @@
   <symbol id="i-atom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1" /> <path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z" /> <path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z" /></g></symbol>
   <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></g></symbol>
   <symbol id="i-book-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></g></symbol>
+  <symbol id="i-chart-line" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="m19 9-5 5-4-4-3 3" /></g></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></g></symbol>
   <symbol id="i-file-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></g></symbol>
   <symbol id="i-gamepad-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></g></symbol>
@@ -455,6 +460,34 @@
         <div class="tags"><span>XAS (TLS17C / TPS44A)</span><span>VT-XRD (TPS09A)</span><span>RSM</span><span>Pump–probe resonant scattering</span></div>
       </div>
     </div>
+  </section>
+
+  <section id="manuals" class="reveal">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg><span class="en">Lab Manuals</span><span class="zh">儀器教學影片</span></h2>
+    <p class="muted" style="margin:0 0 16px"><span class="en">152 instrument and data-analysis tutorials I recorded and compiled for the Jiang group at NTU (2022–2025). Click an instrument to start its videos.</span><span class="zh">我在臺大 Jiang 研究室期間（2022–2025）錄製整理的 152 部儀器操作與數據分析教學影片，點選儀器即可從第一部開始播放。</span></p>
+    <div class="grid2 manuals">
+      <div class="card">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span class="en">Synthesis &amp; fabrication</span><span class="zh">薄膜製備與元件製作</span></h3>
+        <div class="tags"><a href="https://www.youtube.com/watch?v=-ZN5W5LUXbo&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">Pulsed Laser Deposition<b>16</b></a><a href="https://www.youtube.com/watch?v=hHIX-EZLeOE&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">Sputter<b>11</b></a><a href="https://www.youtube.com/watch?v=fag3iY9eshY&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">Spin coater<b>2</b></a><a href="https://www.youtube.com/watch?v=4h5FJgXD6EI&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">Tube furnace<b>11</b></a><a href="https://www.youtube.com/watch?v=s_8GhAAAfuc&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">Box furnace<b>2</b></a><a href="https://www.youtube.com/watch?v=pEtmW__Hp_U&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">Hydrothermal autoclave<b>1</b></a><a href="https://www.youtube.com/watch?v=NL4BbWQ-_-E&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">Electrode fabrication<b>9</b></a></div>
+      </div>
+      <div class="card">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-microscope"/></svg><span class="en">Characterization</span><span class="zh">材料分析</span></h3>
+        <div class="tags"><a href="https://www.youtube.com/watch?v=YfDL0u3DAoY&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">XRD<b>6</b></a><a href="https://www.youtube.com/watch?v=m3fLmvcTwJA&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">UV-Vis<b>9</b></a><a href="https://www.youtube.com/watch?v=vSx7SCKAQQE&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">Photoluminescence<b>1</b></a><a href="https://www.youtube.com/watch?v=EeEY_e_B96o&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">Andor<b>3</b></a><a href="https://www.youtube.com/watch?v=0zGPl4qjPuU&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">SEM<b>1</b></a><a href="https://www.youtube.com/watch?v=uFC_L5aHXQ0&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">ICP-MS<b>23</b></a><a href="https://www.youtube.com/watch?v=yvKiWQ_vP5Y&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">Sheet resistance<b>1</b></a></div>
+      </div>
+      <div class="card">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg><span class="en">(Photo)electrochemistry</span><span class="zh">（光）電化學</span></h3>
+        <div class="tags"><a href="https://www.youtube.com/watch?v=-s3MDqubzZE&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">Zahner<b>27</b></a><a href="https://www.youtube.com/watch?v=RXs2Vm6kewY&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">Autolab<b>11</b></a><a href="https://www.youtube.com/watch?v=tSENFKuUMqQ&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">Gas chromatography<b>1</b></a></div>
+      </div>
+      <div class="card">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg><span class="en">Synchrotron (NSRRC)</span><span class="zh">同步輻射（NSRRC）</span></h3>
+        <div class="tags"><a href="https://www.youtube.com/watch?v=yP22PWYDmbA&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">XAS<b>7</b></a><a href="https://www.youtube.com/watch?v=-owQGNI1mas&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">RIXS<b>5</b></a></div>
+      </div>
+      <div class="card">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-chart-line"/></svg><span class="en">Data analysis</span><span class="zh">數據分析</span></h3>
+        <div class="tags"><a href="https://www.youtube.com/watch?v=qUbsAyCQ1V0&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">CasaXPS<b>3</b></a><a href="https://www.youtube.com/watch?v=iXscxdBWI9Y&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">Igor Pro<b>1</b></a><a href="https://www.youtube.com/watch?v=RsMFpY5-NG4&amp;list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF">ImageJ<b>1</b></a></div>
+      </div>
+    </div>
+    <p style="margin-top:14px"><a href="https://www.youtube.com/playlist?list=PLdTzv0UsPDUmKgmrBOFFYHhz5m9t3N4yF" data-goatcounter-click="manuals-playlist" data-goatcounter-title="Lab manuals playlist"><span class="en">→ Full playlist on YouTube</span><span class="zh">→ 到 YouTube 看完整播放清單</span></a></p>
   </section>
 
   <div class="grid2" style="margin-top:0">

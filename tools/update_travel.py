@@ -16,6 +16,11 @@ Trips come from two places:
          📍 屏東縣 大鵬灣 / Dapeng Bay = 大鵬灣、Dapeng
      Videos whose title contains a keyword go there; the rest stay with the lines without "=".
      Entries in travel_trips.json win over 📍 lines for the same playlist.
+  3. Otherwise, new channel playlists are grouped automatically by the county in each video's
+     "🗺️ 地址：…" description line (written by the Shorts uploader); videos with no address go to the
+     playlist's most common county. Results per video are kept in tools/travel_cache.json, so each video
+     is looked up once. Playlists whose title matches NOT_TRAVEL (songs, lectures, random clips ...) are skipped.
+     "python tools/update_travel.py --seed" marks all current videos as already checked.
 Needs yt-dlp (pip install yt-dlp). Also runs daily on GitHub (.github/workflows/sync-manuals.yml).
 """
 import json, pathlib, re, subprocess, sys
@@ -141,35 +146,84 @@ def parse_pins(desc, title):
         stops.append(stop)
     return {"title": {"en": short, "zh": short}, "stops": stops} if stops else None
 
-def scan_channel(known):
-    """Trips from 📍 lines in the channel's playlist descriptions (skips playlists already in travel_trips.json)."""
+CACHE = HERE / "travel_cache.json"   # video id -> place read from its description ("" = none / old video)
+# Channel playlists that are never travel trips (matched against the playlist title)
+NOT_TRAVEL = re.compile(r"Random Clips|Ramdom Clips|Lecture|Songs|Meeting|Manual|BGM|Featured|Oral Defense|"
+                        r"Chemistry|Physics|Spectroscopy|Renovation|NSRRC|Beamtime", re.I)
+ADDR_LINE = re.compile(r"(?:🗺️?\s*地址|📍\s*拍攝地點)\s*[:：]\s*(.+)")
+
+def video_place(desc):
+    """'🗺️ 地址：新北市瑞芳區…' (written by the Shorts uploader) -> 'TW:新北市'; '' if none found."""
+    for text in ADDR_LINE.findall(desc or ""):
+        hits = [(text.find(k), k) for k in TW_COUNTY if not k.isascii() and k in text]
+        if hits:
+            return "TW:" + county_names(min(hits)[1])[0]
+    return ""
+
+def auto_trip(pl_id, title, entries, cache):
+    """Group a playlist's videos by the county in each video's address; None if no video has one."""
+    for e in entries:
+        if e["id"] not in cache:
+            try:
+                cache[e["id"]] = video_place(ytdlp_json(f"https://www.youtube.com/watch?v={e['id']}",
+                                                        "--skip-download").get("description"))
+            except Exception as err:   # try again tomorrow
+                print(f"  could not read video {e['id']}: {str(err)[-200:]}")
+    found = {e["id"]: cache.get(e["id"]) for e in entries if cache.get(e["id"])}
+    if not found:
+        return None
+    order = []
+    for pl in found.values():
+        if pl not in order:
+            order.append(pl)
+    main = max(order, key=list(found.values()).count)   # videos with no address go to the main place
+    stops = []
+    for pl in order:
+        ids = [e["id"] for e in entries if found.get(e["id"], main) == pl]
+        zh, en = county_names(pl[3:])
+        stops.append({"place": pl, "city": {"zh": zh, "en": en}, "ids": ids})
+    short = re.sub(r"^\d{4}(-\d{4})?_\s*", "", title)
+    return {"playlist": pl_id, "title": {"en": short, "zh": short}, "stops": stops}
+
+def scan_channel(known, seed=False):
+    """New trips from the channel's playlists (anything not in travel_trips.json and not NOT_TRAVEL):
+    a 📍 line in the playlist description wins; otherwise each video's 🗺️ address decides its county."""
     try:
         lists = ytdlp_json(f"https://www.youtube.com/channel/{CHANNEL}/playlists")["entries"]
     except Exception as e:
         print(f"Channel scan failed, using travel_trips.json only: {e}")
         return []
+    cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
     found = []
     for pl in lists:
-        if pl["id"] in known:
+        if pl["id"] in known or NOT_TRAVEL.search(pl.get("title") or ""):
             continue
         try:
-            meta = ytdlp_json(f"https://www.youtube.com/playlist?list={pl['id']}", "--playlist-items", "0")
+            meta = ytdlp_json(f"https://www.youtube.com/playlist?list={pl['id']}")
         except Exception as e:
             print(f"  could not read {pl.get('title')!r}: {e}")
             continue
-        trip = parse_pins(meta.get("description"), meta.get("title") or pl.get("title") or pl["id"])
+        title = meta.get("title") or pl.get("title") or pl["id"]
+        entries = [e for e in meta.get("entries") or [] if e.get("title") not in (None, "[Private video]", "[Deleted video]")]
+        if seed:   # mark today's videos as old (no address) so only future uploads get looked up
+            for e in entries:
+                cache.setdefault(e["id"], "")
+            continue
+        trip = parse_pins(meta.get("description"), title)
+        trip = {"playlist": pl["id"], **trip} if trip else auto_trip(pl["id"], title, entries, cache)
         if trip:
-            print(f"  📍 {meta.get('title')}: {trip['stops'][0]['place']}")
-            found.append({"playlist": pl["id"], **trip})
+            print(f"  auto: {title}: " + ", ".join(f"{st['city']['zh']} {len(st.get('ids') or [])}" for st in trip["stops"]))
+            found.append(trip)
+    CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     return found
 
 def build():
     cfg = json.loads(TRIPS.read_text(encoding="utf-8"))
-    trips = cfg["trips"] + scan_channel({t["playlist"] for t in cfg["trips"]})
+    trips = cfg["trips"] + scan_channel({t["playlist"] for t in cfg["trips"]}, seed="--seed" in sys.argv)
     out = []
     for t in trips:
         name, entries = fetch(t["playlist"])
-        stops = [dict(s, rx=re.compile(s.get("match", ".*"), re.I), videos=[]) for s in t["stops"]]
+        stops = [dict(s, rx=re.compile(s.get("match", ".*"), re.I), ids=set(s.get("ids") or ()), videos=[]) for s in t["stops"]]
         dates = []
         for v in entries:
             title = v["title"]
@@ -178,7 +232,7 @@ def build():
             shown = (m.group(4) if m else title).strip() or title
             if date:
                 dates.append(date)
-            stop = next((s for s in stops if s["rx"].search(title)), None)
+            stop = next((s for s in stops if (v["id"] in s["ids"] if s["ids"] else s["rx"].search(title))), None)
             if stop is None:
                 print(f"  no stop matched, skipped: {title}")
                 continue

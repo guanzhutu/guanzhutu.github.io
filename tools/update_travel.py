@@ -3,15 +3,23 @@
 Usage (from the Personal_Website folder):
     python tools/update_travel.py
 
-Trips, places and the title rules that sort videos into cities live in
-tools/travel_trips.json. Needs yt-dlp (pip install yt-dlp). Also runs daily on
-GitHub (.github/workflows/sync-manuals.yml).
+Trips come from two places:
+  1. tools/travel_trips.json - hand-written entries (several cities per playlist, pins, title rules).
+  2. Any playlist on the channel whose description has a line starting with 📍, e.g.
+         📍 臺北市
+         📍 臺北市 臺北動物園 / Taipei Zoo
+         📍 JP 京都 / Kyoto @35.0116,135.7681
+     = place (Taiwan county name or ISO country code), optional "中文 / English" name,
+     optional "@lat,lon" pin. Several 📍 lines = one trip covering several places.
+     Entries in travel_trips.json win over 📍 lines for the same playlist.
+Needs yt-dlp (pip install yt-dlp). Also runs daily on GitHub (.github/workflows/sync-manuals.yml).
 """
 import json, pathlib, re, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SITE = HERE.parent / "index.html"
 TRIPS = HERE / "travel_trips.json"
+CHANNEL = "UCWbAptTwLiiPZBKAZDiQ7hw"   # Kuan Chu Tu - scanned for 📍 playlists
 
 # ISO 3166 alpha-2 -> numeric (the ids used by the world map). Add a line if you visit somewhere new.
 ISO_NUM = {
@@ -65,10 +73,84 @@ def fetch(playlist):
         sys.exit(f"Playlist {playlist} came back empty; index.html left unchanged.")
     return d.get("title") or playlist, entries
 
+def ytdlp_json(url, *extra):
+    r = subprocess.run([sys.executable, "-m", "yt_dlp", "--flat-playlist", "-J", *extra, url],
+                       capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        raise RuntimeError(r.stderr[-500:])
+    return json.loads(r.stdout)
+
+PIN_LINE = re.compile(r"^\s*📍\s*(.+?)\s*$", re.M)
+LATLON = re.compile(r"\s*@\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$")
+
+def county_names(name):
+    """'臺北市' -> ('臺北市', 'Taipei City')"""
+    cid = TW_COUNTY[name]
+    zh = next(k for k, v in TW_COUNTY.items() if v == cid and not k.isascii())   # first spelling = official (臺)
+    en = next(k for k, v in TW_COUNTY.items() if v == cid and k.isascii())
+    return zh, en
+
+def parse_pins(desc, title):
+    """📍 lines in a playlist description -> a travel_trips.json-style trip, or None."""
+    places, names, pin = [], [], None
+    for line in PIN_LINE.findall(desc or ""):
+        m = LATLON.search(line)
+        if m:
+            pin = pin or (float(m.group(1)), float(m.group(2)))
+            line = line[:m.start()]
+        tok, rest = (line.split(None, 1) + [""])[:2]   # any whitespace, incl. full-width space
+        rest = rest.strip()
+        if tok in TW_COUNTY:
+            places.append("TW:" + tok)
+            dz, de = county_names(tok)
+        elif re.fullmatch(r"[A-Za-z]{2}", tok) and tok.upper() in ISO_NUM:
+            places.append(tok.upper())
+            dz = de = re.sub(r"^\d{4}(-\d{4})?_\s*", "", title)
+        else:
+            print(f"  📍 not understood in {title!r}: {line!r} (use a Taiwan county like 臺北市 or a country code like JP)")
+            continue
+        if rest:
+            zh, en = (re.split(r"[/／]", rest, maxsplit=1) + [""])[:2]   # "中文 / English"
+            dz, de = zh.strip(), (en.strip() or zh.strip())
+        if (dz, de) not in names:
+            names.append((dz, de))
+    if not places:
+        return None
+    short = re.sub(r"^\d{4}(-\d{4})?_\s*", "", title)
+    stop = {"place": places if len(places) > 1 else places[0],
+            "city": {"zh": "、".join(n[0] for n in names), "en": " & ".join(n[1] for n in names)},
+            "match": ".*"}
+    if pin:
+        stop["lat"], stop["lon"] = pin
+    return {"title": {"en": short, "zh": short}, "stops": [stop]}
+
+def scan_channel(known):
+    """Trips from 📍 lines in the channel's playlist descriptions (skips playlists already in travel_trips.json)."""
+    try:
+        lists = ytdlp_json(f"https://www.youtube.com/channel/{CHANNEL}/playlists")["entries"]
+    except Exception as e:
+        print(f"Channel scan failed, using travel_trips.json only: {e}")
+        return []
+    found = []
+    for pl in lists:
+        if pl["id"] in known:
+            continue
+        try:
+            meta = ytdlp_json(f"https://www.youtube.com/playlist?list={pl['id']}", "--playlist-items", "0")
+        except Exception as e:
+            print(f"  could not read {pl.get('title')!r}: {e}")
+            continue
+        trip = parse_pins(meta.get("description"), meta.get("title") or pl.get("title") or pl["id"])
+        if trip:
+            print(f"  📍 {meta.get('title')}: {trip['stops'][0]['place']}")
+            found.append({"playlist": pl["id"], **trip})
+    return found
+
 def build():
     cfg = json.loads(TRIPS.read_text(encoding="utf-8"))
+    trips = cfg["trips"] + scan_channel({t["playlist"] for t in cfg["trips"]})
     out = []
-    for t in cfg["trips"]:
+    for t in trips:
         name, entries = fetch(t["playlist"])
         stops = [dict(s, rx=re.compile(s.get("match", ".*"), re.I), videos=[]) for s in t["stops"]]
         dates = []

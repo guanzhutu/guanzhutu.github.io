@@ -150,7 +150,8 @@ CACHE = HERE / "travel_cache.json"   # video id -> place read from its descripti
 # Channel playlists that are never travel trips (matched against the playlist title)
 NOT_TRAVEL = re.compile(r"Random Clips|Ramdom Clips|Lecture|Songs|Meeting|Manual|BGM|Featured|Oral Defense|"
                         r"Chemistry|Physics|Spectroscopy|Renovation|NSRRC|Beamtime", re.I)
-ADDR_LINE = re.compile(r"(?:🗺️?\s*地址|📍\s*拍攝地點)\s*[:：]\s*(.+)")
+# "🗺️ 地址：…" (Shorts uploader), "📍 拍攝地點：…", or a bare "📍400台灣臺中市…" line
+ADDR_LINE = re.compile(r"(?:🗺️?\s*地址\s*[:：]|📍\s*(?:拍攝地點\s*[:：])?)\s*(?:\d{3,6}\s*)?(?:[台臺]灣\s*)?(.+)")
 
 # Country names as the Shorts uploader writes them at the start of overseas addresses ("日本京都府…")
 COUNTRY_ZH = {

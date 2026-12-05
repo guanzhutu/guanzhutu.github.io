@@ -11,6 +11,10 @@ Trips come from two places:
          📍 JP 京都 / Kyoto @35.0116,135.7681
      = place (Taiwan county name or ISO country code), optional "中文 / English" name,
      optional "@lat,lon" pin. Several 📍 lines = one trip covering several places.
+     To split some videos off to another place, end that line with "= keywords":
+         📍 高雄市 高雄 / Kaohsiung
+         📍 屏東縣 大鵬灣 / Dapeng Bay = 大鵬灣、Dapeng
+     Videos whose title contains a keyword go there; the rest stay with the lines without "=".
      Entries in travel_trips.json win over 📍 lines for the same playlist.
 Needs yt-dlp (pip install yt-dlp). Also runs daily on GitHub (.github/workflows/sync-manuals.yml).
 """
@@ -91,38 +95,51 @@ def county_names(name):
     return zh, en
 
 def parse_pins(desc, title):
-    """📍 lines in a playlist description -> a travel_trips.json-style trip, or None."""
-    places, names, pin = [], [], None
+    """📍 lines in a playlist description -> a travel_trips.json-style trip, or None.
+
+    Lines without '=' are the main place(s) and get every video not claimed elsewhere
+    (several such lines = one stop covering several places). A line ending in
+    '= keyword、keyword' is its own stop and takes the videos whose title contains a keyword.
+    """
+    short = re.sub(r"^\d{4}(-\d{4})?_\s*", "", title)
+    main = {"places": [], "names": [], "pin": None}
+    side = []
     for line in PIN_LINE.findall(desc or ""):
-        m = LATLON.search(line)
+        line, eq, kw = (re.split(r"([=＝])", line, maxsplit=1) + ["", ""])[:3]   # "... = keyword、keyword"
+        pin, m = None, LATLON.search(line)
         if m:
-            pin = pin or (float(m.group(1)), float(m.group(2)))
-            line = line[:m.start()]
+            pin, line = (float(m.group(1)), float(m.group(2))), line[:m.start()]
         tok, rest = (line.split(None, 1) + [""])[:2]   # any whitespace, incl. full-width space
         rest = rest.strip()
         if tok in TW_COUNTY:
-            places.append("TW:" + tok)
-            dz, de = county_names(tok)
+            place, (dz, de) = "TW:" + tok, county_names(tok)
         elif re.fullmatch(r"[A-Za-z]{2}", tok) and tok.upper() in ISO_NUM:
-            places.append(tok.upper())
-            dz = de = re.sub(r"^\d{4}(-\d{4})?_\s*", "", title)
+            place, dz, de = tok.upper(), short, short
         else:
             print(f"  📍 not understood in {title!r}: {line!r} (use a Taiwan county like 臺北市 or a country code like JP)")
             continue
         if rest:
             zh, en = (re.split(r"[/／]", rest, maxsplit=1) + [""])[:2]   # "中文 / English"
             dz, de = zh.strip(), (en.strip() or zh.strip())
-        if (dz, de) not in names:
-            names.append((dz, de))
-    if not places:
-        return None
-    short = re.sub(r"^\d{4}(-\d{4})?_\s*", "", title)
-    stop = {"place": places if len(places) > 1 else places[0],
-            "city": {"zh": "、".join(n[0] for n in names), "en": " & ".join(n[1] for n in names)},
-            "match": ".*"}
-    if pin:
-        stop["lat"], stop["lon"] = pin
-    return {"title": {"en": short, "zh": short}, "stops": [stop]}
+        words = [w.strip() for w in re.split(r"[|,，、;；]", kw) if w.strip()]
+        if eq and words:
+            side.append({"place": place, "city": {"zh": dz, "en": de},
+                         "match": "|".join(re.escape(w) for w in words),
+                         **({"lat": pin[0], "lon": pin[1]} if pin else {})})
+            continue
+        main["places"].append(place)
+        if (dz, de) not in main["names"]:
+            main["names"].append((dz, de))
+        main["pin"] = main["pin"] or pin
+    stops = side[:]
+    if main["places"]:
+        p, n = main["places"], main["names"]
+        stop = {"place": p if len(p) > 1 else p[0],
+                "city": {"zh": "、".join(x[0] for x in n), "en": " & ".join(x[1] for x in n)}, "match": ".*"}
+        if main["pin"]:
+            stop["lat"], stop["lon"] = main["pin"]
+        stops.append(stop)
+    return {"title": {"en": short, "zh": short}, "stops": stops} if stops else None
 
 def scan_channel(known):
     """Trips from 📍 lines in the channel's playlist descriptions (skips playlists already in travel_trips.json)."""

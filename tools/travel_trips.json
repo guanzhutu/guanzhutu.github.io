@@ -193,6 +193,25 @@
       ]
     },
     {
+      "playlist": "PLF5D5jnxKc1w",
+      "title": {
+        "en": "NSRRC",
+        "zh": "國家同步輻射研究中心"
+      },
+      "stops": [
+        {
+          "place": "TW:新竹市",
+          "city": {
+            "en": "NSRRC (Hsinchu)",
+            "zh": "國家同步輻射研究中心（新竹）"
+          },
+          "lat": 24.791,
+          "lon": 121.004,
+          "match": ".*"
+        }
+      ]
+    },
+    {
       "playlist": "PLag7im5sdghQ",
       "title": {
         "en": "Taipei Zoo",

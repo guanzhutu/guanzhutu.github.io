@@ -50,6 +50,9 @@ def place_key(place):
         sys.exit(f"Country code {place!r} is not in ISO_NUM in update_travel.py - add it there.")
     return "C" + num
 
+def first(place):
+    return place[0] if isinstance(place, list) else place
+
 def fetch(playlist):
     r = subprocess.run([sys.executable, "-m", "yt_dlp", "--flat-playlist", "-J",
                         f"https://www.youtube.com/playlist?list={playlist}"],
@@ -83,13 +86,18 @@ def build():
             stop["videos"].append([v["id"], shown, date])
         for s in stops:
             s["videos"].sort(key=lambda x: x[2])   # chronological within a city
+        if not dates:   # titles carry no date: use the year in the playlist name, if any
+            y = re.match(r"(\d{4})", name)
+            dates = [y.group(1)] if y else []
         out.append({
             "playlist": t["playlist"],
             "title": t.get("title") or {"en": name, "zh": name},
             "start": min(dates) if dates else "",
             "end": max(dates) if dates else "",
             "count": sum(len(s["videos"]) for s in stops),
-            "stops": [{"place": place_key(s.get("place")), "a2": (s.get("place") or "")[:2].upper(), "city": s["city"],
+            "stops": [{"place": place_key(first(s.get("place"))), "a2": (first(s.get("place")) or "")[:2].upper(),
+                       **({"also": [place_key(x) for x in s["place"][1:]]} if isinstance(s.get("place"), list) else {}),
+                       "city": s["city"],
                        **({"lat": s["lat"], "lon": s["lon"]} if "lat" in s else {}),
                        "videos": s["videos"]} for s in stops if s["videos"]],
         })

@@ -1,7 +1,7 @@
 {
   "_help": [
     "One entry per trip playlist. Each video goes to the FIRST stop whose 'match' (a case-insensitive regex) finds its title.",
-    "place: ISO country code ('FR', 'JP', 'US' ...) or a Taiwan county as 'TW:嘉義縣' / 'TW:臺北市'. Use null for videos that belong to no place (flights etc.).",
+    "place: ISO country code ('FR', 'JP', 'US' ...) or a Taiwan county as 'TW:嘉義縣' / 'TW:臺北市'. A list like ['TW:花蓮縣', 'TW:臺東縣'] marks several places with the same videos. Use null for videos that belong to no place (flights etc.).",
     "lat/lon put a pin on the map for that stop; leave them out for no pin.",
     "After editing, run: python tools/update_travel.py  (it also runs daily on GitHub)."
   ],
@@ -136,6 +136,43 @@
           },
           "lat": 23.511,
           "lon": 120.802,
+          "match": ".*"
+        }
+      ]
+    },
+    {
+      "playlist": "PLdTzv0UsPDUlvnyGJbneSZ6_Fr5oTfzUR",
+      "title": {
+        "en": "JU Reunion",
+        "zh": "JU 聚會"
+      },
+      "stops": [
+        {
+          "place": "TW:新竹縣",
+          "city": {
+            "en": "Hsinchu",
+            "zh": "新竹"
+          },
+          "match": ".*"
+        }
+      ]
+    },
+    {
+      "playlist": "PLdTzv0UsPDUk0rd4SJOzCh3HBCq7CnkwC",
+      "title": {
+        "en": "JU Tour",
+        "zh": "JU 遊"
+      },
+      "stops": [
+        {
+          "place": [
+            "TW:花蓮縣",
+            "TW:臺東縣"
+          ],
+          "city": {
+            "en": "Hualien & Taitung",
+            "zh": "花蓮、臺東"
+          },
           "match": ".*"
         }
       ]

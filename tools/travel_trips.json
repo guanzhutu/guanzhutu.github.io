@@ -3,6 +3,7 @@
     "One entry per trip playlist. Each video goes to the FIRST stop whose 'match' (a case-insensitive regex) finds its title.",
     "place: ISO country code ('FR', 'JP', 'US' ...) or a Taiwan county as 'TW:嘉義縣' / 'TW:臺北市'. A list like ['TW:花蓮縣', 'TW:臺東縣'] marks several places with the same videos. Use null for videos that belong to no place (flights etc.).",
     "lat/lon put a pin on the map for that stop; leave them out for no pin. For several named spots use 'spots': [{'zh': '石梯坪', 'en': 'Shitiping', 'lat': 23.48, 'lon': 121.51}, ...] (one pin each).",
+    "Trip purpose (shown under the place name on the map): put a line like '🎯 JU 遊 / JU Tour' (or '目的：拉麵 / Ramen') in the YouTube playlist description. It overrides 'title' here. Trips named only after their places show no purpose.",
     "After editing, run: python tools/update_travel.py  (it also runs daily on GitHub).",
     "Simple trips don't need an entry here: put a line like '📍 臺北市', '📍 臺北市 臺北動物園 / Taipei Zoo' or '📍 JP 京都 / Kyoto @35.01,135.76' in the YouTube playlist description and the daily sync adds it. To split off videos from another place, add a line ending in '= keywords', e.g. '📍 屏東縣 大鵬灣 / Dapeng Bay = 大鵬灣、Dapeng': titles containing a keyword go there, the rest stay with the main 📍 line. Entries here override that."
   ],

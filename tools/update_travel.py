@@ -80,7 +80,18 @@ def fetch(playlist):
     entries = [e for e in d["entries"] if e.get("title") not in (None, "[Private video]", "[Deleted video]")]
     if not entries:
         sys.exit(f"Playlist {playlist} came back empty; index.html left unchanged.")
-    return d.get("title") or playlist, entries
+    return d.get("title") or playlist, entries, d.get("description") or ""
+
+# Trip purpose from the playlist description: "🎯 JU 遊 / JU Tour", "目的：拉麵" or "Purpose: Ramen".
+# Shown on the map under the place name; it overrides the title in travel_trips.json.
+PURPOSE_LINE = re.compile(r"^\s*(?:🎯\s*(?:目的\s*[:：])?|目的\s*[:：]|Purpose\s*:)\s*(.+?)\s*$", re.M | re.I)
+
+def parse_purpose(desc):
+    m = PURPOSE_LINE.search(desc or "")
+    if not m:
+        return None
+    zh, en = (re.split(r"\s*[/／]\s*", m.group(1), maxsplit=1) + [""])[:2]   # "中文 / English"
+    return {"zh": zh, "en": en or zh}
 
 def ytdlp_json(url, *extra):
     r = subprocess.run([sys.executable, "-m", "yt_dlp", "--flat-playlist", "-J", *extra, url],
@@ -250,7 +261,7 @@ def build():
     trips = cfg["trips"] + scan_channel({t["playlist"] for t in cfg["trips"]}, seed="--seed" in sys.argv)
     out = []
     for t in trips:
-        name, entries = fetch(t["playlist"])
+        name, entries, desc = fetch(t["playlist"])
         stops = [dict(s, rx=re.compile(s.get("match", ".*"), re.I), ids=set(s.get("ids") or ()), videos=[]) for s in t["stops"]]
         dates = []
         for v in entries:
@@ -272,7 +283,7 @@ def build():
             dates = [y.group(1)] if y else []
         out.append({
             "playlist": t["playlist"],
-            "title": t.get("title") or {"en": name, "zh": name},
+            "title": parse_purpose(desc) or t.get("title") or {"en": name, "zh": name},
             "start": min(dates) if dates else "",
             "end": max(dates) if dates else "",
             "count": sum(len(s["videos"]) for s in stops),

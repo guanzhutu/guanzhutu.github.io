@@ -33,7 +33,7 @@
           },
           "lat": 49.6,
           "lon": 8.55,
-          "match": "Frankfurt|Karlsruhe|Mysterious Route|躺在廁所吐"
+          "match": "Frankfurt|Karlsruhe"
         },
         {
           "place": "TH",
@@ -51,7 +51,7 @@
             "en": "On the way",
             "zh": "旅途中"
           },
-          "match": "Boarding Gate|Heavy Rain|Airplane|Plane Window|Seatback|Not sure where|understand a word|Almost There|About to Land|Disembarking|Baggage Claim|Landing"
+          "match": "Mysterious Route|Boarding Gate|Heavy Rain|Airplane|Plane Window|Seatback|Not sure where|understand a word|Almost There|About to Land|Disembarking|Baggage Claim|Landing"
         },
         {
           "place": "FR",

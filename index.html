@@ -277,7 +277,8 @@
   .tchips button small { opacity: .75; margin-left: 6px; font-size: 12px; }
   .tgroup-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
   .tgroup-meta a { margin-left: auto; }
-  .tvids { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+  .tvids { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 900px) { .tvids { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .tvids a { display: block; color: var(--text); font-size: 13px; text-decoration: none; border-radius: 10px; }
   .tvids a:hover { color: var(--accent); }
   .tvids img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--bg-2); margin-bottom: 6px; transition: transform .2s; }
@@ -992,7 +993,7 @@
 
   // Panel: shown only after a click; one group of previews at a time
   const panel = document.getElementById('tpanel');
-  const PAGE = 24;
+  const PAGE = 30;   // 5 columns x 6 rows
   let sel = null, gid = null, shown = PAGE, zoomToRegion = () => {};
   const render = () => {
     stats();

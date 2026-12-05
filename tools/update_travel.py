@@ -152,13 +152,40 @@ NOT_TRAVEL = re.compile(r"Random Clips|Ramdom Clips|Lecture|Songs|Meeting|Manual
                         r"Chemistry|Physics|Spectroscopy|Renovation|NSRRC|Beamtime", re.I)
 ADDR_LINE = re.compile(r"(?:🗺️?\s*地址|📍\s*拍攝地點)\s*[:：]\s*(.+)")
 
+# Country names as the Shorts uploader writes them at the start of overseas addresses ("日本京都府…")
+COUNTRY_ZH = {
+    "阿根廷": "AR", "奧地利": "AT", "澳大利亞": "AU", "澳洲": "AU", "比利時": "BE", "巴西": "BR", "加拿大": "CA",
+    "瑞士": "CH", "智利": "CL", "中國": "CN", "中華人民共和國": "CN", "捷克": "CZ", "德國": "DE", "丹麥": "DK",
+    "埃及": "EG", "西班牙": "ES", "芬蘭": "FI", "法國": "FR", "英國": "GB", "希臘": "GR", "匈牙利": "HU",
+    "印尼": "ID", "印度尼西亞": "ID", "愛爾蘭": "IE", "以色列": "IL", "印度": "IN", "冰島": "IS", "義大利": "IT",
+    "意大利": "IT", "日本": "JP", "柬埔寨": "KH", "南韓": "KR", "韓國": "KR", "大韓民國": "KR", "寮國": "LA",
+    "老撾": "LA", "盧森堡": "LU", "摩洛哥": "MA", "緬甸": "MM", "蒙古": "MN", "墨西哥": "MX", "馬來西亞": "MY",
+    "荷蘭": "NL", "挪威": "NO", "尼泊爾": "NP", "紐西蘭": "NZ", "新西蘭": "NZ", "秘魯": "PE", "菲律賓": "PH",
+    "波蘭": "PL", "葡萄牙": "PT", "俄羅斯": "RU", "瑞典": "SE", "新加坡": "SG", "泰國": "TH", "土耳其": "TR",
+    "烏克蘭": "UA", "美國": "US", "越南": "VN", "南非": "ZA",
+}
+
 def video_place(desc):
-    """'🗺️ 地址：新北市瑞芳區…' (written by the Shorts uploader) -> 'TW:新北市'; '' if none found."""
+    """'🗺️ 地址：新北市瑞芳區…' (written by the Shorts uploader) -> 'TW:新北市'; '日本京都府…' -> 'JP'; '' if none."""
     for text in ADDR_LINE.findall(desc or ""):
+        text = text.strip()
+        country = next((c for name, c in sorted(COUNTRY_ZH.items(), key=lambda x: -len(x[0])) if text.startswith(name)), None)
+        if country:
+            return country
         hits = [(text.find(k), k) for k in TW_COUNTY if not k.isascii() and k in text]
         if hits:
             return "TW:" + county_names(min(hits)[1])[0]
     return ""
+
+def place_label(place, title, several):
+    """Group name for an auto trip: county name in Taiwan; abroad the playlist name, or None (= the page shows
+    the country name) when the playlist covers several places."""
+    if place.startswith("TW:"):
+        return county_names(place[3:])
+    if several:
+        return None
+    short = re.sub(r"^\d{4}(-\d{4})?_\s*", "", title)
+    return short, short
 
 def auto_trip(pl_id, title, entries, cache):
     """Group a playlist's videos by the county in each video's address; None if no video has one."""
@@ -180,8 +207,8 @@ def auto_trip(pl_id, title, entries, cache):
     stops = []
     for pl in order:
         ids = [e["id"] for e in entries if found.get(e["id"], main) == pl]
-        zh, en = county_names(pl[3:])
-        stops.append({"place": pl, "city": {"zh": zh, "en": en}, "ids": ids})
+        label = place_label(pl, title, len(order) > 1)
+        stops.append({"place": pl, "city": label and {"zh": label[0], "en": label[1]}, "ids": ids})
     short = re.sub(r"^\d{4}(-\d{4})?_\s*", "", title)
     return {"playlist": pl_id, "title": {"en": short, "zh": short}, "stops": stops}
 

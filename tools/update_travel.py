@@ -279,6 +279,7 @@ def build():
                        **({"also": [place_key(x) for x in s["place"][1:]]} if isinstance(s.get("place"), list) else {}),
                        "city": s["city"],
                        **({"lat": s["lat"], "lon": s["lon"]} if "lat" in s else {}),
+                       **({"spots": s["spots"]} if s.get("spots") else {}),
                        "videos": s["videos"]} for s in stops if s["videos"]],
         })
         print(f"{t['playlist']}: {out[-1]['count']} videos -> " +

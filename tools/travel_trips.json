@@ -2,7 +2,7 @@
   "_help": [
     "One entry per trip playlist. Each video goes to the FIRST stop whose 'match' (a case-insensitive regex) finds its title.",
     "place: ISO country code ('FR', 'JP', 'US' ...) or a Taiwan county as 'TW:嘉義縣' / 'TW:臺北市'. A list like ['TW:花蓮縣', 'TW:臺東縣'] marks several places with the same videos. Use null for videos that belong to no place (flights etc.).",
-    "lat/lon put a pin on the map for that stop; leave them out for no pin.",
+    "lat/lon put a pin on the map for that stop; leave them out for no pin. For several named spots use 'spots': [{'zh': '石梯坪', 'en': 'Shitiping', 'lat': 23.48, 'lon': 121.51}, ...] (one pin each).",
     "After editing, run: python tools/update_travel.py  (it also runs daily on GitHub).",
     "Simple trips don't need an entry here: put a line like '📍 臺北市', '📍 臺北市 臺北動物園 / Taipei Zoo' or '📍 JP 京都 / Kyoto @35.01,135.76' in the YouTube playlist description and the daily sync adds it. To split off videos from another place, add a line ending in '= keywords', e.g. '📍 屏東縣 大鵬灣 / Dapeng Bay = 大鵬灣、Dapeng': titles containing a keyword go there, the rest stay with the main 📍 line. Entries here override that."
   ],
@@ -171,6 +171,10 @@
             "en": "Taitung",
             "zh": "臺東"
           },
+          "spots": [
+            {"zh": "太麻里平交道", "en": "Taimali Level Crossing", "lat": 22.6215, "lon": 121.0066},
+            {"zh": "富山漁港", "en": "Fushan Fishing Harbor", "lat": 22.8374, "lon": 121.1879}
+          ],
           "match": "\\[([2-9]|[1-4][0-9]|5[0-5])\\]\\s*$"
         },
         {
@@ -179,6 +183,11 @@
             "en": "Hualien",
             "zh": "花蓮"
           },
+          "spots": [
+            {"zh": "石梯坪", "en": "Shitiping", "lat": 23.4827, "lon": 121.5096},
+            {"zh": "大農大富平地森林園區", "en": "Danongdafu Forest Park", "lat": 23.6224, "lon": 121.4015},
+            {"zh": "赤柯山", "en": "Chike Mountain", "lat": 23.3882, "lon": 121.3878}
+          ],
           "match": ".*"
         }
       ]

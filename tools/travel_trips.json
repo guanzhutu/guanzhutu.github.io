@@ -1,0 +1,26 @@
+{
+  "_help": [
+    "One entry per trip playlist. Each video goes to the FIRST stop whose 'match' (a case-insensitive regex) finds its title.",
+    "place: ISO country code ('FR', 'JP', 'US' ...) or a Taiwan county as 'TW:嘉義縣' / 'TW:臺北市'. Use null for videos that belong to no place (flights etc.).",
+    "lat/lon put a pin on the map for that stop; leave them out for no pin.",
+    "After editing, run: python tools/update_travel.py  (it also runs daily on GitHub)."
+  ],
+  "trips": [
+    {
+      "playlist": "PLdTzv0UsPDUnhc0M11nFi085f32DkKYAU",
+      "title": { "en": "E-MRS Spring Meeting & Paris", "zh": "E-MRS 春季會議與巴黎" },
+      "stops": [
+        { "place": "FR", "city": { "en": "Paris", "zh": "巴黎" }, "lat": 48.8566, "lon": 2.3522,
+          "match": "Paris|Montparnasse|Seine|Louvre|Eiffel|Orsay|Invalides|Chaillot|Victor Hugo|Métro|CDG|Institut de France|Pont des Arts|Auxerrois|Montrouge|Apollon|@France" },
+        { "place": "DE", "city": { "en": "Frankfurt & Karlsruhe", "zh": "法蘭克福、卡爾斯魯厄" }, "lat": 49.6, "lon": 8.55,
+          "match": "Frankfurt|Karlsruhe|Mysterious Route|躺在廁所吐" },
+        { "place": "TH", "city": { "en": "Bangkok (layover)", "zh": "曼谷（轉機）" }, "lat": 13.69, "lon": 100.75,
+          "match": "Thailand|Bangkok|BKK|Suvarnabhumi" },
+        { "place": null, "city": { "en": "On the way", "zh": "旅途中" },
+          "match": "Boarding Gate|Heavy Rain|Airplane|Plane Window|Seatback|Not sure where|understand a word|Almost There|About to Land|Disembarking|Baggage Claim|Landing" },
+        { "place": "FR", "city": { "en": "Strasbourg", "zh": "史特拉斯堡" }, "lat": 48.5734, "lon": 7.7521,
+          "match": ".*" }
+      ]
+    }
+  ]
+}

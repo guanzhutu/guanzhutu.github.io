@@ -1,7 +1,7 @@
-name: Sync Lab Manuals
+name: Sync YouTube playlists
 
-# Rebuilds the Lab Manuals section of index.html from the YouTube playlist every day,
-# and commits only when titles, lengths or videos changed.
+# Rebuilds the Lab Manuals section and the travel-map data in index.html from the
+# YouTube playlists every day, and commits only when something changed.
 on:
   schedule:
     - cron: "0 10 * * *"   # daily 10:00 UTC (02:00 Pacific / 18:00 Taiwan)
@@ -10,6 +10,8 @@ on:
     branches: [main]
     paths:
       - tools/update_manuals.py
+      - tools/update_travel.py
+      - tools/travel_trips.json
       - .github/workflows/sync-manuals.yml
 
 permissions:
@@ -35,14 +37,17 @@ jobs:
       - name: Rebuild Lab Manuals
         run: python tools/update_manuals.py
 
+      - name: Rebuild travel map data
+        run: python tools/update_travel.py
+
       - name: Commit if changed
         run: |
           if git diff --quiet; then
-            echo "Playlist unchanged."
+            echo "Playlists unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html tools/manuals_titles.json
-          git commit -m "Sync Lab Manuals with YouTube playlist"
+          git commit -m "Sync Lab Manuals and travel map with YouTube playlists"
           git push

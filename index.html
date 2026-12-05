@@ -243,6 +243,51 @@
   /* Reveal on scroll */
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
   .reveal.in { opacity: 1; transform: none; }
+  /* ---------- Travel map ---------- */
+  #travel { position: relative; }
+  .tmap { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 14px; align-items: stretch; }
+  .tmap-box { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .tmap-box svg { display: block; width: 100%; height: auto; }
+  #ttw svg { max-height: 460px; }
+  .tload { position: absolute; inset: 0; display: grid; place-items: center; }
+  .tcap { position: absolute; left: 12px; bottom: 8px; pointer-events: none; }
+  .tzoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; z-index: 2; }
+  .tzoom button { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; font: inherit; font-size: 15px; line-height: 1; }
+  .tzoom button:hover { border-color: var(--accent); color: var(--accent); }
+  .land { fill: color-mix(in srgb, var(--muted) 16%, var(--surface)); stroke: var(--surface); stroke-width: .6; vector-effect: non-scaling-stroke; transition: fill .15s; }
+  .land:hover { fill: color-mix(in srgb, var(--muted) 30%, var(--surface)); }
+  .land.visited { fill: color-mix(in srgb, var(--accent) 62%, var(--surface)); cursor: pointer; }
+  .land.visited:hover, .land.sel { fill: var(--accent); }
+  .tw-box { fill: none; stroke: var(--line); stroke-dasharray: 3 3; }
+  .tw-lbl { font-size: 10px; fill: var(--muted); }
+  .pin { fill: var(--c2); stroke: #fff; cursor: pointer; vector-effect: non-scaling-stroke; stroke-width: 1.5; }
+  .pin:hover, .pin.sel { fill: var(--c3); }
+  .ttip { position: absolute; z-index: 5; pointer-events: none; max-width: 280px; padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 28px rgba(0,0,0,.14); font-size: 13px; }
+  .ttip b { display: block; font-size: 14px; margin-bottom: 4px; }
+  .ttip div { color: var(--muted); }
+  .tpanel { margin-top: 16px; }
+  .tpanel .card + .card { margin-top: 12px; }
+  .tpanel .thead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 8px; }
+  .tpanel .thead h3 { margin: 0; font-size: 16px; }
+  .tpanel .thead .muted { font-size: 13px; }
+  .tpanel .thead a { margin-left: auto; font-size: 13.5px; }
+  .tchips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tchips button { font: inherit; font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); color: var(--text); cursor: pointer; }
+  .tchips button:hover { border-color: var(--accent); color: var(--accent); }
+  .tchips button b { color: var(--accent); font-weight: 600; margin-left: 4px; font-size: 12px; }
+  .tback { font: inherit; font-size: 13.5px; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; margin-bottom: 10px; }
+  .tvids { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4px 12px; }
+  .tvids a { display: flex; align-items: center; gap: 10px; padding: 4px; border-radius: 8px; color: var(--text); font-size: 13.5px; text-decoration: none; }
+  .tvids a:hover { background: var(--bg-2); color: var(--accent); }
+  .tvids img { width: 72px; height: 40px; object-fit: cover; border-radius: 6px; flex: none; background: var(--bg-2); }
+  .tvids span { flex: 1; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .tvids time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; flex: none; }
+  .tpanel details summary { cursor: pointer; padding: 6px 0; font-size: 14.5px; }
+  .tpanel details summary b { color: var(--accent); font-weight: 600; margin-left: 6px; font-size: 12.5px; }
+  @media (max-width: 700px) {
+    .tmap { grid-template-columns: 1fr; }
+    #ttw svg { max-height: 380px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
     html { scroll-behavior: auto; }
@@ -289,6 +334,7 @@
   <symbol id="i-file-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></g></symbol>
   <symbol id="i-gamepad-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></g></symbol>
   <symbol id="i-github" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /></g></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></g></symbol>
   <symbol id="i-googlescholar" viewBox="0 0 24 24"><g fill="currentColor"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></g></symbol>
   <symbol id="i-graduation-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></g></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /> <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /> <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></g></symbol>
@@ -322,6 +368,7 @@
             <a role="menuitem" href="#focuslock"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg><span>FocusLock<small><span class="en">Website &amp; app blocker</span><span class="zh">網站／程式封鎖工具</span></small></span></a>
             <a role="menuitem" href="#yt-aggregate"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg><span>YouTube · Aggregate<small><span class="en">Gaming channel</span><span class="zh">遊戲頻道</span></small></span></a>
             <a role="menuitem" href="#yt-personal"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg><span>YouTube · Kuan Chu Tu<small><span class="en">Personal channel</span><span class="zh">個人頻道</span></small></span></a>
+            <a role="menuitem" href="#travel"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span><span class="en">Travel Map</span><span class="zh">旅遊地圖</span><small><span class="en">Where I've been, with videos</span><span class="zh">去過的地方與影片</span></small></span></a>
           </div>
         </div>
         <a href="#contact"><span class="en">Contact</span><span class="zh">聯絡</span></a>
@@ -347,6 +394,7 @@
       <a class="sub" href="#focuslock"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>FocusLock</a>
       <a class="sub" href="#yt-aggregate"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube · Aggregate</a>
       <a class="sub" href="#yt-personal"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube · Kuan Chu Tu</a>
+      <a class="sub" href="#travel"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span class="en">Travel Map</span><span class="zh">旅遊地圖</span></a>
       <a href="#contact"><span class="en">Contact</span><span class="zh">聯絡</span></a>
       <div class="mnav-social">
         <a class="iconbtn" href="https://scholar.google.com/citations?user=ehaftlwAAAAJ" aria-label="Google Scholar"><svg class="ic" aria-hidden="true"><use href="#i-googlescholar"/></svg></a>
@@ -657,6 +705,24 @@
     </div>
   </section>
 
+  <section id="travel" class="reveal">
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span class="en">Travel Map</span><span class="zh">旅遊地圖</span></h2>
+    <p class="muted" style="margin:0 0 6px"><span class="en">Places I've been, with the videos I shot there. Hover a highlighted place to see the trips; click it or a pin for the video list.</span><span class="zh">我去過的地方和在那裡拍的影片。滑到有顏色的地方可以看旅遊紀錄，點一下地區或圖釘就能看到影片清單。</span></p>
+    <p id="tstats" class="small muted" style="margin:0 0 14px"></p>
+    <div class="tmap">
+      <div class="tmap-box" id="tworld">
+        <div class="tzoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="reset" aria-label="Reset zoom">⟲</button></div>
+        <div class="tload small muted"><span class="en">Loading map…</span><span class="zh">地圖載入中…</span></div>
+      </div>
+      <div class="tmap-box" id="ttw">
+        <div class="tcap small muted"><span class="en">Taiwan by county</span><span class="zh">臺灣（依縣市）</span></div>
+      </div>
+    </div>
+    <div class="ttip" id="ttip" hidden></div>
+    <div id="tpanel" class="tpanel" aria-live="polite"></div>
+    <script id="travel-data" type="application/json">{"trips":[{"playlist":"PLdTzv0UsPDUnhc0M11nFi085f32DkKYAU","title":{"en":"E-MRS Spring Meeting & Paris","zh":"E-MRS 春季會議與巴黎"},"start":"2025-05-24","end":"2025-06-02","count":224,"stops":[{"place":"C250","a2":"FR","city":{"en":"Paris","zh":"巴黎"},"lat":48.8566,"lon":2.3522,"videos":[["xHxv2preD7A","Paris Street Scenes [1]","2025-05-30"],["k4EIWGrdI7I","Paris Street Scenes [2]","2025-05-30"],["4O3gaEhnrXQ","Tour Montparnasse [1]","2025-05-30"],["vMsHSlBHizA","La Seine [1]","2025-05-30"],["HqaGIHp1MYI","Cathédrale Notre-Dame de Paris [1]","2025-05-30"],["m0G6qbvaiJQ","Cathédrale Notre-Dame de Paris [2]","2025-05-30"],["atWuE94Llx4","Cathédrale Notre-Dame de Paris [3]","2025-05-30"],["_pdiw5Iwr4s","La Seine [2]","2025-05-30"],["Htwy0hDb644","La Seine [3]_10:58 p.m. and still lots of people by the Seine.","2025-05-30"],["Ble9X1HYkEw","Institut de France","2025-05-30"],["6s7XYsy_AgM","Pont des Arts","2025-05-30"],["cpkxs5qOssI","Saint-Germain-l'Auxerrois","2025-05-30"],["wtpXL1Ikp1w","Musée du Louvre [1]","2025-05-30"],["IlXzFCXuZsw","Musée du Louvre [2]","2025-05-30"],["y12iOtGC94o","Montparnasse - Bienvenüe","2025-05-31"],["5B0SHHTlsto","Paris Métro [1]_Dupleix","2025-05-31"],["B-5VRJlGAFU","Tour Eiffel [1]","2025-05-31"],["A4oR7HYM6Mo","Tour Eiffel [2]","2025-05-31"],["iLFuqZ4VJgE","Tour Eiffel [3]","2025-05-31"],["ZEpTkD2X9fc","Tour Eiffel [4]","2025-05-31"],["LivARQGgRwE","Tour Eiffel [5]","2025-05-31"],["tp2b-GnG7YI","Tour Eiffel [6]","2025-05-31"],["17chW1g2rdE","Tour Eiffel [7]","2025-05-31"],["GAPEEz7Q9Yg","Tour Eiffel [8]","2025-05-31"],["8b_Cs1K4MlQ","Tour Eiffel [9]","2025-05-31"],["6_D10aiFnxg","Tour Eiffel [10]","2025-05-31"],["qbJ57Im-EF8","Tour Eiffel [11]","2025-05-31"],["M59mZC7GZfI","Tour Eiffel [12]","2025-05-31"],["V4RDtRw1zNg","Tour Eiffel [13]","2025-05-31"],["SEd7ihRZNGU","Tour Eiffel [14]","2025-05-31"],["q7RzPMzQinA","Tour Eiffel [15]","2025-05-31"],["aJCWpM_Pa6s","Tour Eiffel [16]","2025-05-31"],["MBWXrrydYpU","Tour Eiffel [17]","2025-05-31"],["bZQ2MuGOMNY","Tour Eiffel [18]","2025-05-31"],["BnysTQxLEcw","Tour Eiffel [19]","2025-05-31"],["_xy2IZxE9XA","Tour Eiffel [20]","2025-05-31"],["ZJhuX6W88zc","Tour Eiffel [21]","2025-05-31"],["uWoX-QADA7k","Tour Eiffel [22]","2025-05-31"],["vvFCQIeC1x8","Tour Eiffel [23]","2025-05-31"],["8RFMqKTAz2Q","Gare de Champ de Mars - Tour Eiffel_Double-Decker RER in Paris","2025-05-31"],["_u7v1TQrIlU","Musée d'Orsay [1]","2025-05-31"],["_Gf3m1Bmv7Q","Musée d'Orsay [2]","2025-05-31"],["i_KYotbGRho","Musée d'Orsay [3]","2025-05-31"],["jx01heTbwgk","Musée d'Orsay [4]","2025-05-31"],["0H5ndm5rwYE","Musée d'Orsay [5]","2025-05-31"],["PP06xPepNeY","Musée d'Orsay [6]","2025-05-31"],["z6G6H_Jk6lM","Musée d'Orsay [7]","2025-05-31"],["RjFsxJsd9Ds","Musée d'Orsay [8]","2025-05-31"],["yMriUtw53iQ","Musée d'Orsay [9]","2025-05-31"],["ApFWuEp3XhI","Musée d'Orsay [10]_Vincent Willem van Gogh","2025-05-31"],["WTd7oIjuFtU","Musée d'Orsay [11]_Vincent Willem van Gogh","2025-05-31"],["NJcu-AOXKsI","Musée d'Orsay [12]_Vincent Willem van Gogh","2025-05-31"],["LdI7mwhkjno","Musée d'Orsay [13]_Vincent Willem van Gogh_Self-Portrait, September 1889 Oil on canvas","2025-05-31"],["UcJ-mRA-bKw","Musée d'Orsay [14]","2025-05-31"],["Freu_8_7lgA","Musée d'Orsay [15]_Oscar-Claude Monet_Le Bassin aux nymphéas","2025-05-31"],["0A62hk_BcjY","Musée d'Orsay [16]","2025-05-31"],["IV5xWDimtkY","Musée d'Orsay [17]","2025-05-31"],["9OE4DKnRDPI","Musée d'Orsay [18]","2025-05-31"],["de8dID5ON08","Musée d'Orsay [18]","2025-05-31"],["hZPZkCZ7BTc","Musée d'Orsay [19]","2025-05-31"],["FHyDUEvcxu0","Musée d'Orsay [20]","2025-05-31"],["M5jQqYqw5Og","Musée d'Orsay [21]","2025-05-31"],["54lfQE2TVhU","Musée d'Orsay [22]","2025-05-31"],["01DaXQOKZ-w","Musée d'Orsay [23]","2025-05-31"],["kU_SNRYGnVU","Musée d'Orsay [24]","2025-05-31"],["VNJeZMXTIrc","Musée d'Orsay [25]","2025-05-31"],["4k-3WpYSLJY","Musée d'Orsay [26]","2025-05-31"],["n5xH9F7DyoE","Invalides","2025-05-31"],["aYrGjGGwayw","Place de Saint-Pierre-de-Montrouge","2025-05-31"],["47vNGoNy0Lk","Paris Street Scenes [3]","2025-05-31"],["244GACX7emg","Paris Street Scenes [4]","2025-05-31"],["w4nYiha8z2k","Paris Street Scenes [5]","2025-05-31"],["WKpprl8AKcc","Paris Street Scenes [6]","2025-05-31"],["4lZg6oteOis","Paris Street Scenes [7]","2025-05-31"],["kY-vxwOU6C4","Paris Street Scenes [10]","2025-05-31"],["Z0NJfK4vID0","Paris Street Scenes [8]","2025-06-01"],["SlHqtiBdftQ","Paris Street Scenes [9]","2025-06-01"],["JMZqay4zFeU","Paris Métro [2]_Pernety","2025-06-01"],["H0CQs0RyGDQ","Paris Métro [4]","2025-06-01"],["I6KGdWSbqr0","Paris Métro [5]","2025-06-01"],["aGG20XXn-8w","Palais de Chaillot [1]","2025-06-01"],["gNOYtqlmdZQ","Palais de Chaillot [2]","2025-06-01"],["oFW3uhVgL4M","Paris Street Scenes [11]","2025-06-01"],["2FBMsFAJHsE","Paris Street Scenes [12]","2025-06-01"],["iAL-mPjv88I","Victor Hugo [1]","2025-06-01"],["yHHk4hoH9rc","Victor Hugo [2]","2025-06-01"],["HiKkdMHUcTE","Victor Hugo [3]","2025-06-01"],["DfdhSp7TFQk","Victor Hugo [4]","2025-06-01"],["EcFw-HqGPXM","Paris Métro [6]","2025-06-01"],["EW0UCA7dMK4","Paris Métro [7]","2025-06-01"],["UvY0AQ5qFro","Paris Street Scenes [13]","2025-06-01"],["xBov7S7Cie8","Taxi to Paris-Charles de Gaulle airport (CDG) [1]","2025-06-01"],["2djI-IZmavk","Taxi to Paris-Charles de Gaulle airport (CDG) [2]","2025-06-01"],["TYyqgfzw5h8","Paris-Charles de Gaulle airport (CDG) [1]","2025-06-01"],["JeEV0OUMZPE","Paris-Charles de Gaulle airport (CDG) [2]","2025-06-01"],["9k29Q9x9FHY","Paris-Charles de Gaulle airport (CDG) [3]","2025-06-01"],["l_DbEeE0HgM","Paris-Charles de Gaulle airport (CDG) [4]","2025-06-01"],["J1RtNijcmtc","Paris-Charles de Gaulle airport (CDG) [5]","2025-06-01"],["llB-NTP9r5c","Airplane Takeoff!_@France","2025-06-01"],["WTLGXBhCuTc","Plane Window Views [1]_@France","2025-06-01"],["GDeOBAlPWnU","Plane Window Views [2]_@France","2025-06-01"],["Bbe9Tw92Q6s","Plane Window Views [3]_@France","2025-06-01"],["Frvs4gNxVhM","Plane Window Views [4]_@France","2025-06-01"],["mCYi6VWUmAc","Hotel Apollon Montparnasse (5000 NTD/Day)","2025-06-02"],["BUYmb2EMmHM","Paris Métro [3]","2025-06-02"]]},{"place":"C276","a2":"DE","city":{"en":"Frankfurt & Karlsruhe","zh":"法蘭克福、卡爾斯魯厄"},"lat":49.6,"lon":8.55,"videos":[["Y1yahtpzV04","Mysterious Route","2025-05-25"],["Gh1bn4a-ynU","Frankfurt(M) Flughafen","2025-05-25"],["bGTyLXw6AQU","Karlsruhe Hbf","2025-05-25"],["t6BXN1BRfpM","躺在廁所吐","2025-05-25"]]},{"place":"C764","a2":"TH","city":{"en":"Bangkok (layover)","zh":"曼谷（轉機）"},"lat":13.69,"lon":100.75,"videos":[["G9t36q3iPM8","Somewhere in Thailand","2025-05-24"],["3dg1ZFBiVwY","Plane Window Views [7]_@Thailand","2025-06-01"],["2UjI_DkewGI","Plane Window Views [8]_@Thailand","2025-06-01"],["jM5YrIDnSh4","Plane Window Views [9]_@Bangkok","2025-06-01"],["1v75HS0K4ho","Plane Window Views [6]_@Thailand","2025-06-02"],["0SJcmZvNs54","Suvarnabhumi Airport (BKK) [1]","2025-06-02"],["rIDxmJ6W6P8","Suvarnabhumi Airport (BKK) [2]","2025-06-02"],["150-sBsTy6c","Suvarnabhumi Airport (BKK) [3]","2025-06-02"],["WiRlAvVDdX4","Suvarnabhumi Airport (BKK) [4]","2025-06-02"],["vkUmluK_IwI","Airplane Takeoff!_@BangKok","2025-06-02"],["0CbjIoQKpws","Plane Window Views [10]_@Thailand","2025-06-02"]]},{"place":null,"a2":"","city":{"en":"On the way","zh":"旅途中"},"videos":[["SpAvleAX1ZE","Boarding Gate B4","2025-05-24"],["nTub2RBpt_E","Still Pretty Heavy Rain!","2025-05-24"],["ZqM1A6lJSG8","Airplane Takeoff!","2025-05-24"],["ip4Cb4BdSXg","Not sure where this is.","2025-05-24"],["eKPQ4Z82bgE","I can’t understand a word.","2025-05-24"],["eri7QI1q8jI","Almost There!","2025-05-24"],["VZMfZ5KkLWI","About to Land!","2025-05-24"],["EgwAeGmYR-o","Plane Window Views [5]","2025-06-01"],["PwwLiS7EaK8","Seatback Screen on the Plane [1]","2025-06-02"],["5rWzsR85gPY","Airplane Landing","2025-06-02"],["fBvFip0eKqw","Disembarking the Aircraft","2025-06-02"],["nypXnzzpB0c","Seatback Screen on the Plane [2]","2025-06-02"],["nb7ycVy64cI","Plane Window Views [11]","2025-06-02"],["6isJPMxGFBc","Seatback Screen on the Plane [3]","2025-06-02"],["a9F4tVQ4ZZA","Baggage Claim Belt","2025-06-02"]]},{"place":"C250","a2":"FR","city":{"en":"Strasbourg","zh":"史特拉斯堡"},"lat":48.5734,"lon":7.7521,"videos":[["LR7fwfG7LCg","Strasbourg tram🚈","2025-05-26"],["479utj-h7jE","Cathédrale Notre Dame de Strasbourg [1]","2025-05-27"],["Ygj80_55XoY","來法國用中文報壁報","2025-05-27"],["-UH4y2dMt9c","A poster featuring an animated graphic","2025-05-27"],["QTZhRo0nVn4","Exploring Strasbourg on Foot🚶‍➡️","2025-05-27"],["AdtPt6zpIrA","Jardin de la Place de la République","2025-05-27"],["tGX4Jv823mw","Symposia C_2D materials and beyond: tomorrow’s printable low-dimensional nanostructures","2025-05-28"],["lTqayljyw3w","Palais de la Musique et des Congrès","2025-05-28"],["QP7LPwr_5nM","Advanced Materials for Space Program:Research contributions from Indian Institutions [1]","2025-05-28"],["XASTtuqNPLA","Advanced Materials for Space Program:Research contributions from Indian Institutions [2]","2025-05-28"],["hLqKNb4nYsY","Triboelectric nanogenerators (TENG) for sustainable energy and AI [1]","2025-05-28"],["uysKQBBUIHM","Triboelectric nanogenerators (TENG) for sustainable energy and AI [2]","2025-05-28"],["2OcLZ24ials","Triboelectric nanogenerators (TENG) for sustainable energy and AI [3]","2025-05-28"],["aBOK-wNfQUw","Social Event [1]","2025-05-28"],["3xbu-N-0ERU","Social Event [2]","2025-05-28"],["Z-JS3YdkkBo","Social Event [3]","2025-05-28"],["L6WGUFbVsjA","Social Event [4]","2025-05-28"],["I1glJsut3Mo","Social Event [5]","2025-05-28"],["aNDmC5IsO_Q","Hilton Strasbourg","2025-05-28"],["n8VUgoXC_D4","Walking in Strasbourg [1] (at 9:20 PM and It’s Still Daylight!)","2025-05-28"],["fpWY47c8bhM","Tribunal judiciaire de Strasbourg","2025-05-28"],["_x-IbkxpxwI","Place Gutenberg [1]","2025-05-29"],["VrbuYAipWH8","Palais Rohan_Musée archéologique [1]","2025-05-29"],["HIjekRNY1Tg","Palais Rohan_Musée archéologique [2]","2025-05-29"],["aGw-75V-6pQ","Palais Rohan_Musée archéologique [3]","2025-05-29"],["em_Lz-AN0fY","Palais Rohan_Musée archéologique [4]","2025-05-29"],["2GNlMLecnek","Palais Rohan_Musée archéologique [5]","2025-05-29"],["unnI6wXkZ9E","Palais Rohan_Musée archéologique [6]","2025-05-29"],["jx6E1xazX1s","Palais Rohan_Musée des Beaux-Arts [1]","2025-05-29"],["buv_QwfMgrI","Palais Rohan_Musée des Beaux-Arts [2]","2025-05-29"],["goHBaXsfmTU","Palais Rohan_Musée des Beaux-Arts [3]","2025-05-29"],["53o5gZZMFZQ","Palais Rohan_Musée des Beaux-Arts [4]","2025-05-29"],["F8MM50OS7d0","Palais Rohan_Musée des Beaux-Arts [5]","2025-05-29"],["HUXJilXNFeY","Palais Rohan_Musée des Arts Décoratifs","2025-05-29"],["SOcCtAbDJyc","Palais Rohan_Musée des Beaux-Arts [6]","2025-05-29"],["z6vorXemRKw","Cathédrale Notre Dame de Strasbourg [2]","2025-05-29"],["yNiPnGR_Doc","Cathédrale Notre Dame de Strasbourg [3]","2025-05-29"],["bkBtXQuo8rk","Cathédrale Notre Dame de Strasbourg [4]","2025-05-29"],["eBBqxrLxtBE","Cathédrale Notre Dame de Strasbourg [5]","2025-05-29"],["k5-OUcV8UAs","Cathédrale Notre Dame de Strasbourg [6]","2025-05-29"],["Ss5JxDrbOCY","Cathédrale Notre Dame de Strasbourg [7]","2025-05-29"],["n_B3pfPeyY8","Musée de l'Œuvre-Notre-Dame [1]","2025-05-29"],["FS74OyNKj7Y","Musée de l'Œuvre-Notre-Dame [2]","2025-05-29"],["746L-lpy-5Y","Musée de l'Œuvre-Notre-Dame [3]","2025-05-29"],["rliEQHkjzhE","Musée de l'Œuvre-Notre-Dame [4]","2025-05-29"],["lLgANLH7fYE","Musée de l'Œuvre-Notre-Dame [5]","2025-05-29"],["PVhUKnssdd4","Musée de l'Œuvre-Notre-Dame [6]","2025-05-29"],["GBHP0t5mQP4","Musée de l'Œuvre-Notre-Dame [7]","2025-05-29"],["t3ivYPg0cwg","Musée de l'Œuvre-Notre-Dame [8]","2025-05-29"],["jjvG4_VIyS4","Musée de l'Œuvre-Notre-Dame [9]","2025-05-29"],["QSzfLBSRPpU","Musée de l'Œuvre-Notre-Dame [10]","2025-05-29"],["Xozt4826zeA","Musée de l'Œuvre-Notre-Dame [11]","2025-05-29"],["6-NfFtgHQfE","Musée de l'Œuvre-Notre-Dame [13]","2025-05-29"],["9KOCk13aOQ8","Musée de l'Œuvre-Notre-Dame [12]","2025-05-29"],["pnylxQvHqRA","Cathédrale Notre Dame de Strasbourg [8]","2025-05-29"],["XQjU7ZdmbaE","Cathédrale Notre Dame de Strasbourg [9]","2025-05-29"],["1b3LOVrVW8s","Cathédrale Notre Dame de Strasbourg [10]","2025-05-29"],["Q5zWS0ekGlo","Cathédrale Notre Dame de Strasbourg [11]","2025-05-29"],["H33GIE3IZ4Y","Cathédrale Notre Dame de Strasbourg [13]","2025-05-29"],["plZgx_RaFKc","Cathédrale Notre Dame de Strasbourg [18]","2025-05-29"],["-6Ya4v76IVo","Cathédrale Notre Dame de Strasbourg [19]","2025-05-29"],["F5KnSiymDOs","Cathédrale Notre Dame de Strasbourg [20]","2025-05-29"],["tuW50WVIXBs","Cathédrale Notre Dame de Strasbourg [12]","2025-05-29"],["qHC_Ee97wUU","Cathédrale Notre Dame de Strasbourg [14]","2025-05-29"],["sGImgS6uBUM","Cathédrale Notre Dame de Strasbourg [15]","2025-05-29"],["pNrb_u3Lt_s","Cathédrale Notre Dame de Strasbourg [16]","2025-05-29"],["hZJhqtk4osI","Cathédrale Notre Dame de Strasbourg [17]","2025-05-29"],["3aWrStgHsDM","Place Gutenberg [2]","2025-05-29"],["3AYK97mc36c","Ill River [1]","2025-05-29"],["34tyMiM7ZJ0","Ill River [2]","2025-05-29"],["LfXNe9JC1H0","Ill River [3]","2025-05-29"],["r6wIJkXSNFc","Walking in Strasbourg [2]","2025-05-29"],["A-O72wusWas","Walking in Strasbourg [3]","2025-05-29"],["iul5FY7j02Y","EMRS_Plenary Session_Dr. Adnan Mehonic [1]","2025-05-29"],["qTZs4AP-ao4","EMRS_Plenary Session_Dr. Adnan Mehonic [2]","2025-05-29"],["GIV0ErxISyg","Ill River [4]","2025-05-30"],["99qsh0gly44","Ill River [6]","2025-05-30"],["M8gK9RK2nyM","Ill River [7]","2025-05-30"],["fT9X_dOjhQg","Ill River [5]","2025-05-30"],["vNThul9RXf0","Ill River [8]_Unexpected Dog Swimming in the River","2025-05-30"],["upE4TwxJH5I","Ill River [9]","2025-05-30"],["j9rqFUUXECU","Ill River [10]","2025-05-30"],["yzdLlWdd_M0","Ill River [11]","2025-05-30"],["UJ9GG5c2Dkw","Ill River [12]","2025-05-30"],["TxAqxERCHlQ","Gare Centrale Strasbourg [1]","2025-05-30"],["y94fqnKwTPY","Gare Centrale Strasbourg [2]","2025-05-30"],["zQ7VN-0QTgc","Gare Centrale Strasbourg [3]","2025-05-30"],["AYqzFokAr_A","Scenic Train Window Views [1]","2025-05-30"],["DA2oUEXdtSE","Scenic Train Window Views [2]","2025-05-30"]]}]}]}</script>
+  </section>
+
   <section id="contact" class="reveal">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span class="en">Contact</span><span class="zh">聯絡方式</span></h2>
     <div class="panel">
@@ -841,6 +907,191 @@
   document.addEventListener('click', e => { if (!hdr.contains(e.target)) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
   matchMedia('(min-width: 861px)').addEventListener('change', e => { if (e.matches) set(false); });
+})();
+</script>
+<script>
+// Travel map: world (countries) + Taiwan (counties); data comes from tools/update_travel.py
+(() => {
+  const sec = document.getElementById('travel'); if (!sec) return;
+  const DATA = JSON.parse(document.getElementById('travel-data').textContent);
+  const LIBS = ['https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js',
+                'https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js'];
+  const WORLD = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json';
+  const TWMAP = 'https://cdn.jsdelivr.net/npm/taiwan-atlas@2021.9.20/counties-10t.json';
+  const TWN = { A:['臺北市','Taipei'], B:['臺中市','Taichung'], C:['基隆市','Keelung'], D:['臺南市','Tainan'], E:['高雄市','Kaohsiung'],
+    F:['新北市','New Taipei'], G:['宜蘭縣','Yilan'], H:['桃園市','Taoyuan'], I:['嘉義市','Chiayi City'], J:['新竹縣','Hsinchu County'],
+    K:['苗栗縣','Miaoli'], M:['南投縣','Nantou'], N:['彰化縣','Changhua'], O:['新竹市','Hsinchu City'], P:['雲林縣','Yunlin'],
+    Q:['嘉義縣','Chiayi County'], T:['屏東縣','Pingtung'], U:['花蓮縣','Hualien'], V:['臺東縣','Taitung'], W:['金門縣','Kinmen'],
+    X:['澎湖縣','Penghu'], Z:['連江縣（馬祖）','Matsu'] };
+  const lang = () => document.body.dataset.lang === 'zh' ? 'zh' : 'en';
+  const L = o => (o && (o[lang()] || o.en)) || '';
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt = d => d ? d.replace(/-/g, '/') : '';
+  const range = t => t.start === t.end ? fmt(t.start) : fmt(t.start) + ' – ' + fmt(t.end).slice(t.start.slice(0, 4) === t.end.slice(0, 4) ? 5 : 0);
+  const vids = n => lang() === 'zh' ? n + ' 部影片' : n + (n === 1 ? ' video' : ' videos');
+
+  // Index stops by region key: 'C250' (country, ISO numeric) or 'TW-Q' (Taiwan county)
+  const R = {};
+  DATA.trips.forEach(t => t.stops.forEach(s => {
+    if (!s.place) return;
+    const keys = [s.place]; if (s.place.startsWith('TW-')) keys.push('C158');   // counties also light up Taiwan
+    keys.forEach(k => { const r = R[k] || (R[k] = { items: [], count: 0, a2: s.a2 }); r.items.push({ t, s }); r.count += s.videos.length; });
+  }));
+  const regionName = (key, fallback) => {
+    if (key.startsWith('TW-')) { const n = TWN[key.slice(3)]; return n ? (lang() === 'zh' ? n[0] : n[1]) : key; }
+    const a2 = R[key] && R[key].a2;
+    if (a2) { try { return new Intl.DisplayNames([lang() === 'zh' ? 'zh-Hant-TW' : 'en'], { type: 'region' }).of(a2); } catch (e) {} }
+    return fallback || key;
+  };
+
+  // Stats line
+  const stats = () => {
+    const countries = new Set(Object.keys(R).filter(k => k.startsWith('C')));
+    const total = DATA.trips.reduce((n, t) => n + t.count, 0);
+    document.getElementById('tstats').textContent = lang() === 'zh'
+      ? `${DATA.trips.length} 趟旅程 · ${countries.size} 個國家 · ${total} 部影片`
+      : `${DATA.trips.length} trip${DATA.trips.length === 1 ? '' : 's'} · ${countries.size} countr${countries.size === 1 ? 'y' : 'ies'} · ${total} videos`;
+  };
+
+  // Tooltip
+  const tip = document.getElementById('ttip');
+  const showTip = (e, key, fallback) => {
+    const r = R[key];
+    const trips = r ? [...new Set(r.items.map(i => i.t))] : [];
+    tip.innerHTML = `<b>${esc(regionName(key, fallback))}</b>` + (r
+      ? trips.map(t => `<div>${esc(L(t.title))} · ${range(t)}</div>`).join('') + `<div>${vids(r.count)}</div>`
+      : `<div>${lang() === 'zh' ? '還沒去過' : 'Not visited yet'}</div>`);
+    tip.hidden = false; moveTip(e);
+  };
+  const moveTip = e => {
+    const b = sec.getBoundingClientRect(), w = tip.offsetWidth;
+    let x = e.clientX - b.left + 14; if (x + w > b.width) x = e.clientX - b.left - w - 14;
+    tip.style.left = Math.max(0, x) + 'px'; tip.style.top = (e.clientY - b.top + 14) + 'px';
+  };
+  const hideTip = () => { tip.hidden = true; };
+
+  // Detail panel
+  const panel = document.getElementById('tpanel');
+  let selected = null, openCity = null, zoomToRegion = () => {};
+  const videoList = (t, s, open) => `<details${open ? ' open' : ''}><summary>${esc(L(s.city))}<b>${s.videos.length}</b></summary><ul class="tvids">` +
+    s.videos.map(([id, title, date]) => `<li><a href="https://www.youtube.com/watch?v=${id}&amp;list=${t.playlist}" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg"><span>${esc(title)}</span><time>${fmt(date).slice(5)}</time></a></li>`).join('') + '</ul></details>';
+  const tripHead = t => `<div class="thead"><h3>${esc(L(t.title))}</h3><span class="muted">${range(t)} · ${vids(t.count)}</span><a href="https://www.youtube.com/playlist?list=${t.playlist}" target="_blank" rel="noopener">${lang() === 'zh' ? '▶ 播放清單' : '▶ Playlist'}</a></div>`;
+  const render = () => {
+    stats();
+    if (!selected) {
+      panel.innerHTML = DATA.trips.map(t => `<div class="card">${tripHead(t)}<div class="tchips">` +
+        t.stops.map(s => `<button type="button" data-k="${s.place || ''}" data-c="${esc(s.city.en)}">${esc(L(s.city))}<b>${s.videos.length}</b></button>`).join('') + '</div></div>').join('');
+    } else {
+      const r = R[selected];
+      const trips = [...new Set(r.items.map(i => i.t))];
+      panel.innerHTML = `<button type="button" class="tback">← ${lang() === 'zh' ? '所有旅程' : 'All trips'}</button>` +
+        `<h3 style="margin:0 0 10px">${esc(regionName(selected))} <span class="muted small">${vids(r.count)}</span></h3>` +
+        trips.map(t => `<div class="card">${tripHead(t)}` + r.items.filter(i => i.t === t)
+          .map(i => videoList(t, i.s, openCity ? i.s.city.en === openCity : r.items.length === 1)).join('') + '</div>').join('');
+    }
+    document.querySelectorAll('#travel .land').forEach(el => el.classList.toggle('sel', el.dataset.k === selected));
+  };
+  const select = (key, city) => {
+    if (key && !R[key]) return;
+    selected = key || null; openCity = city || null; render();
+    if (key && key.startsWith('C')) zoomToRegion(key);
+    if (key) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  panel.addEventListener('click', e => {
+    if (e.target.closest('.tback')) return select(null);
+    const chip = e.target.closest('.tchips button');
+    if (chip) {
+      if (chip.dataset.k) return select(chip.dataset.k, chip.dataset.c);
+      // a stop with no place (e.g. "On the way"): show its videos inline under the chips
+      const t = DATA.trips.find(t => t.stops.some(s => s.city.en === chip.dataset.c && !s.place));
+      const s = t && t.stops.find(s => s.city.en === chip.dataset.c && !s.place);
+      if (s) { const card = chip.closest('.card'); card.querySelector('details')?.remove(); card.insertAdjacentHTML('beforeend', videoList(t, s, true)); }
+    }
+  });
+
+  // Maps
+  const load = src => new Promise((ok, err) => { const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = err; document.head.appendChild(el); });
+  const bind = (sel, keyOf, nameOf) => sel
+    .on('pointerenter pointermove', (e, d) => { if (e.pointerType !== 'touch') showTip(e, keyOf(d), nameOf(d)); })
+    .on('pointerleave', hideTip)
+    .on('click', (e, d) => { hideTip(); const k = keyOf(d); if (k === 'C158' && !R[k]) return; select(k); });
+
+  async function draw() {
+    for (const src of LIBS) await load(src);
+    const [world, tw] = await Promise.all([d3.json(WORLD), d3.json(TWMAP)]);
+    sec.querySelector('.tload')?.remove();
+
+    // World
+    const W = 960, H = 470;
+    const countries = topojson.feature(world, world.objects.countries).features.filter(f => f.id !== '010');   // no Antarctica
+    const fr = countries.find(f => f.id === '250');   // keep mainland France + Corsica only (drop French Guiana)
+    if (fr && fr.geometry.type === 'MultiPolygon') fr.geometry.coordinates = fr.geometry.coordinates.filter(poly => poly[0][0][0] > -10);
+    const proj = d3.geoNaturalEarth1().fitExtent([[6, 6], [W - 6, H - 6]], { type: 'FeatureCollection', features: countries });
+    const path = d3.geoPath(proj);
+    const svg = d3.select('#tworld').append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'World map of places visited');
+    const g = svg.append('g');
+    bind(g.selectAll('path').data(countries).join('path')
+      .attr('class', d => 'land' + (R['C' + d.id] ? ' visited' : '')).attr('data-k', d => 'C' + d.id).attr('d', path),
+      d => 'C' + d.id, d => d.properties.name);
+    const pinsW = DATA.trips.flatMap(t => t.stops.filter(s => s.lat != null && s.place && !s.place.startsWith('TW-')));
+    const pins = g.selectAll('circle').data(pinsW).join('circle').attr('class', 'pin')
+      .attr('cx', s => proj([s.lon, s.lat])[0]).attr('cy', s => proj([s.lon, s.lat])[1]).attr('r', 4.5);
+    pins.on('pointerenter pointermove', (e, s) => { if (e.pointerType === 'touch') return;
+          tip.innerHTML = `<b>${esc(L(s.city))}</b><div>${esc(regionName(s.place))} · ${vids(s.videos.length)}</div>`; tip.hidden = false; moveTip(e); })
+        .on('pointerleave', hideTip)
+        .on('click', (e, s) => { e.stopPropagation(); hideTip(); select(s.place, s.city.en); });
+    const zoom = d3.zoom().scaleExtent([1, 10]).translateExtent([[0, 0], [W, H]])
+      .filter(e => (e.type === 'wheel' ? e.ctrlKey : e.type === 'touchstart' ? e.touches.length > 1 : !e.button))
+      .on('zoom', e => { g.attr('transform', e.transform); pins.attr('r', 4.5 / Math.sqrt(e.transform.k)); });
+    svg.call(zoom).style('touch-action', 'pan-y');
+    // Zoom helpers: fit a region (or everything visited); +/- zoom around the visited area
+    const boundsOf = feats => feats.length ? path.bounds({ type: 'FeatureCollection', features: feats }) : [[0, 0], [W, H]];
+    const visitedFeats = () => countries.filter(f => R['C' + f.id]);
+    const fitTo = (feats, maxK) => {
+      const [[x0, y0], [x1, y1]] = boundsOf(feats);
+      const k = Math.min(maxK, 0.8 / Math.max((x1 - x0) / W, (y1 - y0) / H));
+      svg.transition().duration(650).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(Math.max(1, k)).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
+    };
+    const focus = () => { const f = selected && selected.startsWith('C') ? countries.filter(c => 'C' + c.id === selected) : visitedFeats();
+      const [[x0, y0], [x1, y1]] = boundsOf(f); return [(x0 + x1) / 2, (y0 + y1) / 2]; };
+    document.querySelectorAll('#tworld .tzoom button').forEach(b => b.onclick = () => {
+      if (b.dataset.z === 'reset') return svg.transition().duration(650).call(zoom.transform, d3.zoomIdentity);
+      const t = d3.zoomTransform(svg.node()), [fx, fy] = t.apply(focus());
+      svg.transition().call(zoom.scaleBy, b.dataset.z === 'in' ? 1.8 : 1 / 1.8, [fx, fy]);
+    });
+    zoomToRegion = key => { const f = countries.filter(c => 'C' + c.id === key); if (f.length) fitTo(f, 6); };
+
+    // Taiwan: main island + Penghu fitted large; Kinmen and Matsu in small boxes on the left
+    const TW = 300, TH = 440;
+    const counties = topojson.feature(tw, tw.objects.counties).features;
+    const main = counties.filter(f => !['W', 'Z'].includes(f.properties.COUNTYID));
+    const pm = d3.geoMercator().fitExtent([[86, 14], [TW - 10, TH - 30]], { type: 'FeatureCollection', features: main });
+    const tsvg = d3.select('#ttw').append('svg').attr('viewBox', `0 0 ${TW} ${TH}`).attr('role', 'img').attr('aria-label', 'Map of Taiwan by county');
+    const key = f => 'TW-' + f.properties.COUNTYID;
+    const name = f => (TWN[f.properties.COUNTYID] || [f.properties.COUNTYENG])[lang() === 'zh' ? 0 : 1];
+    const drawSet = (feats, p) => bind(tsvg.append('g').selectAll('path').data(feats).join('path')
+      .attr('class', f => 'land' + (R[key(f)] ? ' visited' : '')).attr('data-k', key).attr('d', d3.geoPath(p)), key, name);
+    drawSet(main, pm);
+    [['Z', [12, 24, 74, 92]], ['W', [12, 112, 74, 170]]].forEach(([id, [x0, y0, x1, y1]]) => {
+      const f = counties.filter(c => c.properties.COUNTYID === id);
+      tsvg.append('rect').attr('class', 'tw-box').attr('x', x0 - 4).attr('y', y0 - 4).attr('width', x1 - x0 + 8).attr('height', y1 - y0 + 8).attr('rx', 6);
+      tsvg.append('text').attr('class', 'tw-lbl').attr('x', x0 - 2).attr('y', y1 + 16).text(id === 'Z' ? 'Matsu 馬祖' : 'Kinmen 金門');
+      drawSet(f, d3.geoMercator().fitExtent([[x0, y0], [x1, y1]], { type: 'FeatureCollection', features: f }));
+    });
+    const pinsT = DATA.trips.flatMap(t => t.stops.filter(s => s.lat != null && s.place && s.place.startsWith('TW-')));
+    tsvg.append('g').selectAll('circle').data(pinsT).join('circle').attr('class', 'pin').attr('r', 4)
+      .attr('cx', s => pm([s.lon, s.lat])[0]).attr('cy', s => pm([s.lon, s.lat])[1])
+      .on('pointerenter pointermove', (e, s) => { if (e.pointerType === 'touch') return;
+          tip.innerHTML = `<b>${esc(L(s.city))}</b><div>${esc(regionName(s.place))} · ${vids(s.videos.length)}</div>`; tip.hidden = false; moveTip(e); })
+      .on('pointerleave', hideTip).on('click', (e, s) => { hideTip(); select(s.place, s.city.en); });
+    render();
+  }
+
+  render();
+  new MutationObserver(render).observe(document.body, { attributes: true, attributeFilter: ['data-lang'] });
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect();
+    draw().catch(err => { const l = sec.querySelector('.tload'); if (l) l.textContent = 'Map failed to load: ' + err; console.error(err); }); } }, { rootMargin: '400px' });
+  io.observe(sec);
 })();
 </script>
 <script data-goatcounter="https://justustu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

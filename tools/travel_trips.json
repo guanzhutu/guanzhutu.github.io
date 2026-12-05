@@ -212,6 +212,25 @@
       ]
     },
     {
+      "playlist": "PLAffO1BCgSvY",
+      "title": {
+        "en": "Taipei Zoo (2024)",
+        "zh": "臺北動物園（2024）"
+      },
+      "stops": [
+        {
+          "place": "TW:臺北市",
+          "city": {
+            "en": "Taipei Zoo",
+            "zh": "臺北動物園"
+          },
+          "lat": 24.998,
+          "lon": 121.581,
+          "match": ".*"
+        }
+      ]
+    },
+    {
       "playlist": "PLag7im5sdghQ",
       "title": {
         "en": "Taipei Zoo",

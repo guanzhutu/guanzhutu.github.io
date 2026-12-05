@@ -258,32 +258,35 @@
   .land:hover { fill: color-mix(in srgb, var(--muted) 30%, var(--surface)); }
   .land.visited { fill: color-mix(in srgb, var(--accent) 62%, var(--surface)); cursor: pointer; }
   .land.visited:hover, .land.sel { fill: var(--accent); }
-  .tw-box { fill: none; stroke: var(--line); stroke-dasharray: 3 3; }
-  .tw-lbl { font-size: 10px; fill: var(--muted); }
   .pin { fill: var(--c2); stroke: #fff; cursor: pointer; vector-effect: non-scaling-stroke; stroke-width: 1.5; }
   .pin:hover, .pin.sel { fill: var(--c3); }
   .ttip { position: absolute; z-index: 5; pointer-events: none; max-width: 280px; padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 28px rgba(0,0,0,.14); font-size: 13px; }
   .ttip b { display: block; font-size: 14px; margin-bottom: 4px; }
   .ttip div { color: var(--muted); }
   .tpanel { margin-top: 16px; }
-  .tpanel .card + .card { margin-top: 12px; }
-  .tpanel .thead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 8px; }
-  .tpanel .thead h3 { margin: 0; font-size: 16px; }
+  .tpanel:empty { display: none; }
+  .tpanel .thead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 12px; }
+  .tpanel .thead h3 { margin: 0; font-size: 18px; }
   .tpanel .thead .muted { font-size: 13px; }
-  .tpanel .thead a { margin-left: auto; font-size: 13.5px; }
-  .tchips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tchips button { font: inherit; font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); color: var(--text); cursor: pointer; }
+  .tpanel .thead .tclose { margin-left: auto; font: inherit; font-size: 13px; background: none; border: 0; color: var(--muted); cursor: pointer; }
+  .tpanel .thead .tclose:hover { color: var(--accent); }
+  .tchips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tchips button { font: inherit; font-size: 13.5px; padding: 4px 12px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); color: var(--text); cursor: pointer; }
   .tchips button:hover { border-color: var(--accent); color: var(--accent); }
-  .tchips button b { color: var(--accent); font-weight: 600; margin-left: 4px; font-size: 12px; }
-  .tback { font: inherit; font-size: 13.5px; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; margin-bottom: 10px; }
-  .tvids { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4px 12px; }
-  .tvids a { display: flex; align-items: center; gap: 10px; padding: 4px; border-radius: 8px; color: var(--text); font-size: 13.5px; text-decoration: none; }
-  .tvids a:hover { background: var(--bg-2); color: var(--accent); }
-  .tvids img { width: 72px; height: 40px; object-fit: cover; border-radius: 6px; flex: none; background: var(--bg-2); }
-  .tvids span { flex: 1; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .tvids time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; flex: none; }
-  .tpanel details summary { cursor: pointer; padding: 6px 0; font-size: 14.5px; }
-  .tpanel details summary b { color: var(--accent); font-weight: 600; margin-left: 6px; font-size: 12.5px; }
+  .tchips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tchips button small { opacity: .75; margin-left: 6px; font-size: 12px; }
+  .tgroup-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+  .tgroup-meta a { margin-left: auto; }
+  .tvids { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+  .tvids a { display: block; color: var(--text); font-size: 13px; text-decoration: none; border-radius: 10px; }
+  .tvids a:hover { color: var(--accent); }
+  .tvids img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--bg-2); margin-bottom: 6px; transition: transform .2s; }
+  .tvids a:hover img { transform: scale(1.03); }
+  .tvids span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; }
+  .tvids time { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .tmore { display: block; margin: 16px auto 0; font: inherit; font-size: 14px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+  .tmore:hover { border-color: var(--accent); color: var(--accent); }
+  @media (max-width: 700px) { .tvids { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
   @media (max-width: 700px) {
     .tmap { grid-template-columns: 1fr; }
     #ttw svg { max-height: 380px; }
@@ -707,7 +710,7 @@
 
   <section id="travel" class="reveal">
     <h2><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span class="en">Travel Map</span><span class="zh">旅遊地圖</span></h2>
-    <p class="muted" style="margin:0 0 6px"><span class="en">Places I've been, with the videos I shot there. Hover a highlighted place to see the trips; click it or a pin for the video list.</span><span class="zh">我去過的地方和在那裡拍的影片。滑到有顏色的地方可以看旅遊紀錄，點一下地區或圖釘就能看到影片清單。</span></p>
+    <p class="muted" style="margin:0 0 6px"><span class="en">Places I've been, with the videos I shot there. Click a highlighted place or a pin to preview its videos below.</span><span class="zh">我去過的地方和在那裡拍的影片。點一下有顏色的地區或圖釘，下方就會顯示那裡的影片。</span></p>
     <p id="tstats" class="small muted" style="margin:0 0 14px"></p>
     <div class="tmap">
       <div class="tmap-box" id="tworld">
@@ -910,7 +913,8 @@
 })();
 </script>
 <script>
-// Travel map: world (countries) + Taiwan (counties); data comes from tools/update_travel.py
+// Travel map: world (countries) + Taiwan main island (counties). Data from tools/update_travel.py.
+// Everything is organised by PLACE: a "group" is one city/area visit; clicking a region shows one group's videos at a time.
 (() => {
   const sec = document.getElementById('travel'); if (!sec) return;
   const DATA = JSON.parse(document.getElementById('travel-data').textContent);
@@ -918,51 +922,67 @@
                 'https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js'];
   const WORLD = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json';
   const TWMAP = 'https://cdn.jsdelivr.net/npm/taiwan-atlas@2021.9.20/counties-10t.json';
+  const ISLANDS = ['W', 'Z', 'X'];   // Kinmen, Matsu, Penghu are left off the map
   const TWN = { A:['臺北市','Taipei'], B:['臺中市','Taichung'], C:['基隆市','Keelung'], D:['臺南市','Tainan'], E:['高雄市','Kaohsiung'],
     F:['新北市','New Taipei'], G:['宜蘭縣','Yilan'], H:['桃園市','Taoyuan'], I:['嘉義市','Chiayi City'], J:['新竹縣','Hsinchu County'],
     K:['苗栗縣','Miaoli'], M:['南投縣','Nantou'], N:['彰化縣','Changhua'], O:['新竹市','Hsinchu City'], P:['雲林縣','Yunlin'],
-    Q:['嘉義縣','Chiayi County'], T:['屏東縣','Pingtung'], U:['花蓮縣','Hualien'], V:['臺東縣','Taitung'], W:['金門縣','Kinmen'],
-    X:['澎湖縣','Penghu'], Z:['連江縣（馬祖）','Matsu'] };
+    Q:['嘉義縣','Chiayi County'], T:['屏東縣','Pingtung'], U:['花蓮縣','Hualien'], V:['臺東縣','Taitung'] };
   const lang = () => document.body.dataset.lang === 'zh' ? 'zh' : 'en';
   const L = o => (o && (o[lang()] || o.en)) || '';
   const esc = x => String(x).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const fmt = d => d ? d.replace(/-/g, '/') : '';
-  const range = t => t.start === t.end ? fmt(t.start) : fmt(t.start) + ' – ' + fmt(t.end).slice(t.start.slice(0, 4) === t.end.slice(0, 4) ? 5 : 0);
+  const span = (a, b) => !a ? '' : a === b ? fmt(a) : fmt(a) + ' – ' + fmt(b).slice(a.slice(0, 4) === b.slice(0, 4) ? 5 : 0);
   const vids = n => lang() === 'zh' ? n + ' 部影片' : n + (n === 1 ? ' video' : ' videos');
 
-  // Index stops by region key: 'C250' (country, ISO numeric) or 'TW-Q' (Taiwan county)
-  const R = {};
+  // Groups: one per stop that has a place (stops with no place, e.g. flights, are not on the map)
+  const groups = [];
   DATA.trips.forEach(t => t.stops.forEach(s => {
     if (!s.place) return;
-    const keys = [s.place, ...(s.also || [])]; if (keys.some(k => k.startsWith('TW-'))) keys.push('C158');   // counties also light up Taiwan
-    keys.forEach(k => { const r = R[k] || (R[k] = { items: [], count: 0, a2: s.a2 }); r.items.push({ t, s }); r.count += s.videos.length; });
+    const dates = s.videos.map(v => v[2]).filter(Boolean).sort();
+    groups.push({ id: groups.length, t, s, places: [s.place, ...(s.also || [])],
+      start: dates[0] || t.start, end: dates[dates.length - 1] || t.end });
   }));
+  groups.sort((a, b) => (b.start || '').localeCompare(a.start || ''));
+  // Region index: country 'C250' / Taiwan county 'TW-Q'; Taiwan ('C158') collects all its counties
+  const R = {};
+  groups.forEach(g => {
+    const keys = new Set(g.places); if (g.places.some(k => k.startsWith('TW-'))) keys.add('C158');
+    keys.forEach(k => { (R[k] = R[k] || { groups: [], a2: g.s.a2 }).groups.push(g); });
+  });
+  const count = key => R[key].groups.reduce((n, g) => n + g.s.videos.length, 0);
   const regionName = (key, fallback) => {
     if (key.startsWith('TW-')) { const n = TWN[key.slice(3)]; return n ? (lang() === 'zh' ? n[0] : n[1]) : key; }
-    const a2 = R[key] && R[key].a2;
+    const a2 = key === 'C158' ? 'TW' : R[key] && R[key].a2;
     if (a2) { try { return new Intl.DisplayNames([lang() === 'zh' ? 'zh-Hant-TW' : 'en'], { type: 'region' }).of(a2); } catch (e) {} }
     return fallback || key;
   };
-
-  // Stats line
-  const stats = () => {
-    const countries = new Set(Object.keys(R).filter(k => k.startsWith('C')));
-    const total = DATA.trips.reduce((n, t) => n + t.count, 0);
-    document.getElementById('tstats').textContent = lang() === 'zh'
-      ? `${DATA.trips.length} 趟旅程 · ${countries.size} 個國家 · ${total} 部影片`
-      : `${DATA.trips.length} trip${DATA.trips.length === 1 ? '' : 's'} · ${countries.size} countr${countries.size === 1 ? 'y' : 'ies'} · ${total} videos`;
+  const groupLabel = (g, key) => {   // inside Taiwan-as-a-whole, add the county so groups are distinguishable
+    const c = L(g.s.city);
+    if (key !== 'C158') return c;
+    const names = g.places.filter(k => k.startsWith('TW-')).map(k => regionName(k));
+    const base = n => n.replace(/ (County|City)$|[縣市]$/, '');
+    if (!names.length || names.some(n => c.includes(base(n)))) return c;   // "Kaohsiung", "Hsinchu", "Hualien & Taitung" already say where
+    return lang() === 'zh' ? `${c}（${names.join('、')}）` : `${c} (${names.join(', ')})`;
   };
 
-  // Tooltip
+  const stats = () => {
+    const nC = Object.keys(R).filter(k => k.startsWith('C')).length, nT = Object.keys(R).filter(k => k.startsWith('TW-')).length;
+    const total = groups.reduce((n, g) => n + g.s.videos.length, 0);
+    document.getElementById('tstats').textContent = lang() === 'zh'
+      ? `${nC} 個國家 · 臺灣 ${nT} 個縣市 · ${total} 部影片`
+      : `${nC} countr${nC === 1 ? 'y' : 'ies'} · ${nT} Taiwan count${nT === 1 ? 'y' : 'ies'} · ${total} videos`;
+  };
+
+  // Tooltip: place name, the cities/areas visited there, video count
   const tip = document.getElementById('ttip');
   const showTip = (e, key, fallback) => {
     const r = R[key];
-    const trips = r ? [...new Set(r.items.map(i => i.t))] : [];
     tip.innerHTML = `<b>${esc(regionName(key, fallback))}</b>` + (r
-      ? trips.map(t => `<div>${esc(L(t.title))} · ${range(t)}</div>`).join('') + `<div>${vids(r.count)}</div>`
+      ? `<div>${esc([...new Set(r.groups.map(g => L(g.s.city)))].join(lang() === 'zh' ? '、' : ', '))}</div><div>${vids(count(key))}</div>`
       : `<div>${lang() === 'zh' ? '還沒去過' : 'Not visited yet'}</div>`);
     tip.hidden = false; moveTip(e);
   };
+  const pinTip = (e, g) => { tip.innerHTML = `<b>${esc(L(g.s.city))}</b><div>${esc(regionName(g.places[0]))} · ${span(g.start, g.end)}</div><div>${vids(g.s.videos.length)}</div>`; tip.hidden = false; moveTip(e); };
   const moveTip = e => {
     const b = sec.getBoundingClientRect(), w = tip.offsetWidth;
     let x = e.clientX - b.left + 14; if (x + w > b.width) x = e.clientX - b.left - w - 14;
@@ -970,51 +990,55 @@
   };
   const hideTip = () => { tip.hidden = true; };
 
-  // Detail panel
+  // Panel: shown only after a click; one group of previews at a time
   const panel = document.getElementById('tpanel');
-  let selected = null, openCity = null, zoomToRegion = () => {};
-  const videoList = (t, s, open) => `<details${open ? ' open' : ''}><summary>${esc(L(s.city))}<b>${s.videos.length}</b></summary><ul class="tvids">` +
-    s.videos.map(([id, title, date]) => `<li><a href="https://www.youtube.com/watch?v=${id}&amp;list=${t.playlist}" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg"><span>${esc(title)}</span><time>${fmt(date).slice(5)}</time></a></li>`).join('') + '</ul></details>';
-  const tripHead = t => `<div class="thead"><h3>${esc(L(t.title))}</h3><span class="muted">${range(t)} · ${vids(t.count)}</span><a href="https://www.youtube.com/playlist?list=${t.playlist}" target="_blank" rel="noopener">${lang() === 'zh' ? '▶ 播放清單' : '▶ Playlist'}</a></div>`;
+  const PAGE = 24;
+  let sel = null, gid = null, shown = PAGE, zoomToRegion = () => {};
   const render = () => {
     stats();
-    if (!selected) {
-      panel.innerHTML = DATA.trips.map(t => `<div class="card">${tripHead(t)}<div class="tchips">` +
-        t.stops.map(s => `<button type="button" data-k="${s.place || ''}" data-c="${esc(s.city.en)}">${esc(L(s.city))}<b>${s.videos.length}</b></button>`).join('') + '</div></div>').join('');
-    } else {
-      const r = R[selected];
-      const trips = [...new Set(r.items.map(i => i.t))];
-      panel.innerHTML = `<button type="button" class="tback">← ${lang() === 'zh' ? '所有旅程' : 'All trips'}</button>` +
-        `<h3 style="margin:0 0 10px">${esc(regionName(selected))} <span class="muted small">${vids(r.count)}</span></h3>` +
-        trips.map(t => `<div class="card">${tripHead(t)}` + r.items.filter(i => i.t === t)
-          .map(i => videoList(t, i.s, openCity ? i.s.city.en === openCity : r.items.length === 1)).join('') + '</div>').join('');
-    }
-    document.querySelectorAll('#travel .land').forEach(el => el.classList.toggle('sel', el.dataset.k === selected));
+    document.querySelectorAll('#travel .land').forEach(el => el.classList.toggle('sel', el.dataset.k === sel));
+    document.querySelectorAll('#travel .pin').forEach(el => el.classList.toggle('sel', +el.dataset.g === gid));
+    if (!sel) { panel.innerHTML = ''; return; }
+    const r = R[sel], g = r.groups.find(x => x.id === gid) || r.groups[0];
+    const v = g.s.videos;
+    panel.innerHTML = `<div class="card">
+      <div class="thead"><h3>${esc(regionName(sel))}</h3><span class="muted">${vids(count(sel))}</span><button type="button" class="tclose">✕ ${lang() === 'zh' ? '關閉' : 'Close'}</button></div>` +
+      (r.groups.length > 1 ? `<div class="tchips" role="tablist">` + r.groups.map(x =>
+        `<button type="button" role="tab" aria-selected="${x === g}" class="${x === g ? 'on' : ''}" data-g="${x.id}">${esc(groupLabel(x, sel))}<small>${esc(x.start.slice(0, 4))} · ${x.s.videos.length}</small></button>`).join('') + '</div>' : '') +
+      `<div class="tgroup-meta"><span><b style="color:var(--text)">${esc(groupLabel(g, sel))}</b></span><span>${span(g.start, g.end)}</span><span>${vids(v.length)}</span>` +
+      `<a href="https://www.youtube.com/playlist?list=${g.t.playlist}" target="_blank" rel="noopener">${lang() === 'zh' ? '▶ 完整播放清單' : '▶ Full playlist'}</a></div>` +
+      `<ul class="tvids">` + v.slice(0, shown).map(([id, title, date]) =>
+        `<li><a href="https://www.youtube.com/watch?v=${id}&amp;list=${g.t.playlist}" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg"><span>${esc(title)}</span><time>${fmt(date)}</time></a></li>`).join('') + '</ul>' +
+      (v.length > shown ? `<button type="button" class="tmore">${lang() === 'zh' ? `顯示更多（還有 ${v.length - shown} 部）` : `Show more (${v.length - shown} left)`}</button>` : '') + '</div>';
   };
-  const select = (key, city) => {
-    if (key && !R[key]) return;
-    selected = key || null; openCity = city || null; render();
-    if (key && key.startsWith('C')) zoomToRegion(key);
-    if (key) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  const select = (key, groupId) => {
+    if (!key || !R[key]) { sel = gid = null; render(); return; }
+    sel = key; gid = groupId != null ? groupId : R[key].groups[0].id; shown = PAGE; render();
+    if (key.startsWith('C')) zoomToRegion(key);
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
   panel.addEventListener('click', e => {
-    if (e.target.closest('.tback')) return select(null);
-    const chip = e.target.closest('.tchips button');
-    if (chip) {
-      if (chip.dataset.k) return select(chip.dataset.k, chip.dataset.c);
-      // a stop with no place (e.g. "On the way"): show its videos inline under the chips
-      const t = DATA.trips.find(t => t.stops.some(s => s.city.en === chip.dataset.c && !s.place));
-      const s = t && t.stops.find(s => s.city.en === chip.dataset.c && !s.place);
-      if (s) { const card = chip.closest('.card'); card.querySelector('details')?.remove(); card.insertAdjacentHTML('beforeend', videoList(t, s, true)); }
-    }
+    if (e.target.closest('.tclose')) return select(null);
+    if (e.target.closest('.tmore')) { shown += PAGE * 2; return render(); }
+    const chip = e.target.closest('.tchips button'); if (chip) { gid = +chip.dataset.g; shown = PAGE; render(); }
   });
 
   // Maps
   const load = src => new Promise((ok, err) => { const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = err; document.head.appendChild(el); });
-  const bind = (sel, keyOf, nameOf) => sel
+  const bind = (selection, keyOf, nameOf) => selection
     .on('pointerenter pointermove', (e, d) => { if (e.pointerType !== 'touch') showTip(e, keyOf(d), nameOf(d)); })
     .on('pointerleave', hideTip)
-    .on('click', (e, d) => { hideTip(); const k = keyOf(d); if (k === 'C158' && !R[k]) return; select(k); });
+    .on('click', (e, d) => { hideTip(); select(keyOf(d)); });
+  const pinEvents = selection => selection
+    .on('pointerenter pointermove', (e, g) => { if (e.pointerType !== 'touch') pinTip(e, g); })
+    .on('pointerleave', hideTip)
+    .on('click', (e, g) => { e.stopPropagation(); hideTip(); select(g.places[0], g.id); });
+  const largestOnly = f => {   // drop small offshore islets (Green Island, Orchid Island, Liuqiu ...)
+    if (f.geometry.type !== 'MultiPolygon') return f;
+    const area = poly => Math.abs(d3.geoArea({ type: 'Polygon', coordinates: poly }));
+    const big = f.geometry.coordinates.reduce((a, b) => area(b) > area(a) ? b : a);
+    return { ...f, geometry: { type: 'Polygon', coordinates: big } };
+  };
 
   async function draw() {
     for (const src of LIBS) await load(src);
@@ -1024,7 +1048,7 @@
     // World
     const W = 960, H = 470;
     const countries = topojson.feature(world, world.objects.countries).features.filter(f => f.id !== '010');   // no Antarctica
-    const fr = countries.find(f => f.id === '250');   // keep mainland France + Corsica only (drop French Guiana)
+    const fr = countries.find(f => f.id === '250');   // mainland France + Corsica only
     if (fr && fr.geometry.type === 'MultiPolygon') fr.geometry.coordinates = fr.geometry.coordinates.filter(poly => poly[0][0][0] > -10);
     const proj = d3.geoNaturalEarth1().fitExtent([[6, 6], [W - 6, H - 6]], { type: 'FeatureCollection', features: countries });
     const path = d3.geoPath(proj);
@@ -1033,18 +1057,13 @@
     bind(g.selectAll('path').data(countries).join('path')
       .attr('class', d => 'land' + (R['C' + d.id] ? ' visited' : '')).attr('data-k', d => 'C' + d.id).attr('d', path),
       d => 'C' + d.id, d => d.properties.name);
-    const pinsW = DATA.trips.flatMap(t => t.stops.filter(s => s.lat != null && s.place && !s.place.startsWith('TW-')));
-    const pins = g.selectAll('circle').data(pinsW).join('circle').attr('class', 'pin')
-      .attr('cx', s => proj([s.lon, s.lat])[0]).attr('cy', s => proj([s.lon, s.lat])[1]).attr('r', 4.5);
-    pins.on('pointerenter pointermove', (e, s) => { if (e.pointerType === 'touch') return;
-          tip.innerHTML = `<b>${esc(L(s.city))}</b><div>${esc(regionName(s.place))} · ${vids(s.videos.length)}</div>`; tip.hidden = false; moveTip(e); })
-        .on('pointerleave', hideTip)
-        .on('click', (e, s) => { e.stopPropagation(); hideTip(); select(s.place, s.city.en); });
+    const pinsW = groups.filter(x => x.s.lat != null && !x.places[0].startsWith('TW-'));
+    const pins = pinEvents(g.selectAll('circle').data(pinsW).join('circle').attr('class', 'pin').attr('data-g', x => x.id)
+      .attr('cx', x => proj([x.s.lon, x.s.lat])[0]).attr('cy', x => proj([x.s.lon, x.s.lat])[1]).attr('r', 4.5));
     const zoom = d3.zoom().scaleExtent([1, 10]).translateExtent([[0, 0], [W, H]])
       .filter(e => (e.type === 'wheel' ? e.ctrlKey : e.type === 'touchstart' ? e.touches.length > 1 : !e.button))
       .on('zoom', e => { g.attr('transform', e.transform); pins.attr('r', 4.5 / Math.sqrt(e.transform.k)); });
     svg.call(zoom).style('touch-action', 'pan-y');
-    // Zoom helpers: fit a region (or everything visited); +/- zoom around the visited area
     const boundsOf = feats => feats.length ? path.bounds({ type: 'FeatureCollection', features: feats }) : [[0, 0], [W, H]];
     const visitedFeats = () => countries.filter(f => R['C' + f.id]);
     const fitTo = (feats, maxK) => {
@@ -1052,38 +1071,28 @@
       const k = Math.min(maxK, 0.8 / Math.max((x1 - x0) / W, (y1 - y0) / H));
       svg.transition().duration(650).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(Math.max(1, k)).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
     };
-    const focus = () => { const f = selected && selected.startsWith('C') ? countries.filter(c => 'C' + c.id === selected) : visitedFeats();
+    const focus = () => { const f = sel && sel.startsWith('C') ? countries.filter(c => 'C' + c.id === sel) : visitedFeats();
       const [[x0, y0], [x1, y1]] = boundsOf(f); return [(x0 + x1) / 2, (y0 + y1) / 2]; };
     document.querySelectorAll('#tworld .tzoom button').forEach(b => b.onclick = () => {
       if (b.dataset.z === 'reset') return svg.transition().duration(650).call(zoom.transform, d3.zoomIdentity);
       const t = d3.zoomTransform(svg.node()), [fx, fy] = t.apply(focus());
       svg.transition().call(zoom.scaleBy, b.dataset.z === 'in' ? 1.8 : 1 / 1.8, [fx, fy]);
     });
-    zoomToRegion = key => { const f = countries.filter(c => 'C' + c.id === key); if (f.length) fitTo(f, 6); };
+    zoomToRegion = key => { if (key === 'C158') return; const f = countries.filter(c => 'C' + c.id === key); if (f.length) fitTo(f, 6); };
 
-    // Taiwan: main island + Penghu fitted large; Kinmen and Matsu in small boxes on the left
+    // Taiwan main island by county (no outlying islands)
     const TW = 300, TH = 440;
-    const counties = topojson.feature(tw, tw.objects.counties).features;
-    const main = counties.filter(f => !['W', 'Z'].includes(f.properties.COUNTYID));
-    const pm = d3.geoMercator().fitExtent([[86, 14], [TW - 10, TH - 30]], { type: 'FeatureCollection', features: main });
+    const counties = topojson.feature(tw, tw.objects.counties).features
+      .filter(f => !ISLANDS.includes(f.properties.COUNTYID)).map(largestOnly);
+    const pm = d3.geoMercator().fitExtent([[16, 14], [TW - 16, TH - 30]], { type: 'FeatureCollection', features: counties });
     const tsvg = d3.select('#ttw').append('svg').attr('viewBox', `0 0 ${TW} ${TH}`).attr('role', 'img').attr('aria-label', 'Map of Taiwan by county');
     const key = f => 'TW-' + f.properties.COUNTYID;
-    const name = f => (TWN[f.properties.COUNTYID] || [f.properties.COUNTYENG])[lang() === 'zh' ? 0 : 1];
-    const drawSet = (feats, p) => bind(tsvg.append('g').selectAll('path').data(feats).join('path')
-      .attr('class', f => 'land' + (R[key(f)] ? ' visited' : '')).attr('data-k', key).attr('d', d3.geoPath(p)), key, name);
-    drawSet(main, pm);
-    [['Z', [12, 24, 74, 92]], ['W', [12, 112, 74, 170]]].forEach(([id, [x0, y0, x1, y1]]) => {
-      const f = counties.filter(c => c.properties.COUNTYID === id);
-      tsvg.append('rect').attr('class', 'tw-box').attr('x', x0 - 4).attr('y', y0 - 4).attr('width', x1 - x0 + 8).attr('height', y1 - y0 + 8).attr('rx', 6);
-      tsvg.append('text').attr('class', 'tw-lbl').attr('x', x0 - 2).attr('y', y1 + 16).text(id === 'Z' ? 'Matsu 馬祖' : 'Kinmen 金門');
-      drawSet(f, d3.geoMercator().fitExtent([[x0, y0], [x1, y1]], { type: 'FeatureCollection', features: f }));
-    });
-    const pinsT = DATA.trips.flatMap(t => t.stops.filter(s => s.lat != null && s.place && s.place.startsWith('TW-')));
-    tsvg.append('g').selectAll('circle').data(pinsT).join('circle').attr('class', 'pin').attr('r', 4)
-      .attr('cx', s => pm([s.lon, s.lat])[0]).attr('cy', s => pm([s.lon, s.lat])[1])
-      .on('pointerenter pointermove', (e, s) => { if (e.pointerType === 'touch') return;
-          tip.innerHTML = `<b>${esc(L(s.city))}</b><div>${esc(regionName(s.place))} · ${vids(s.videos.length)}</div>`; tip.hidden = false; moveTip(e); })
-      .on('pointerleave', hideTip).on('click', (e, s) => { hideTip(); select(s.place, s.city.en); });
+    const name = f => (TWN[f.properties.COUNTYID] || [f.properties.COUNTYENG, f.properties.COUNTYENG])[lang() === 'zh' ? 0 : 1];
+    bind(tsvg.append('g').selectAll('path').data(counties).join('path')
+      .attr('class', f => 'land' + (R[key(f)] ? ' visited' : '')).attr('data-k', key).attr('d', d3.geoPath(pm)), key, name);
+    pinEvents(tsvg.append('g').selectAll('circle').data(groups.filter(x => x.s.lat != null && x.places[0].startsWith('TW-'))).join('circle')
+      .attr('class', 'pin').attr('data-g', x => x.id).attr('r', 4)
+      .attr('cx', x => pm([x.s.lon, x.s.lat])[0]).attr('cy', x => pm([x.s.lon, x.s.lat])[1]));
     render();
   }
 

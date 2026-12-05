@@ -176,6 +176,25 @@
           "match": ".*"
         }
       ]
+    },
+    {
+      "playlist": "PLag7im5sdghQ",
+      "title": {
+        "en": "Taipei Zoo",
+        "zh": "臺北動物園"
+      },
+      "stops": [
+        {
+          "place": "TW:臺北市",
+          "city": {
+            "en": "Taipei Zoo",
+            "zh": "臺北動物園"
+          },
+          "lat": 24.998,
+          "lon": 121.581,
+          "match": ".*"
+        }
+      ]
     }
   ]
 }

@@ -166,13 +166,18 @@
       },
       "stops": [
         {
-          "place": [
-            "TW:花蓮縣",
-            "TW:臺東縣"
-          ],
+          "place": "TW:臺東縣",
           "city": {
-            "en": "Hualien & Taitung",
-            "zh": "花蓮、臺東"
+            "en": "Taitung",
+            "zh": "臺東"
+          },
+          "match": "\\[([2-9]|[1-4][0-9]|5[0-5])\\]\\s*$"
+        },
+        {
+          "place": "TW:花蓮縣",
+          "city": {
+            "en": "Hualien",
+            "zh": "花蓮"
           },
           "match": ".*"
         }

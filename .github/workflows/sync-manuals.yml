@@ -1,6 +1,6 @@
 name: Sync YouTube playlists
 
-# Rebuilds the Lab Manuals section and the travel-map data in index.html from the
+# Rebuilds the Lab Manuals section and the travel-map data in index.html / life.html from the
 # YouTube playlists every day, and commits only when something changed.
 on:
   schedule:
@@ -48,6 +48,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html tools/manuals_titles.json tools/travel_cache.json
+          git add index.html life.html tools/manuals_titles.json tools/travel_cache.json
           git commit -m "Sync Lab Manuals and travel map with YouTube playlists"
           git push

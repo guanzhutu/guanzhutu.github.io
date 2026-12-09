@@ -1,4 +1,4 @@
-"""Rebuild the travel-map data embedded in index.html from the trip playlists.
+"""Rebuild the travel-map data embedded in life.html from the trip playlists.
 
 Usage (from the Personal_Website folder):
     python tools/update_travel.py
@@ -26,7 +26,7 @@ Needs yt-dlp (pip install yt-dlp). Also runs daily on GitHub (.github/workflows/
 import json, pathlib, re, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-SITE = HERE.parent / "index.html"
+SITE = HERE.parent / "life.html"   # the travel map lives on the Life page
 TRIPS = HERE / "travel_trips.json"
 CHANNEL = "UCWbAptTwLiiPZBKAZDiQ7hw"   # Kuan Chu Tu - scanned for 📍 playlists
 
@@ -79,7 +79,7 @@ def fetch(playlist):
     d = json.loads(r.stdout)
     entries = [e for e in d["entries"] if e.get("title") not in (None, "[Private video]", "[Deleted video]")]
     if not entries:
-        sys.exit(f"Playlist {playlist} came back empty; index.html left unchanged.")
+        sys.exit(f"Playlist {playlist} came back empty; life.html left unchanged.")
     return d.get("title") or playlist, entries, d.get("description") or ""
 
 # Trip purpose from the playlist description: "🎯 JU 遊 / JU Tour", "目的：拉麵" or "Purpose: Ramen".
@@ -304,7 +304,7 @@ def main():
     s = SITE.read_text(encoding="utf-8")
     s, n = re.subn(r'(<script id="travel-data" type="application/json">).*?(</script>)',
                    lambda m: m.group(1) + data + m.group(2), s, count=1, flags=re.S)
-    assert n == 1, "travel-data block not found in index.html"
+    assert n == 1, "travel-data block not found in life.html"
     SITE.write_text(s, encoding="utf-8")
     print(f"Updated {SITE.name}")
 

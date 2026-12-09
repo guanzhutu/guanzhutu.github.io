@@ -81,10 +81,10 @@ TEMPLATE = r"""<!doctype html>
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, "Noto Sans TC", system-ui, sans-serif; line-height: 1.7; }
   a { color: var(--accent); }
-  header { max-width: 880px; margin: 0 auto; padding: 20px 16px; display: flex; justify-content: space-between; align-items: center; }
+  header { max-width: 960px; margin: 0 auto; padding: 20px 16px; display: flex; justify-content: space-between; align-items: center; }
   header a { text-decoration: none; font-weight: 600; color: var(--text); }
   header button { font: inherit; font-size: 14px; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 4px 12px; cursor: pointer; }
-  main { max-width: 880px; margin: 0 auto; padding: 0 16px 64px; }
+  main { max-width: 960px; margin: 0 auto; padding: 0 16px 64px; }
   .lock { max-width: 360px; margin: 12vh auto 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; text-align: center; }
   .lock h1 { font-size: 20px; margin: 0 0 6px; }
   .lock p { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
@@ -94,6 +94,37 @@ TEMPLATE = r"""<!doctype html>
   .lock button:disabled { opacity: .6; cursor: wait; }
   .err { color: var(--err); font-size: 14px; min-height: 1.5em; margin: 10px 0 0; }
   #content img { max-width: 100%; height: auto; border-radius: 8px; }
+  /* page header + search */
+  .phead { padding: 8px 0 8px; }
+  .phead h1 { font-size: clamp(28px, 5vw, 38px); margin: 0 0 4px; letter-spacing: -.02em; }
+  .phead h1 span, .tier h2 span { font-weight: 500; color: var(--muted); font-size: .55em; margin-left: 8px; letter-spacing: 0; }
+  .phead p { margin: 0 0 16px; color: var(--muted); }
+  .pfilter { width: 100%; max-width: 420px; font: inherit; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); }
+  .pfilter:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  /* tiers and category cards */
+  .tier { margin-top: 36px; }
+  .tier h2 { font-size: 21px; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .cats { columns: 3 260px; column-gap: 14px; }   /* cards stack like a masonry wall, no gaps under short cards */
+  .cat { break-inside: avoid; margin: 0 0 14px; --c: var(--accent); background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 12px; padding: 14px 14px 10px; }
+  .cat[data-c=chem] { --c: #0e7490; } .cat[data-c=lab] { --c: #7c3aed; } .cat[data-c=math] { --c: #d97706; } .cat[data-c=phys] { --c: #2563eb; }
+  .cat[data-c=adv] { --c: #db2777; } .cat[data-c=mat] { --c: #059669; } .cat[data-c=aqua] { --c: #0284c7; } .cat[data-c=gen] { --c: #64748b; }
+  :root[data-theme="dark"] .cat[data-c=chem] { --c: #22d3ee; } :root[data-theme="dark"] .cat[data-c=lab] { --c: #a78bfa; }
+  :root[data-theme="dark"] .cat[data-c=math] { --c: #fbbf24; } :root[data-theme="dark"] .cat[data-c=phys] { --c: #60a5fa; }
+  :root[data-theme="dark"] .cat[data-c=adv] { --c: #f472b6; } :root[data-theme="dark"] .cat[data-c=mat] { --c: #34d399; }
+  :root[data-theme="dark"] .cat[data-c=aqua] { --c: #38bdf8; } :root[data-theme="dark"] .cat[data-c=gen] { --c: #94a3b8; }
+  .cat h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; margin: 0 0 8px; }
+  .cat h3 .ci { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-size: 15px;
+    background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); font-weight: 700; }
+  .cat h3 small { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); padding: 1px 8px; border-radius: 999px; }
+  .cat ul { list-style: none; margin: 0; padding: 0; }
+  .cats.wide { columns: 1; } .cats.wide ul { columns: 3 220px; column-gap: 24px; } .cats.wide li { break-inside: avoid; }   /* a tier with one big card */
+  .cat li a { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin: 0 -8px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 14.5px; }
+  .cat li a::before { content: ""; flex: none; width: 15px; height: 12px; border-radius: 2px 3px 3px 3px; background: var(--c); opacity: .75;
+    clip-path: polygon(0 0, 40% 0, 52% 18%, 100% 18%, 100% 100%, 0 100%); }
+  .cat li a::after { content: "↗"; margin-left: auto; color: var(--muted); opacity: 0; transition: opacity .15s; }
+  .cat li a:hover { background: color-mix(in srgb, var(--c) 9%, transparent); }
+  .cat li a:hover::after { opacity: 1; }
+  .nohit { color: var(--muted); margin-top: 24px; }
   #content table { border-collapse: collapse; } #content td, #content th { border: 1px solid var(--line); padding: 6px 10px; }
 </style>
 </head>
@@ -129,6 +160,19 @@ TEMPLATE = r"""<!doctype html>
     const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
     const html = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(IV) }, key, bytes(CT)));
     $('content').innerHTML = html; $('content').hidden = false; $('lock').hidden = true; $('logout').hidden = false;
+    const f = $('content').querySelector('.pfilter');
+    if (f) f.addEventListener('input', () => {   // search: hide folders, cards and tiers with no match
+      const q = f.value.trim().toLowerCase(); let any = false;
+      $('content').querySelectorAll('.cat').forEach(c => {
+        const title = c.querySelector('h3').textContent.toLowerCase(); let n = 0;
+        c.querySelectorAll('li').forEach(li => { const hit = !q || title.includes(q) || li.textContent.toLowerCase().includes(q); li.hidden = !hit; n += hit; });
+        c.hidden = !n; any = any || n > 0;
+      });
+      $('content').querySelectorAll('.tier').forEach(t => { t.hidden = ![...t.querySelectorAll('.cat')].some(c => !c.hidden); });
+      let m = $('content').querySelector('.nohit');
+      if (!any && !m) { m = document.createElement('p'); m.className = 'nohit'; m.textContent = '找不到符合的課程 · No match'; $('content').append(m); }
+      if (any && m) m.remove();
+    });
   };
   const toB64 = u => btoa(String.fromCharCode(...u));
   const saved = store.get();

@@ -371,6 +371,11 @@
           <div class="dd-menu" role="menu">
             <a role="menuitem" href="#manuals"><svg class="ic" aria-hidden="true"><use href="#i-microscope"/></svg><span><span class="en">Lab Manuals</span><span class="zh">儀器教學影片</span><small><span class="en">152 instrument tutorials</span><span class="zh">152 部儀器教學</span></small></span></a>
             <a role="menuitem" href="#focuslock"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg><span>FocusLock<small><span class="en">Website &amp; app blocker</span><span class="zh">網站／程式封鎖工具</span></small></span></a>
+          </div>
+        </div>
+        <div class="dd" id="lifeDD">
+          <button class="dd-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="en">Life</span><span class="zh">生活</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <div class="dd-menu" role="menu">
             <a role="menuitem" href="#yt-aggregate"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg><span>YouTube · Aggregate<small><span class="en">Gaming channel</span><span class="zh">遊戲頻道</span></small></span></a>
             <a role="menuitem" href="#yt-personal"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg><span>YouTube · Kuan Chu Tu<small><span class="en">Personal channel</span><span class="zh">個人頻道</span></small></span></a>
             <a role="menuitem" href="#travel"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span><span class="en">Travel Map</span><span class="zh">旅遊地圖</span><small><span class="en">Where I've been, with videos</span><span class="zh">去過的地方與影片</span></small></span></a>
@@ -398,6 +403,7 @@
       <div class="mnav-group"><span class="en">Projects</span><span class="zh">作品</span></div>
       <a class="sub" href="#manuals"><svg class="ic" aria-hidden="true"><use href="#i-microscope"/></svg><span class="en">Lab Manuals</span><span class="zh">儀器教學影片</span></a>
       <a class="sub" href="#focuslock"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>FocusLock</a>
+      <div class="mnav-group"><span class="en">Life</span><span class="zh">生活</span></div>
       <a class="sub" href="#yt-aggregate"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube · Aggregate</a>
       <a class="sub" href="#yt-personal"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube · Kuan Chu Tu</a>
       <a class="sub" href="#travel"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span class="en">Travel Map</span><span class="zh">旅遊地圖</span></a>
@@ -892,17 +898,21 @@
 })();
 </script>
 <script>
-// Projects dropdown in the header
-(() => {
-  const dd = document.getElementById('projDD'); if (!dd) return;
+// Header dropdowns (Projects, Life)
+document.querySelectorAll('.links .dd').forEach(dd => {
   const btn = dd.querySelector('.dd-btn');
   const set = open => { dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
-  btn.addEventListener('click', e => { e.stopPropagation(); set(!dd.classList.contains('open')); });
+  dd.close = () => set(false);
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    document.querySelectorAll('.links .dd').forEach(o => o !== dd && o.close && o.close());   // one menu open at a time
+    set(!dd.classList.contains('open'));
+  });
   dd.querySelectorAll('.dd-menu a').forEach(a => a.addEventListener('click', () => { set(false); btn.blur(); dd.classList.add('picked'); }));
   dd.addEventListener('mouseleave', () => dd.classList.remove('picked'));
   document.addEventListener('click', e => { if (!dd.contains(e.target)) set(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
-})();
+});
 </script>
 <script>
 // Mobile menu

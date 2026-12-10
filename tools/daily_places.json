@@ -44,7 +44,8 @@
    },
    "lat": 25.0133,
    "lon": 121.5416,
-   "match": "NTUST|臺科|台科"
+   "match": "NTUST|臺科|台科",
+   "kind": "travel"
   },
   "nsrrc": {
    "place": "TW:新竹市",

@@ -108,8 +108,8 @@ TEMPLATE = r"""<!doctype html>
   .cat { break-inside: avoid; margin: 0 0 14px; --c: var(--accent); background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 12px; padding: 14px 14px 10px; }
   .cat[data-c=chem] { --c: #0e7490; } .cat[data-c=lab] { --c: #7c3aed; } .cat[data-c=math] { --c: #d97706; } .cat[data-c=phys] { --c: #2563eb; }
   .cat[data-c=adv] { --c: #db2777; } .cat[data-c=mat] { --c: #059669; } .cat[data-c=aqua] { --c: #0284c7; } .cat[data-c=gen] { --c: #64748b; }
-  .cat[data-c=lang] { --c: #b45309; } .cat[data-c=pe] { --c: #16a34a; } .cat[data-c=svc] { --c: #475569; }
-  :root[data-theme="dark"] .cat[data-c=lang] { --c: #f59e0b; } :root[data-theme="dark"] .cat[data-c=pe] { --c: #4ade80; } :root[data-theme="dark"] .cat[data-c=svc] { --c: #cbd5e1; }
+  .cat[data-c=lang] { --c: #b45309; } .cat[data-c=pe] { --c: #16a34a; } .cat[data-c=svc] { --c: #475569; } .cat[data-c=ext] { --c: #9333ea; }
+  :root[data-theme="dark"] .cat[data-c=lang] { --c: #f59e0b; } :root[data-theme="dark"] .cat[data-c=pe] { --c: #4ade80; } :root[data-theme="dark"] .cat[data-c=svc] { --c: #cbd5e1; } :root[data-theme="dark"] .cat[data-c=ext] { --c: #c084fc; }
   :root[data-theme="dark"] .cat[data-c=chem] { --c: #22d3ee; } :root[data-theme="dark"] .cat[data-c=lab] { --c: #a78bfa; }
   :root[data-theme="dark"] .cat[data-c=math] { --c: #fbbf24; } :root[data-theme="dark"] .cat[data-c=phys] { --c: #60a5fa; }
   :root[data-theme="dark"] .cat[data-c=adv] { --c: #f472b6; } :root[data-theme="dark"] .cat[data-c=mat] { --c: #34d399; }

@@ -269,9 +269,9 @@ def same_day_order(title, pos):
 
 
 def sort_videos(vids):
-    """vids: [id, shown, date, tiebreak] -> sorted by date then tiebreak, tiebreak dropped."""
+    """vids: [id, shown, date, tiebreak(, section)] -> sorted by date then tiebreak, tiebreak dropped."""
     vids.sort(key=lambda x: (x[2], x[3]))
-    vids[:] = [x[:3] for x in vids]
+    vids[:] = [x[:3] + x[4:] for x in vids]
 
 def build():
     cfg = json.loads(TRIPS.read_text(encoding="utf-8"))
@@ -297,7 +297,9 @@ def build():
                 continue
             if date:
                 dates.append(date)   # only videos on the map count for the trip dates
-            stop["videos"].append([v["id"], shown, date, same_day_order(title, pos)])
+            sec = next(((i, x) for i, x in enumerate(stop.get("sections") or ()) if v["id"] in x["ids"]), None)
+            stop["videos"].append([v["id"], shown, date, ((sec[0] if sec else 0),) + same_day_order(title, pos)]
+                                  + ([{"zh": sec[1]["zh"], "en": sec[1]["en"]}] if sec else []))
         for s in stops:
             sort_videos(s["videos"])   # chronological within a city
         if not dates:   # titles carry no date: use the year in the playlist name, if any

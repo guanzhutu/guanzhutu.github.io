@@ -235,6 +235,9 @@
   .tmap-box { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
   .tmap-box svg { display: block; width: 100%; height: auto; }
   #ttw svg { max-height: 460px; }
+  .tmap-daily { grid-template-columns: 1fr; }
+  .tmap[hidden] { display: none; }
+  .tlabel { fill: var(--muted); text-anchor: middle; pointer-events: none; font-weight: 500; }
   .tload { position: absolute; inset: 0; display: grid; place-items: center; }
   .tcap { position: absolute; left: 12px; bottom: 8px; pointer-events: none; }
   .tzoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; z-index: 2; }
@@ -444,6 +447,12 @@
       </div>
       <div class="tmap-box" id="ttw">
         <div class="tcap small muted"><span class="en">Taiwan by county</span><span class="zh">臺灣（依縣市）</span></div>
+      </div>
+    </div>
+    <div class="tmap tmap-daily" id="tdaily" hidden>
+      <div class="tmap-box">
+        <div class="tzoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="reset" aria-label="Reset zoom">⟲</button></div>
+        <div class="tcap small muted"><span class="en">Northern Taiwan</span><span class="zh">臺灣北部</span></div>
       </div>
     </div>
     <div class="ttip" id="ttip" hidden></div>
@@ -774,6 +783,10 @@ document.querySelectorAll('.links .dd').forEach(dd => {
   const render = () => {
     stats();
     document.querySelectorAll('#travel .tmode button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+    // Daily life has its own close-up map (northern Taiwan for now) instead of the world + Taiwan maps
+    sec.querySelector('.tmap:not(.tmap-daily)').hidden = mode === 'daily';
+    document.getElementById('tdaily').hidden = mode !== 'daily';
+    document.querySelectorAll('#tdaily .tlabel').forEach(t => { t.textContent = t.dataset[lang()]; });
     document.querySelectorAll('#travel .land').forEach(el => { el.classList.toggle('sel', el.dataset.k === sel); el.classList.toggle('visited', !!R[el.dataset.k]); });
     document.querySelectorAll('#travel .pin').forEach(el => { el.classList.toggle('sel', +el.dataset.g === gid && !!sel);
       el.style.display = inMode(ALL.find(x => x.id === +el.dataset.g)) ? '' : 'none'; });
@@ -880,6 +893,35 @@ document.querySelectorAll('.links .dd').forEach(dd => {
     pinEvents(tsvg.append('g').selectAll('circle').data(PINS.filter(x => x.g.places[0].startsWith('TW-'))).join('circle')
       .attr('class', 'pin').attr('data-g', x => x.g.id).attr('r', 4)
       .attr('cx', x => pm([x.lon, x.lat])[0]).attr('cy', x => pm([x.lon, x.lat])[1]));
+
+    // Daily life close-up: fitted to the counties that have everyday clips, neighbours drawn around them
+    const dFeats = counties.filter(f => ALL.some(g => g.kind === 'daily' && g.places.includes(key(f))));
+    if (dFeats.length) {
+      const DW = 960, DH = 460;
+      const pd = d3.geoMercator().fitExtent([[24, 24], [DW - 24, DH - 24]], { type: 'FeatureCollection', features: dFeats });
+      const dpath = d3.geoPath(pd);
+      const LABEL_AT = { F: [121.66, 24.86], O: [120.96, 24.745] };   // New Taipei's centre falls on Taipei; Hsinchu City's on its pins
+      const labelAt = f => LABEL_AT[f.properties.COUNTYID] ? pd(LABEL_AT[f.properties.COUNTYID]) : dpath.centroid(f);
+      const dsvg = d3.select('#tdaily .tmap-box').append('svg').attr('viewBox', `0 0 ${DW} ${DH}`).attr('role', 'img').attr('aria-label', 'Map of northern Taiwan');
+      const dg = dsvg.append('g');
+      bind(dg.append('g').selectAll('path').data(counties).join('path')
+        .attr('class', f => 'land' + (R[key(f)] ? ' visited' : '')).attr('data-k', key).attr('d', dpath), key, name);
+      const labels = dg.append('g').selectAll('text').data(dFeats).join('text').attr('class', 'tlabel')
+        .attr('data-zh', f => (TWN[f.properties.COUNTYID] || [])[0]).attr('data-en', f => (TWN[f.properties.COUNTYID] || [])[1])
+        .attr('x', f => labelAt(f)[0]).attr('y', f => labelAt(f)[1]).attr('font-size', 14).text(f => name(f));
+      const dpins = pinEvents(dg.append('g').selectAll('circle').data(PINS.filter(x => x.g.kind === 'daily')).join('circle')
+        .attr('class', 'pin').attr('data-g', x => x.g.id).attr('r', 6)
+        .attr('cx', x => pd([x.lon, x.lat])[0]).attr('cy', x => pd([x.lon, x.lat])[1]));
+      const dz = d3.zoom().scaleExtent([1, 60]).translateExtent([[0, 0], [DW, DH]])
+        .filter(e => (e.type === 'wheel' ? e.ctrlKey : e.type === 'touchstart' ? e.touches.length > 1 : !e.button))
+        .on('zoom', e => { const k = e.transform.k; dg.attr('transform', e.transform);
+          dpins.attr('r', 6 / Math.sqrt(k)).attr('stroke-width', 1.5); labels.attr('font-size', 14 / k); });
+      dsvg.call(dz).style('touch-action', 'pan-y');
+      document.querySelectorAll('#tdaily .tzoom button').forEach(b => b.onclick = () => {
+        if (b.dataset.z === 'reset') return dsvg.transition().duration(650).call(dz.transform, d3.zoomIdentity);
+        dsvg.transition().call(dz.scaleBy, b.dataset.z === 'in' ? 2 : 1 / 2);
+      });
+    }
     render();
   }
 

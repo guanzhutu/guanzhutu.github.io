@@ -5,7 +5,8 @@
     "lat/lon put a pin on the map for that stop; leave them out for no pin. For several named spots use 'spots': [{'zh': '石梯坪', 'en': 'Shitiping', 'lat': 23.48, 'lon': 121.51}, ...] (one pin each).",
     "Trip purpose (shown under the place name on the map): put a line like '🎯 JU 遊 / JU Tour' (or '目的：拉麵 / Ramen') in the YouTube playlist description. It overrides 'title' here. Trips named only after their places show no purpose.",
     "After editing, run: python tools/update_travel.py  (it also runs daily on GitHub).",
-    "Simple trips don't need an entry here: put a line like '📍 臺北市', '📍 臺北市 臺北動物園 / Taipei Zoo' or '📍 JP 京都 / Kyoto @35.01,135.76' in the YouTube playlist description and the daily sync adds it. To split off videos from another place, add a line ending in '= keywords', e.g. '📍 屏東縣 大鵬灣 / Dapeng Bay = 大鵬灣、Dapeng': titles containing a keyword go there, the rest stay with the main 📍 line. Entries here override that."
+    "Simple trips don't need an entry here: put a line like '📍 臺北市', '📍 臺北市 臺北動物園 / Taipei Zoo' or '📍 JP 京都 / Kyoto @35.01,135.76' in the YouTube playlist description and the daily sync adds it. To split off videos from another place, add a line ending in '= keywords', e.g. '📍 屏東縣 大鵬灣 / Dapeng Bay = 大鵬灣、Dapeng': titles containing a keyword go there, the rest stay with the main 📍 line. Entries here override that.",
+    "A playlist mixing a trip with other clips: list the trip's video ids in each stop's 'ids' and set \"only_matched\": true, so the other clips are left out quietly."
   ],
   "trips": [
     {
@@ -173,8 +174,18 @@
             "zh": "臺東"
           },
           "spots": [
-            {"zh": "太麻里平交道", "en": "Taimali Level Crossing", "lat": 22.6215, "lon": 121.0066},
-            {"zh": "富山漁港", "en": "Fushan Fishing Harbor", "lat": 22.8374, "lon": 121.1879}
+            {
+              "zh": "太麻里平交道",
+              "en": "Taimali Level Crossing",
+              "lat": 22.6215,
+              "lon": 121.0066
+            },
+            {
+              "zh": "富山漁港",
+              "en": "Fushan Fishing Harbor",
+              "lat": 22.8374,
+              "lon": 121.1879
+            }
           ],
           "match": "\\[([2-9]|[1-4][0-9]|5[0-5])\\]\\s*$"
         },
@@ -185,9 +196,24 @@
             "zh": "花蓮"
           },
           "spots": [
-            {"zh": "石梯坪", "en": "Shitiping", "lat": 23.4827, "lon": 121.5096},
-            {"zh": "大農大富平地森林園區", "en": "Danongdafu Forest Park", "lat": 23.6224, "lon": 121.4015},
-            {"zh": "赤柯山", "en": "Chike Mountain", "lat": 23.3882, "lon": 121.3878}
+            {
+              "zh": "石梯坪",
+              "en": "Shitiping",
+              "lat": 23.4827,
+              "lon": 121.5096
+            },
+            {
+              "zh": "大農大富平地森林園區",
+              "en": "Danongdafu Forest Park",
+              "lat": 23.6224,
+              "lon": 121.4015
+            },
+            {
+              "zh": "赤柯山",
+              "en": "Chike Mountain",
+              "lat": 23.3882,
+              "lon": 121.3878
+            }
           ],
           "match": ".*"
         }
@@ -247,6 +273,93 @@
           "lat": 24.998,
           "lon": 121.581,
           "match": ".*"
+        }
+      ]
+    },
+    {
+      "playlist": "PLdTzv0UsPDUmGQO4n0Gn6FmgMuTNSDksD",
+      "title": {
+        "en": "High School Graduation Trip",
+        "zh": "高中畢旅"
+      },
+      "only_matched": true,
+      "stops": [
+        {
+          "place": "TW:臺東縣",
+          "city": {
+            "en": "Taitung Coast",
+            "zh": "臺東海岸"
+          },
+          "ids": [
+            "fWu6KMiftNg",
+            "WieZR_VzLf8",
+            "c1Y9IXBF26A",
+            "cKNqMcZvPtE"
+          ],
+          "spots": [
+            {
+              "zh": "八仙洞",
+              "en": "Baxian Caves",
+              "lat": 23.4,
+              "lon": 121.488
+            },
+            {
+              "zh": "三仙台",
+              "en": "Sanxiantai",
+              "lat": 23.123,
+              "lon": 121.414
+            }
+          ]
+        },
+        {
+          "place": "TW:臺東縣",
+          "city": {
+            "en": "Luye Highland",
+            "zh": "鹿野高台"
+          },
+          "lat": 22.918,
+          "lon": 121.136,
+          "ids": [
+            "VDcGykggzvI",
+            "iGO9RefHCQA",
+            "v5gSw01kb2o",
+            "FC06SKMAtco",
+            "moj8SAdVcYQ",
+            "VLPWU-2OAuY",
+            "YRN6_agxodE"
+          ]
+        },
+        {
+          "place": "TW:花蓮縣",
+          "city": {
+            "en": "Ruisui Ranch",
+            "zh": "瑞穗牧場"
+          },
+          "lat": 23.511,
+          "lon": 121.381,
+          "ids": [
+            "QGBAlWkncY4",
+            "-j6XxAHZlIU",
+            "RnH7JYPfJos",
+            "jp3bo-JRwbw"
+          ]
+        },
+        {
+          "place": "TW:花蓮縣",
+          "city": {
+            "en": "Farglory Ocean Park",
+            "zh": "遠雄海洋公園"
+          },
+          "lat": 23.895,
+          "lon": 121.611,
+          "ids": [
+            "2hJZlrTeICQ",
+            "7gk7ZDavvFs",
+            "fAEE-B4XOuI",
+            "0Vr_n13Gtgc",
+            "u3bwrSqN1eU",
+            "RLYJSpFuIPM"
+          ]
         }
       ]
     }

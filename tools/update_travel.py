@@ -269,12 +269,13 @@ def build():
             m = re.match(r"(\d{4})(\d{2})(\d{2})[_\s-]*(.*)", title)
             date = f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""
             shown = (m.group(4) if m else title).strip() or title
-            if date:
-                dates.append(date)
             stop = next((s for s in stops if (v["id"] in s["ids"] if s["ids"] else s["rx"].search(title))), None)
             if stop is None:
-                print(f"  no stop matched, skipped: {title}")
+                if not t.get("only_matched"):
+                    print(f"  no stop matched, skipped: {title}")
                 continue
+            if date:
+                dates.append(date)   # only videos on the map count for the trip dates
             stop["videos"].append([v["id"], shown, date])
         for s in stops:
             s["videos"].sort(key=lambda x: x[2])   # chronological within a city

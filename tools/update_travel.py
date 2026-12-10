@@ -256,6 +256,20 @@ def scan_channel(known, seed=False):
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     return found
 
+
+def same_day_order(title, pos):
+    """Tie-break for videos with the same date: the time in the title (20240220_1530_...),
+    else the clip number ([12]), else the playlist position."""
+    t = re.match(r"\d{6,8}_(\d{4})(?=_)", title)
+    n = re.search(r"\[(\d+)\]", title)
+    return (int(t.group(1)) if t else -1, int(n.group(1)) if n else -1, pos)
+
+
+def sort_videos(vids):
+    """vids: [id, shown, date, tiebreak] -> sorted by date then tiebreak, tiebreak dropped."""
+    vids.sort(key=lambda x: (x[2], x[3]))
+    vids[:] = [x[:3] for x in vids]
+
 def build():
     cfg = json.loads(TRIPS.read_text(encoding="utf-8"))
     trips = cfg["trips"] + scan_channel({t["playlist"] for t in cfg["trips"]}, seed="--seed" in sys.argv)
@@ -264,7 +278,7 @@ def build():
         name, entries, desc = fetch(t["playlist"])
         stops = [dict(s, rx=re.compile(s.get("match", ".*"), re.I), ids=set(s.get("ids") or ()), videos=[]) for s in t["stops"]]
         dates = []
-        for v in entries:
+        for pos, v in enumerate(entries):
             title = v["title"]
             m = re.match(r"(\d{4})(\d{2})(\d{2})[_\s-]*(.*)", title)
             date = f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""
@@ -276,9 +290,9 @@ def build():
                 continue
             if date:
                 dates.append(date)   # only videos on the map count for the trip dates
-            stop["videos"].append([v["id"], shown, date])
+            stop["videos"].append([v["id"], shown, date, same_day_order(title, pos)])
         for s in stops:
-            s["videos"].sort(key=lambda x: x[2])   # chronological within a city
+            sort_videos(s["videos"])   # chronological within a city
         if not dates:   # titles carry no date: use the year in the playlist name, if any
             y = re.match(r"(\d{4})", name)
             dates = [y.group(1)] if y else []
@@ -322,7 +336,7 @@ def build_daily():
         _, entries, _ = fetch(pl)
         by = {}
         unplaced = []
-        for v in entries:
+        for pos, v in enumerate(entries):
             title = v["title"]
             # "20250711_…", "202205_2438_…" (year + month) or "2021_001_…" (year only)
             m = re.match(r"(\d{4})(?:(\d{2})(\d{2})?)?(?=[_\s-])(?:_\d{3,4}(?=_))?[_\s-]*(.*)", title)
@@ -335,7 +349,7 @@ def build_daily():
                 if key is None:
                     unplaced.append(title)
                 continue
-            by.setdefault(key, []).append([v["id"], shown, date])
+            by.setdefault(key, []).append([v["id"], shown, date, same_day_order(title, pos)])
         for kind, name in (("daily", {"zh": "日常 " + label["zh"], "en": "Daily life " + label["en"]}),
                            ("travel", {"zh": "一日遊 " + label["zh"], "en": "Day trips " + label["en"]})):
             stops = []
@@ -343,7 +357,7 @@ def build_daily():
                 pc = places[key]
                 if pc.get("kind", "daily") != kind:
                     continue
-                vids.sort(key=lambda x: x[2])
+                sort_videos(vids)
                 stops.append({"place": place_key(pc["place"]), "a2": pc["place"][:2].upper(), "city": pc["city"],
                               **({"lat": pc["lat"], "lon": pc["lon"]} if "lat" in pc else {}), "videos": vids})
             if not stops:

@@ -287,14 +287,13 @@
         {
           "place": "TW:臺東縣",
           "city": {
-            "en": "Taitung Coast",
-            "zh": "臺東海岸"
+            "en": "Baxian Caves & Sanxiantai",
+            "zh": "八仙洞與三仙台"
           },
           "ids": [
             "fWu6KMiftNg",
             "WieZR_VzLf8",
-            "c1Y9IXBF26A",
-            "cKNqMcZvPtE"
+            "c1Y9IXBF26A"
           ],
           "spots": [
             {
@@ -308,6 +307,36 @@
               "en": "Sanxiantai",
               "lat": 23.123,
               "lon": 121.414
+            }
+          ]
+        },
+        {
+          "place": "TW:臺東縣",
+          "city": {
+            "en": "Xiaoyeliu & Chishang",
+            "zh": "小野柳與池上"
+          },
+          "ids": [
+            "cKNqMcZvPtE"
+          ],
+          "spots": [
+            {
+              "zh": "小野柳",
+              "en": "Xiaoyeliu",
+              "lat": 22.794,
+              "lon": 121.196
+            },
+            {
+              "zh": "加路蘭",
+              "en": "Jialulan",
+              "lat": 22.807,
+              "lon": 121.199
+            },
+            {
+              "zh": "伯朗大道",
+              "en": "Mr. Brown Avenue",
+              "lat": 23.104,
+              "lon": 121.226
             }
           ]
         },

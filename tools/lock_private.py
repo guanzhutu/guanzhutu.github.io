@@ -99,6 +99,15 @@ TEMPLATE = r"""<!doctype html>
   .phead h1 { font-size: clamp(28px, 5vw, 38px); margin: 0 0 4px; letter-spacing: -.02em; }
   .phead h1 span, .tier h2 span { font-weight: 500; color: var(--muted); font-size: .55em; margin-left: 8px; letter-spacing: 0; }
   .phead p { margin: 0 0 16px; color: var(--muted); }
+  .phead .en-sub { font-size: 14px; }
+  .ptools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .pview { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); }
+  .pview button { font: inherit; font-size: 14px; border: 0; background: none; color: var(--muted); padding: 7px 14px; border-radius: 8px; cursor: pointer; }
+  .pview button[aria-selected=true] { background: var(--accent); color: #fff; font-weight: 600; }
+  .ptools .pfilter { flex: 1 1 220px; }
+  .ct small, .cn small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); line-height: 1.35; }
+  .ct small { font-weight: 500; }
+  .cn { min-width: 0; }
   .pfilter { width: 100%; max-width: 420px; font: inherit; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); }
   .pfilter:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   /* tiers and category cards */
@@ -119,11 +128,11 @@ TEMPLATE = r"""<!doctype html>
   .cat h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; margin: 0 0 8px; }
   .cat h3 .ci { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font-size: 15px;
     background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); font-weight: 700; }
-  .cat h3 small { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); padding: 1px 8px; border-radius: 999px; }
+  .cat h3 .cc { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); padding: 1px 8px; border-radius: 999px; }
   .cat ul { list-style: none; margin: 0; padding: 0; }
   .cats.wide { columns: 1; } .cats.wide ul { columns: 3 220px; column-gap: 24px; } .cats.wide li { break-inside: avoid; }   /* a tier with one big card */
-  .cat li a { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin: 0 -8px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 14.5px; }
-  .cat li a::before { content: ""; flex: none; width: 15px; height: 12px; border-radius: 2px 3px 3px 3px; background: var(--c); opacity: .75;
+  .cat li a { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; margin: 0 -8px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 14.5px; }
+  .cat li a::before { content: ""; flex: none; margin-top: 6px; width: 15px; height: 12px; border-radius: 2px 3px 3px 3px; background: var(--c); opacity: .75;
     clip-path: polygon(0 0, 40% 0, 52% 18%, 100% 18%, 100% 100%, 0 100%); }
   .cat li a::after { content: "↗"; margin-left: auto; color: var(--muted); opacity: 0; transition: opacity .15s; }
   .cat li a:hover { background: color-mix(in srgb, var(--c) 9%, transparent); }
@@ -164,6 +173,32 @@ TEMPLATE = r"""<!doctype html>
     const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
     const html = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(IV) }, key, bytes(CT)));
     $('content').innerHTML = html; $('content').hidden = false; $('lock').hidden = true; $('logout').hidden = false;
+    const dEl = $('content').querySelector('#pdata'), views = $('content').querySelector('#pviews');
+    if (dEl && views) {   // course list (JSON) -> cards, grouped by type or by semester
+      const D = JSON.parse(dEl.textContent);
+      const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const row = x => `<li><a href="https://drive.google.com/drive/folders/${encodeURIComponent(x.id)}?usp=drive_link" target="_blank" rel="noopener"><span class="cn">${esc(x.zh)}<small>${esc(x.en)}</small></span></a></li>`;
+      const card = (zh, en, icon, c, items) => `<div class="cat" data-c="${esc(c)}"><h3><span class="ci">${esc(icon)}</span><span class="ct">${esc(zh)}<small>${esc(en)}</small></span><small class="cc">${items.length}</small></h3><ul>${items.map(row).join('')}</ul></div>`;
+      const group = (list, key) => { const out = []; list.forEach(g => { let t = out.find(t => t.zh === g[key][0]); if (!t) out.push(t = { zh: g[key][0], en: g[key][1], cards: [] }); t.cards.push(g.html); }); return out; };
+      const tiers = ts => ts.map(t => `<section class="tier"><h2>${esc(t.zh)} <span>${esc(t.en)}</span></h2><div class="cats">${t.cards.join('')}</div></section>`).join('');
+      const YC = { B1: 'math', B2: 'lab', B3: 'chem', B4: 'sr', M1: 'm1', M2: 'm3' };
+      const render = {
+        type: () => tiers(group(D.cats.map(c => ({ t: [c.tier, c.tier_en], html: card(c.zh, c.en, c.icon, c.c, D.courses.filter(x => x.cat === c.zh)) })), 't')),
+        sem: () => tiers(group(D.sems.map(s => ({ s, items: D.courses.filter(x => x.sem.includes(s.k)) })).filter(g => g.items.length)
+          .map(g => ({ y: g.s.year, html: card(g.s.zh, g.s.en, '📅', YC[g.s.k.slice(0, 2)] || 'app', g.items) })), 'y')),
+      };
+      const btns = $('content').querySelectorAll('.pview button');
+      const show = v => {
+        if (!render[v]) v = 'type';
+        views.innerHTML = render[v]();
+        btns.forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
+        try { localStorage.setItem('private-view', v); } catch (e) {}
+        const q = $('content').querySelector('.pfilter'); if (q && q.value) q.dispatchEvent(new Event('input'));
+      };
+      btns.forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+      let v0 = 'type'; try { v0 = localStorage.getItem('private-view') || 'type'; } catch (e) {}
+      show(v0);
+    }
     const f = $('content').querySelector('.pfilter');
     if (f) f.addEventListener('input', () => {   // search: hide folders, cards and tiers with no match
       const q = f.value.trim().toLowerCase(); let any = false;

@@ -662,7 +662,7 @@ document.querySelectorAll('.links .dd').forEach(dd => {
       start: dates[0] || t.start, end: dates[dates.length - 1] || t.end });
   }));
   // Each video keeps its own playlist (v[3]); Daily life groups of the same place are merged across years
-  // into one chip (NTU 2020–2025), and its video list gets year headings instead.
+  // into one chip (NTU 2020–2025), and its video list (newest first) gets year headings instead.
   {
     const out = [], by = {};
     ALL.forEach(g => {
@@ -673,7 +673,8 @@ document.querySelectorAll('.links .dd').forEach(dd => {
       by[k] = g; g.t = { ...g.t, title: { zh: '日常', en: 'Daily life' }, playlist: '' }; out.push(g);
     });
     Object.values(by).forEach(g => {
-      g.s.videos.sort((a, b) => (a[2] || '9').localeCompare(b[2] || '9'));   // undated last
+      g.s.videos.sort((a, b) => (a[2] || '9').localeCompare(b[2] || '9'));
+      g.s.videos = [...g.s.videos.filter(v => v[2]).reverse(), ...g.s.videos.filter(v => !v[2])];   // newest first, undated last
       const d = g.s.videos.map(v => v[2]).filter(Boolean).sort();
       g.start = d[0] || ''; g.end = d[d.length - 1] || '';
     });

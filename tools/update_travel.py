@@ -300,8 +300,63 @@ def build():
     out.sort(key=lambda x: x["start"], reverse=True)
     return out
 
+DAILY = HERE / "daily_places.json"   # Random Clips playlists: places + which video was shot where
+
+def build_daily():
+    """Everyday clips (Random Clips playlists) -> one 'daily' trip per playlist (kind 'daily': shown under the
+    map's Daily life button) plus one 'travel' trip for the day trips in it.
+
+    tools/daily_places.json:
+      places    key -> {place, city {zh, en}, lat, lon, kind ('daily' default, or 'travel'), match (title regex)}
+      playlists id  -> {zh, en}  e.g. {"zh": "2025", "en": "2025"} (shown as 日常 2025 / Daily life 2025)
+      videos    id  -> place key, or "" = leave off the map. Videos not listed here are placed by the first
+                place whose 'match' finds their title; the rest are left off (listed in the output).
+    """
+    if not DAILY.exists():
+        return []
+    cfg = json.loads(DAILY.read_text(encoding="utf-8"))
+    places, assigned = cfg["places"], cfg.get("videos", {})
+    rules = [(k, re.compile(v["match"], re.I)) for k, v in places.items() if v.get("match")]
+    out = []
+    for pl, label in cfg["playlists"].items():
+        _, entries, _ = fetch(pl)
+        by = {}
+        unplaced = []
+        for v in entries:
+            title = v["title"]
+            # "20250711_…", "202205_2438_…" (year + month) or "2021_001_…" (year only)
+            m = re.match(r"(\d{4})(?:(\d{2})(\d{2})?)?(?=[_\s-])(?:_\d{3,4}(?=_))?[_\s-]*(.*)", title)
+            date = "-".join(x for x in m.groups()[:3] if x) if m else ""
+            shown = (m.group(4) if m else title).strip() or title
+            key = assigned.get(v["id"])
+            if key is None:
+                key = next((k for k, rx in rules if rx.search(title)), None)
+            if not key:
+                if key is None:
+                    unplaced.append(title)
+                continue
+            by.setdefault(key, []).append([v["id"], shown, date])
+        for kind, name in (("daily", {"zh": "日常 " + label["zh"], "en": "Daily life " + label["en"]}),
+                           ("travel", {"zh": "一日遊 " + label["zh"], "en": "Day trips " + label["en"]})):
+            stops = []
+            for key, vids in by.items():
+                pc = places[key]
+                if pc.get("kind", "daily") != kind:
+                    continue
+                vids.sort(key=lambda x: x[2])
+                stops.append({"place": place_key(pc["place"]), "a2": pc["place"][:2].upper(), "city": pc["city"],
+                              **({"lat": pc["lat"], "lon": pc["lon"]} if "lat" in pc else {}), "videos": vids})
+            if not stops:
+                continue
+            dates = sorted(x[2] for st in stops for x in st["videos"] if x[2])
+            out.append({"playlist": pl, "kind": kind, "title": name, "start": dates[0] if dates else "",
+                        "end": dates[-1] if dates else "", "count": sum(len(st["videos"]) for st in stops), "stops": stops})
+        print(f"{pl} (daily {label['en']}): " + ", ".join(f"{places[k]['city']['en']} {len(v)}" for k, v in by.items())
+              + (f"; not placed: {len(unplaced)}" if unplaced else ""))
+    return out
+
 def main():
-    data = json.dumps({"trips": build()}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data = json.dumps({"trips": sorted(build() + build_daily(), key=lambda x: x["start"], reverse=True)}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     s = SITE.read_text(encoding="utf-8")
     s, n = re.subn(r'(<script id="travel-data" type="application/json">).*?(</script>)',
                    lambda m: m.group(1) + data + m.group(2), s, count=1, flags=re.S)

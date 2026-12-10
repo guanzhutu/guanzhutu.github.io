@@ -298,6 +298,7 @@ def build():
             dates = [y.group(1)] if y else []
         out.append({
             "playlist": t["playlist"],
+            **({"kind": t["kind"]} if t.get("kind") else {}),   # "daily" = under the Daily life button
             "title": parse_purpose(desc) or t.get("title") or {"en": name, "zh": name},
             "start": min(dates) if dates else "",
             "end": max(dates) if dates else "",

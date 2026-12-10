@@ -678,6 +678,8 @@ document.querySelectorAll('.links .dd').forEach(dd => {
       const d = g.s.videos.map(v => v[2]).filter(Boolean).sort();
       g.start = d[0] || ''; g.end = d[d.length - 1] || '';
     });
+    out.forEach(g => { if (g.kind !== 'daily')   // trips too: newest first (they arrive oldest first)
+      g.s.videos = [...g.s.videos.filter(v => v[2]).reverse(), ...g.s.videos.filter(v => !v[2])]; });
     ALL.length = 0; out.forEach((g, i) => { g.id = i; ALL.push(g); });
   }
   const years = g => { const a = (g.start || '').slice(0, 4), b = (g.end || '').slice(0, 4);

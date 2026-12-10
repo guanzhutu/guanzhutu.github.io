@@ -7,7 +7,7 @@
     "After editing, run: python tools/update_travel.py  (it also runs daily on GitHub).",
     "Simple trips don't need an entry here: put a line like '📍 臺北市', '📍 臺北市 臺北動物園 / Taipei Zoo' or '📍 JP 京都 / Kyoto @35.01,135.76' in the YouTube playlist description and the daily sync adds it. To split off videos from another place, add a line ending in '= keywords', e.g. '📍 屏東縣 大鵬灣 / Dapeng Bay = 大鵬灣、Dapeng': titles containing a keyword go there, the rest stay with the main 📍 line. Entries here override that.",
     "A playlist mixing a trip with other clips: list the trip's video ids in each stop's 'ids' and set \"only_matched\": true, so the other clips are left out quietly.",
-    "\"kind\": \"daily\" puts a trip under the Daily life button instead of Travel (e.g. NSRRC work visits)."
+    "\"kind\": \"daily\" puts a trip under the Daily life button instead of Travel; add \"by_year\": true to split it by year into the Daily life YEAR groups (e.g. NSRRC)."
   ],
   "trips": [
     {
@@ -238,7 +238,8 @@
           "match": ".*"
         }
       ],
-      "kind": "daily"
+      "kind": "daily",
+      "by_year": true
     },
     {
       "playlist": "PLAffO1BCgSvY",

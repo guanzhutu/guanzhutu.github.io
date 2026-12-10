@@ -257,6 +257,9 @@ def scan_channel(known, seed=False):
     return found
 
 
+DAILY_DATE = r"(\d{4})(?:(\d{2})(\d{2})?)?(?=[_\s-])(?:_\d{3,4}(?=_))?[_\s-]*(.*)"
+
+
 def same_day_order(title, pos):
     """Tie-break for videos with the same date: the time in the title (20240220_1530_...),
     else the clip number ([12]), else the playlist position."""
@@ -280,8 +283,12 @@ def build():
         dates = []
         for pos, v in enumerate(entries):
             title = v["title"]
-            m = re.match(r"(\d{4})(\d{2})(\d{2})[_\s-]*(.*)", title)
-            date = f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""
+            if t.get("by_year"):   # also reads "202205_…" / "2021_…" like the Random Clips titles
+                m = re.match(DAILY_DATE, title)
+                date = "-".join(x for x in m.groups()[:3] if x) if m else ""
+            else:
+                m = re.match(r"(\d{4})(\d{2})(\d{2})[_\s-]*(.*)", title)
+                date = f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""
             shown = (m.group(4) if m else title).strip() or title
             stop = next((s for s in stops if (v["id"] in s["ids"] if s["ids"] else s["rx"].search(title))), None)
             if stop is None:
@@ -299,6 +306,7 @@ def build():
         out.append({
             "playlist": t["playlist"],
             **({"kind": t["kind"]} if t.get("kind") else {}),   # "daily" = under the Daily life button
+            **({"by_year": True} if t.get("by_year") else {}),
             "title": parse_purpose(desc) or t.get("title") or {"en": name, "zh": name},
             "start": min(dates) if dates else "",
             "end": max(dates) if dates else "",
@@ -340,7 +348,7 @@ def build_daily():
         for pos, v in enumerate(entries):
             title = v["title"]
             # "20250711_…", "202205_2438_…" (year + month) or "2021_001_…" (year only)
-            m = re.match(r"(\d{4})(?:(\d{2})(\d{2})?)?(?=[_\s-])(?:_\d{3,4}(?=_))?[_\s-]*(.*)", title)
+            m = re.match(DAILY_DATE, title)
             date = "-".join(x for x in m.groups()[:3] if x) if m else ""
             shown = (m.group(4) if m else title).strip() or title
             key = assigned.get(v["id"])
@@ -370,8 +378,36 @@ def build_daily():
               + (f"; not placed: {len(unplaced)}" if unplaced else ""))
     return out
 
+def merge_by_year(trips):
+    """Trips marked "by_year" (e.g. the NSRRC playlist under Daily life) are split by year, and each
+    year's videos join the same place in that year's Daily life group. Undated videos stay as a group of their own."""
+    rest = [t for t in trips if not t.get("by_year")]
+    for t in (t for t in trips if t.get("by_year")):
+        for st in t["stops"]:
+            years = {}
+            for v in st["videos"]:
+                years.setdefault(v[2][:4], []).append(v)
+            for y, vids in years.items():
+                host = next((x for x in rest if y and x.get("kind") == t.get("kind") == "daily"
+                             and x["title"]["en"] == f"Daily life {y}"), None)
+                if host is None:
+                    host = {"playlist": t["playlist"], "kind": t.get("kind", "travel"),
+                            "title": {"zh": f"日常 {y}", "en": f"Daily life {y}"} if y else t["title"],
+                            "start": "", "end": "", "count": 0, "stops": []}
+                    rest.append(host)
+                stop = next((x for x in host["stops"] if x["city"]["en"] == st["city"]["en"]), None)
+                if stop is None:
+                    stop = {k: v for k, v in st.items() if k != "videos"} | {"videos": []}
+                    host["stops"].append(stop)
+                stop["videos"] = sorted(stop["videos"] + vids, key=lambda v: v[2])
+                dates = sorted(v[2] for x in host["stops"] for v in x["videos"] if v[2])
+                host.update(start=dates[0] if dates else "", end=dates[-1] if dates else "",
+                            count=sum(len(x["videos"]) for x in host["stops"]))
+    return rest
+
+
 def main():
-    data = json.dumps({"trips": sorted(build() + build_daily(), key=lambda x: x["start"], reverse=True)}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data = json.dumps({"trips": sorted(merge_by_year(build() + build_daily()), key=lambda x: x["start"], reverse=True)}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     s = SITE.read_text(encoding="utf-8")
     s, n = re.subn(r'(<script id="travel-data" type="application/json">).*?(</script>)',
                    lambda m: m.group(1) + data + m.group(2), s, count=1, flags=re.S)

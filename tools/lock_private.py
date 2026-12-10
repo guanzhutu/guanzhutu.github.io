@@ -109,6 +109,8 @@ TEMPLATE = r"""<!doctype html>
   .cat[data-c=chem] { --c: #0e7490; } .cat[data-c=lab] { --c: #7c3aed; } .cat[data-c=math] { --c: #d97706; } .cat[data-c=phys] { --c: #2563eb; }
   .cat[data-c=adv] { --c: #db2777; } .cat[data-c=mat] { --c: #059669; } .cat[data-c=aqua] { --c: #0284c7; } .cat[data-c=gen] { --c: #64748b; }
   .cat[data-c=lang] { --c: #b45309; } .cat[data-c=pe] { --c: #16a34a; } .cat[data-c=svc] { --c: #475569; } .cat[data-c=ext] { --c: #9333ea; }
+  .cat[data-c=sr] { --c: #be123c; } .cat[data-c=m1] { --c: #1d4ed8; } .cat[data-c=m2] { --c: #15803d; } .cat[data-c=m3] { --c: #c2410c; } .cat[data-c=app] { --c: #0f766e; }
+  :root[data-theme="dark"] .cat[data-c=sr] { --c: #fb7185; } :root[data-theme="dark"] .cat[data-c=m1] { --c: #93c5fd; } :root[data-theme="dark"] .cat[data-c=m2] { --c: #86efac; } :root[data-theme="dark"] .cat[data-c=m3] { --c: #fdba74; } :root[data-theme="dark"] .cat[data-c=app] { --c: #5eead4; }
   :root[data-theme="dark"] .cat[data-c=lang] { --c: #f59e0b; } :root[data-theme="dark"] .cat[data-c=pe] { --c: #4ade80; } :root[data-theme="dark"] .cat[data-c=svc] { --c: #cbd5e1; } :root[data-theme="dark"] .cat[data-c=ext] { --c: #c084fc; }
   :root[data-theme="dark"] .cat[data-c=chem] { --c: #22d3ee; } :root[data-theme="dark"] .cat[data-c=lab] { --c: #a78bfa; }
   :root[data-theme="dark"] .cat[data-c=math] { --c: #fbbf24; } :root[data-theme="dark"] .cat[data-c=phys] { --c: #60a5fa; }

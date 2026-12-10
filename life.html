@@ -270,6 +270,7 @@
   .tvids img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--bg-2); margin-bottom: 6px; transition: transform .2s; }
   .tvids a:hover img { transform: scale(1.03); }
   .tvids span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; }
+  .tvids .tyear { grid-column: 1 / -1; font-weight: 600; font-size: 14px; color: var(--text); padding-top: 4px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
   .tvids time { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; font-variant-numeric: tabular-nums; }
   .tmore { display: block; margin: 16px auto 0; font: inherit; font-size: 14px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
   .tmore:hover { border-color: var(--accent); color: var(--accent); }
@@ -660,7 +661,29 @@ document.querySelectorAll('.links .dd').forEach(dd => {
     ALL.push({ id: ALL.length, t, s, kind: t.kind || 'travel', places: [s.place, ...(s.also || [])],
       start: dates[0] || t.start, end: dates[dates.length - 1] || t.end });
   }));
-  ALL.sort((a, b) => (b.start || '').localeCompare(a.start || ''));
+  // Each video keeps its own playlist (v[3]); Daily life groups of the same place are merged across years
+  // into one chip (NTU 2020–2025), and its video list gets year headings instead.
+  {
+    const out = [], by = {};
+    ALL.forEach(g => {
+      g.s = { ...g.s, videos: g.s.videos.map(v => [v[0], v[1], v[2], g.t.playlist]) };
+      if (g.kind !== 'daily') return out.push(g);
+      const k = g.places.join() + '|' + (g.s.city ? g.s.city.en : '');
+      if (by[k]) return by[k].s.videos.push(...g.s.videos);
+      by[k] = g; g.t = { ...g.t, title: { zh: '日常', en: 'Daily life' }, playlist: '' }; out.push(g);
+    });
+    Object.values(by).forEach(g => {
+      g.s.videos.sort((a, b) => (a[2] || '9').localeCompare(b[2] || '9'));   // undated last
+      const d = g.s.videos.map(v => v[2]).filter(Boolean).sort();
+      g.start = d[0] || ''; g.end = d[d.length - 1] || '';
+    });
+    ALL.length = 0; out.forEach((g, i) => { g.id = i; ALL.push(g); });
+  }
+  const years = g => { const a = (g.start || '').slice(0, 4), b = (g.end || '').slice(0, 4);
+    return !a ? (lang() === 'zh' ? '未標日期' : 'No date') : a === b ? a : a + '–' + b; };
+  ALL.sort((a, b) => a.kind !== b.kind ? (a.kind === 'daily') - (b.kind === 'daily')   // trips first, then daily places
+    : a.kind === 'daily' ? b.s.videos.length - a.s.videos.length   // biggest place first
+    : (b.start || '').localeCompare(a.start || ''));   // newest trip first
   let mode = 'travel';
   try { mode = localStorage.getItem('travel-mode') || mode; } catch (e) {}
   const inMode = g => mode === 'all' || g.kind === mode;
@@ -757,13 +780,15 @@ document.querySelectorAll('.links .dd').forEach(dd => {
     panel.innerHTML = `<div class="card">
       <div class="thead"><h3>${esc(regionName(sel))}</h3><span class="muted">${vids(count(sel))}</span><button type="button" class="tclose">✕ ${lang() === 'zh' ? '關閉' : 'Close'}</button></div>` +
       (r.groups.length > 1 ? `<div class="tchips" role="tablist">` + r.groups.map(x =>
-        `<button type="button" role="tab" aria-selected="${x === g}" class="${x === g ? 'on' : ''}" data-g="${x.id}">${esc(chipLabel(x, sel))}<small>${esc(x.start.slice(0, 4) || (lang() === 'zh' ? '未標日期' : 'No date'))} · ${x.s.videos.length}</small></button>`).join('') + '</div>' : '') +
+        `<button type="button" role="tab" aria-selected="${x === g}" class="${x === g ? 'on' : ''}" data-g="${x.id}">${esc(chipLabel(x, sel))}<small>${esc(years(x))} · ${x.s.videos.length}</small></button>`).join('') + '</div>' : '') +
       `<div class="tgroup-meta"><span><b style="color:var(--text)">${esc(hasPurpose(g) ? tripName(g) : groupLabel(g, sel))}</b></span>` +
       (hasPurpose(g) && subPlace(g, sel) && !tripName(g).includes(cityName(g)) ? `<span>${esc(subPlace(g, sel))}</span>` : '') +
       `<span>${span(g.start, g.end)}</span><span>${vids(v.length)}</span>` + (g.s.spots ? `<span>📍 ${esc(spotList(g))}</span>` : '') +
-      `<a href="https://www.youtube.com/playlist?list=${g.t.playlist}" target="_blank" rel="noopener">${lang() === 'zh' ? '▶ 完整播放清單' : '▶ Full playlist'}</a></div>` +
-      `<ul class="tvids">` + v.slice(0, shown).map(([id, title, date]) =>
-        `<li><a href="https://www.youtube.com/watch?v=${id}&amp;list=${g.t.playlist}" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg"><span>${esc(title)}</span><time>${fmt(date)}</time></a></li>`).join('') + '</ul>' +
+      (g.t.playlist ? `<a href="https://www.youtube.com/playlist?list=${g.t.playlist}" target="_blank" rel="noopener">${lang() === 'zh' ? '▶ 完整播放清單' : '▶ Full playlist'}</a>` : '') + '</div>' +
+      `<ul class="tvids">` + v.slice(0, shown).map(([id, title, date, pl], i, a) =>
+        (g.kind === 'daily' && (i === 0 || (a[i - 1][2] || '').slice(0, 4) !== (date || '').slice(0, 4))
+          ? `<li class="tyear">${esc((date || '').slice(0, 4) || (lang() === 'zh' ? '未標日期' : 'No date'))}</li>` : '') +
+        `<li><a href="https://www.youtube.com/watch?v=${id}&amp;list=${pl}" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg"><span>${esc(title)}</span><time>${fmt(date)}</time></a></li>`).join('') + '</ul>' +
       (v.length > shown ? `<button type="button" class="tmore">${lang() === 'zh' ? `顯示更多（還有 ${v.length - shown} 部）` : `Show more (${v.length - shown} left)`}</button>` : '') + '</div>';
   };
   const select = (key, groupId) => {

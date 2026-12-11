@@ -326,6 +326,7 @@
   .lgal span.cap { display: block; padding: 9px 13px 11px; font-weight: 600; line-height: 1.4; }
   .lgal small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
   .lgal .gempty { grid-column: 1 / -1; padding: 36px 20px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 16px; }
+  .tvids li.hit a { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
 </style>
 </head>
 <body data-lang="en">
@@ -831,7 +832,7 @@ document.querySelectorAll('.links .dd').forEach(dd => {
   // Panel: shown only after a click; one group of previews at a time
   const panel = document.getElementById('tpanel');
   const PAGE = 30;   // 5 columns x 6 rows
-  let sel = null, gid = null, shown = PAGE, zoomToRegion = () => {};
+  let sel = null, gid = null, shown = PAGE, hitId = null, zoomToRegion = () => {};
   const render = () => {
     stats();
     document.querySelectorAll('#travel .tmode button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
@@ -857,7 +858,7 @@ document.querySelectorAll('.links .dd').forEach(dd => {
         (g.merged && (i === 0 || (a[i - 1][2] || '').slice(0, 4) !== (date || '').slice(0, 4))
           ? `<li class="tyear">${esc((date || '').slice(0, 4) || (lang() === 'zh' ? '未標日期' : 'No date'))}</li>`
           : part && (i === 0 || L(a[i - 1][4]) !== L(part)) ? `<li class="tyear">${esc(L(part))}</li>` : '') +
-        `<li><a href="https://www.youtube.com/watch?v=${id}&amp;list=${pl}" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg"><span>${esc(title)}</span><time>${fmt(date)}</time></a></li>`).join('') + '</ul>' +
+        `<li${id === hitId ? ' class="hit"' : ''}><a href="https://www.youtube.com/watch?v=${id}&amp;list=${pl}" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg"><span>${esc(title)}</span><time>${fmt(date)}</time></a></li>`).join('') + '</ul>' +
       (v.length > shown ? `<button type="button" class="tmore">${lang() === 'zh' ? `顯示更多（還有 ${v.length - shown} 部）` : `Show more (${v.length - shown} left)`}</button>` : '') + '</div>';
   };
   const select = (key, groupId) => {
@@ -976,10 +977,26 @@ document.querySelectorAll('.links .dd').forEach(dd => {
       });
     }
     render();
+    if (location.hash.startsWith('#travel?') && sel)   // a link opened a group before the maps pushed it down
+      (panel.querySelector('.tvids li.hit') || panel).scrollIntoView({ block: 'center' });
   }
 
   render();
   new MutationObserver(render).observe(document.body, { attributes: true, attributeFilter: ['data-lang'] });
+  // Links into the map (the Gallery uses them): life.html#travel?v=<video id> or #travel?pl=<playlist id>
+  const openLink = () => {
+    const m = location.hash.match(/^#travel\?(v|pl)=([\w-]+)/); if (!m) return;
+    const has = g => m[1] === 'v' ? g.s.videos.some(v => v[0] === m[2]) : g.t.playlist === m[2] || g.s.videos.some(v => v[3] === m[2]);
+    const g = ALL.find(has); if (!g) return;
+    if (!inMode(g)) { mode = g.kind; rebuild(); }
+    const i = m[1] === 'v' ? g.s.videos.findIndex(v => v[0] === m[2]) : -1;
+    hitId = i >= 0 ? m[2] : null;
+    select(g.places[0], g.id);
+    if (i >= shown) { shown = i + 1; render(); }
+    const hit = panel.querySelector('.tvids li.hit');
+    (hit || sec).scrollIntoView({ behavior: 'smooth', block: hit ? 'center' : 'start' });
+  };
+  openLink(); addEventListener('hashchange', openLink);
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect();
     draw().catch(err => { const l = sec.querySelector('.tload'); if (l) l.textContent = 'Map failed to load: ' + err; console.error(err); }); } }, { rootMargin: '400px' });
   io.observe(sec);

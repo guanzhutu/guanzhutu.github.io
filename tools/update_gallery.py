@@ -14,11 +14,13 @@ For each new photo: download, rotate upright, shrink to webp (large + thumbnail)
 METADATA (EXIF, GPS), so nothing about where a photo was taken reaches the site. Results go to
 images/gallery/<drive id>.webp and <drive id>_t.webp; tools/gallery.json remembers what was
 processed so later runs only fetch new photos. Photos removed from Drive are removed here too.
+An event whose date falls in a trip on the Travel Map (or matches a video's date) links to it.
 
 Usage:  python tools/update_gallery.py
 """
 import json
 import re
+from datetime import date
 import sys
 import tempfile
 from pathlib import Path
@@ -35,6 +37,7 @@ except ImportError:
 FOLDER = "1gvKqrPBq_145e2zQhaQ-xMj2NNVDB_Os"
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "gallery.html"
+LIFE = ROOT / "life.html"   # travel-map data, to link an event to its videos
 OUT = ROOT / "images" / "gallery"
 STATE = ROOT / "tools" / "gallery.json"
 EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".tif", ".tiff"}
@@ -59,13 +62,50 @@ def title_of(name):
     return date, {"zh": zh or en, "en": en or zh}
 
 
+def map_links():
+    """Travel-map lookups: real trips (playlist + date range) and every video by its date."""
+    try:
+        html = LIFE.read_text(encoding="utf-8")
+        data = json.loads(re.search(r'<script id="travel-data" type="application/json">(.*?)</script>', html, re.S).group(1))
+    except Exception:
+        return [], {}
+    trips, by_day = [], {}
+    for t in data["trips"]:
+        named = t.get("kind") is None and t.get("playlist") and len(t.get("start", "")) == 10 == len(t.get("end", ""))
+        # a real trip: not Daily life / Day trips by year, and not a theme playlist spanning years (Ramen)
+        if named and (date.fromisoformat(t["end"]) - date.fromisoformat(t["start"])).days <= 31:
+            trips.append((t["start"], t["end"], t["playlist"], t["title"]))
+        for s in t["stops"]:
+            if not s.get("place"):
+                continue
+            for v in s["videos"]:
+                if v[2] and len(v[2]) == 10:
+                    by_day.setdefault(v[2], []).append((0 if t.get("kind") != "daily" else 1, v[0], s.get("city") or t["title"]))
+    return trips, by_day
+
+
+def link_for(dates, trips, by_day):
+    """The map link of an event: the trip it falls in, else a video shot the same day."""
+    days = sorted(d for d in dates if d and len(d) == 10)
+    if not days:
+        return None
+    for start, end, pl, title in trips:
+        if start <= days[0] <= end or start <= days[-1] <= end:
+            return {"q": "pl=" + pl, "l": title}
+    for d in days:
+        if d in by_day:
+            _, vid, where = min(by_day[d], key=lambda x: x[0])
+            return {"q": "v=" + vid, "l": where}
+    return None
+
+
 def photo_date(im, stem):
     try:
         exif = im.getexif()
         raw = exif.get_ifd(0x8769).get(36867) or exif.get(306)   # DateTimeOriginal, else DateTime
         if raw:
-            y, mo, d = raw[:10].split(":")
-            return f"{y}-{mo}-{d}"
+            y, mo, dd = raw[:10].split(":")
+            return f"{y}-{mo}-{dd}"
     except Exception:
         pass
     m = re.search(r"(20\d{2}|19\d{2})[-_.]?(\d{2})[-_.]?(\d{2})", stem)
@@ -123,6 +163,7 @@ def main():
         key = e["folder"] or "\0" + pid
         ev = events.setdefault(key, {"src": e["folder"] or e["name"], "photos": []})
         ev["photos"].append({"id": pid, "w": e["w"], "h": e["h"], "d": e["date"]})
+    trips, by_day = map_links()
     data = []
     for ev in events.values():
         date, title = title_of(ev["src"])
@@ -130,7 +171,11 @@ def main():
         if not date:
             dates = sorted(p["d"] for p in photos if p["d"])
             date = dates[0] if dates else ""
-        data.append({"t": title, "d": date, "photos": photos})
+        item = {"t": title, "d": date, "photos": photos}
+        link = link_for([date] + [p["d"] for p in photos], trips, by_day)
+        if link:
+            item["m"] = link
+        data.append(item)
     data.sort(key=lambda x: x["d"], reverse=True)   # newest event first
 
     html = PAGE.read_text(encoding="utf-8")

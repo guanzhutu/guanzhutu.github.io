@@ -351,6 +351,9 @@
   .glb button:hover { background: rgba(255,255,255,.25); }
   .glb .x { top: 16px; right: 16px; } .glb .p { left: 16px; top: calc(50% - 22px); } .glb .n { right: 16px; top: calc(50% - 22px); }
   @media (max-width: 600px) { .gcar-nav { display: none; } .glb .p, .glb .n { top: auto; bottom: 16px; } }
+  .gmap { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 13px; font-weight: 500; }
+  .gmap .ic { width: 14px; height: 14px; }
+  .glb .gmap { color: #7dd3fc; }
 </style>
 </head>
 <body data-lang="en">
@@ -661,6 +664,7 @@ document.querySelectorAll('.links .dd').forEach(dd => {
     return `<span class="en">${en}</span><span class="zh">${zh}</span>`;
   };
   const title = e => e.t ? `<span class="en">${esc(e.t.en)}</span><span class="zh">${esc(e.t.zh)}</span>` : '';
+  const mapLink = e => e.m ? `<a class="gmap" href="life.html#travel?${esc(e.m.q)}"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span class="en">Videos on the map · ${esc(e.m.l.en)}</span><span class="zh">地圖上的影片 · ${esc(e.m.l.zh)}</span></a>` : '';
   const body = document.getElementById('gbody'), car = document.getElementById('gcar');
   if (!data.length) {
     body.innerHTML = '<div class="gempty"><span class="en">Photos are on their way.</span><span class="zh">照片整理中，敬請期待。</span></div>';
@@ -671,7 +675,7 @@ document.querySelectorAll('.links .dd').forEach(dd => {
   car.className = 'gcar';
   car.innerHTML = `<div class="gcar-track">${top.map((e, i) => `<figure class="gcar-slide" data-e="${i}">
       <img src="${src(e.photos[0])}" alt="${e.t ? esc(e.t.en) : ''}" ${i ? 'loading="lazy"' : ''}>
-      <figcaption>${title(e)}<small>${when(e.d)}</small></figcaption></figure>`).join('')}</div>` +
+      <figcaption>${title(e)}<small>${when(e.d)}</small>${mapLink(e)}</figcaption></figure>`).join('')}</div>` +
     (top.length > 1 ? `<button class="gcar-nav gcar-prev" type="button" aria-label="Previous">‹</button>
       <button class="gcar-nav gcar-next" type="button" aria-label="Next">›</button>
       <div class="gcar-dots">${top.map((_, i) => `<button type="button" aria-label="${i + 1}"></button>`).join('')}</div>` : '');
@@ -696,7 +700,7 @@ document.querySelectorAll('.links .dd').forEach(dd => {
     <div class="ggrid">${g.items.map(i => { const e = data[i]; return `<figure class="gcard" data-e="${i}" tabindex="0">
       <div class="gimg"><img src="${src(e.photos[0], 1)}" alt="${e.t ? esc(e.t.en) : ''}" loading="lazy" width="${e.photos[0].w}" height="${e.photos[0].h}">
       ${e.photos.length > 1 ? `<span class="gcount">${e.photos.length}</span>` : ''}</div>
-      ${e.t || e.d ? `<figcaption>${title(e)}<small>${when(e.d)}</small></figcaption>` : ''}</figure>`; }).join('')}</div>`).join('');
+      ${e.t || e.d || e.m ? `<figcaption>${title(e)}<small>${when(e.d)}</small>${mapLink(e)}</figcaption>` : ''}</figure>`; }).join('')}</div>`).join('');
 
   // Lightbox: walks through every photo of every event, in page order
   const flat = data.flatMap((e, i) => e.photos.map((p, k) => ({ e, i, p, k })));
@@ -704,11 +708,11 @@ document.querySelectorAll('.links .dd').forEach(dd => {
   let at = 0, last = null;
   const show = n => { at = (n + flat.length) % flat.length; const f = flat[at];
     img.src = src(f.p); img.alt = f.e.t ? f.e.t.en : '';
-    cap.innerHTML = title(f.e) + (f.e.photos.length > 1 ? ` (${f.k + 1}/${f.e.photos.length})` : '') + `<small>${when(f.e.d || f.p.d)}</small>`; };
+    cap.innerHTML = title(f.e) + (f.e.photos.length > 1 ? ` (${f.k + 1}/${f.e.photos.length})` : '') + `<small>${when(f.e.d || f.p.d)}</small>` + (f.e.m ? `<br>${mapLink(f.e)}` : ''); };
   const open = i => { last = document.activeElement; clearInterval(timer); show(flat.findIndex(f => f.i === i)); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.x').focus(); };
   const close = () => { lb.hidden = true; document.body.style.overflow = ''; auto(); last?.focus(); };
   document.querySelectorAll('[data-e]').forEach(el => {
-    el.addEventListener('click', () => open(+el.dataset.e));
+    el.addEventListener('click', ev => { if (!ev.target.closest('a')) open(+el.dataset.e); });
     el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(+el.dataset.e); } });
   });
   lb.querySelector('.x').addEventListener('click', close);

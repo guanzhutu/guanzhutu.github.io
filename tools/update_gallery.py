@@ -7,7 +7,7 @@ Drive folder layout (anyone-with-link, no API key needed):
         2025-03-08 化學年會 | Chemistry Meeting/ -> one event with several photos
             a.jpg, b.heic, ...
         _drafts/                                 -> anything starting with "_" is skipped
-Name = "[date] 中文 | English" (English optional). The date in the name wins; otherwise the
+Name = "[date] 中文 | English" (English optional); "_" inside a title reads as " · ". The date in the name wins; otherwise the
 photo's own EXIF date is used. Camera names (IMG_1234 ...) give an untitled event.
 
 For each new photo: download, rotate upright, shrink to webp (large + thumbnail) and DROP ALL
@@ -53,7 +53,7 @@ def title_of(name):
     date = "-".join(x for x in m.groups() if x) if m else ""
     rest = name[m.end():] if m else name
     zh, _, en = rest.partition("|")
-    zh, en = zh.strip(" _-"), en.strip(" _-")
+    zh, en = (re.sub(r"\s*_+\s*", " · ", x.strip(" _-")) for x in (zh, en))   # "Thanksgiving_Lake Tahoe" -> "Thanksgiving · Lake Tahoe"
     if not zh and not en:
         return date, None
     return date, {"zh": zh or en, "en": en or zh}

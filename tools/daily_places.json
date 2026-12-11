@@ -79,9 +79,11 @@
   "cgu": {
    "place": "TW:桃園市",
    "city": {
-    "zh": "龜山長庚",
-    "en": "Chang Gung, Guishan"
+    "zh": "長庚社區（龜山）",
+    "en": "Chang Gung Community, Guishan"
    },
+   "lat": 25.0593,
+   "lon": 121.3856,
    "match": "長庚|Chang Gung|Medical Village"
   },
   "taipei": {

@@ -5,7 +5,7 @@ Drive folder layout (anyone-with-link, no API key needed):
     Gallery/
         2026-11 實驗室聚餐 | Group dinner.jpg   -> event "實驗室聚餐" / "Group dinner", Nov 2026
         2025-03-08 化學年會 | Chemistry Meeting/ -> one event with several photos
-            a.jpg, b.heic, ...
+            a.jpg, b.heic, cover.jpg ...      -> "cover…" / "封面…" is the card picture
         _drafts/                                 -> anything starting with "_" is skipped
 Name = "[date] 中文 | English" (English optional); "_" inside a title reads as " · ". The date in the name wins; otherwise the
 photo's own EXIF date is used. Camera names (IMG_1234 ...) give an untitled event.
@@ -42,6 +42,7 @@ OUT = ROOT / "images" / "gallery"
 STATE = ROOT / "tools" / "gallery.json"
 EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".tif", ".tiff"}
 BIG, THUMB = 1800, 520   # long edge, px
+COVER = re.compile(r"^\s*(cover|封面)", re.I)   # the event card / carousel picture of a folder
 CAMERA_NAME = re.compile(r"^(IMG|DSC|DSCN|DSCF|PXL|MVIMG|P|DJI|GOPR|Screenshot)?[_\-\s]?\d[\d_\-\s.]*(~\d+)?$", re.I)
 
 
@@ -162,12 +163,14 @@ def main():
     for pid, e in state.items():
         key = e["folder"] or "\0" + pid
         ev = events.setdefault(key, {"src": e["folder"] or e["name"], "photos": []})
-        ev["photos"].append({"id": pid, "w": e["w"], "h": e["h"], "d": e["date"]})
+        ev["photos"].append({"id": pid, "w": e["w"], "h": e["h"], "d": e["date"],
+                             "cover": bool(COVER.match(e["name"]))})
     trips, by_day = map_links()
     data = []
     for ev in events.values():
         date, title = title_of(ev["src"])
-        photos = sorted(ev["photos"], key=lambda p: (p["d"] or "9999", p["id"]))
+        # the cover (a file named "cover…" / "封面…") first, then by date; otherwise the earliest photo leads
+        photos = sorted(ev["photos"], key=lambda p: (not p.pop("cover"), p["d"] or "9999", p["id"]))
         if not date:
             dates = sorted(p["d"] for p in photos if p["d"])
             date = dates[0] if dates else ""

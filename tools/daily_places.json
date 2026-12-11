@@ -99,7 +99,7 @@
     "zh": "臺北市區",
     "en": "Around Taipei"
    },
-   "match": "台北地下街|Taipei Public Library|Zhongshan Park|中正紀念堂|二二八|寶藏巖|Taipei 101|台北101"
+   "match": "台北地下街|Taipei Public Library|Zhongshan Park|中正紀念堂|二二八|寶藏巖|Taipei 101|台北101|中研院|Academia Sinica"
   },
   "tamsui": {
    "place": "TW:新北市",
@@ -205,22 +205,11 @@
     "en": "Qingming visit (Puxin)"
    },
    "kind": "travel",
-   "match": "清明返鄉",
+   "match": "清明返鄉|員林|Yuanlin",
    "short": {
     "zh": "清明返鄉",
     "en": "Qingming"
    }
-  },
-  "yuanlin": {
-   "place": "TW:彰化縣",
-   "city": {
-    "zh": "員林",
-    "en": "Yuanlin"
-   },
-   "lat": 23.959,
-   "lon": 120.5704,
-   "kind": "travel",
-   "match": "員林|Yuanlin"
   },
   "hscamp": {
    "place": "TW:新北市",
@@ -301,20 +290,6 @@
    "lat": 25.0354,
    "lon": 121.5407,
    "match": "附中"
-  },
-  "sinica": {
-   "place": "TW:臺北市",
-   "city": {
-    "zh": "中研院",
-    "en": "Academia Sinica"
-   },
-   "lat": 25.0421,
-   "lon": 121.614,
-   "match": "中研院|Academia Sinica",
-   "short": {
-    "zh": "中研院",
-    "en": "Sinica"
-   }
   },
   "ramen": {
    "place": "TW:臺北市",
@@ -900,7 +875,7 @@
   "aMpPgXlu5Uo": "ntu",
   "iv8KvcegI8c": "food",
   "lb6aWH-0uOs": "ntu",
-  "sX8q0k7A7cA": "yuanlin",
+  "sX8q0k7A7cA": "puxin",
   "IU1Gsz7Rjlo": "ntu",
   "WbcGC8gRdZw": "ntu",
   "r5x3QFcLeCI": "ntu",
@@ -1354,7 +1329,7 @@
   "0WwmaKGp43s": "linkou",
   "VByjnSRM1bY": "linkou",
   "c1Y9IXBF26A": "",
-  "m5zqr_V0nq0": "sinica",
+  "m5zqr_V0nq0": "taipei",
   "BXTJT18E26s": "hsnu",
   "jod-9aeJn9Q": "linkou"
  }

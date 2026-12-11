@@ -6,7 +6,8 @@
   "places: kind 'travel' puts that place under Travel (as 'Day trips YEAR') instead of Daily life. No lat/lon = no pin (used for homes).",
   "The guesses made on 2026-12-10 (untitled lab/campus clips -> ntu, restaurants -> food) are only guesses: change a video id here to move it.",
   "places: \"join\": PLAYLIST_ID adds the clips of that place to the trip from that playlist (same county), e.g. a ramen clip into Ramen.",
-  "places: \"short\": {\"zh\", \"en\"} is the chip label when the full name is long; the full name shows above the video list."
+  "places: \"short\": {\"zh\", \"en\"} is the chip label when the full name is long; the full name shows above the video list.",
+  "dates: video id -> YYYY-MM-DD upload date, used only for titles that carry no date."
  ],
  "places": {
   "unboxing": {
@@ -821,19 +822,19 @@
   "HsaP2CXIYU8": "camp",
   "odGMF_xB02E": "camp",
   "qUs6K_KBIO8": "camp",
-  "sgK514z4GlQ": "ntu",
+  "sgK514z4GlQ": "ntulab",
   "nZGS327Fk6s": "camp",
-  "I9zMWA9xBHM": "ntu",
+  "I9zMWA9xBHM": "ntulab",
   "FS42YwHuNik": "ntu",
   "_WM-UdQMPsg": "ntulab",
   "MFEC1v6tvNs": "yuanshan",
   "jPMPEOelhd4": "yuanshan",
-  "R8PL7UDBKsU": "ntu",
+  "R8PL7UDBKsU": "ntulab",
   "OlT2eE3AV_8": "food",
   "GbJn8FCVTxU": "ntulab",
   "v1aEHn_JU84": "ntulab",
   "1-xdnk1ca0k": "linkou",
-  "auyG9WOlIJ0": "taipei",
+  "auyG9WOlIJ0": "guishan",
   "K8g0GecYTtA": "ntu",
   "mLR51UNcS0o": "ntu",
   "RJquTvudkG4": "linkou",
@@ -1356,5 +1357,9 @@
   "m5zqr_V0nq0": "taipei",
   "BXTJT18E26s": "hsnu",
   "jod-9aeJn9Q": "linkou"
+ },
+ "dates": {
+  "l9L1stz1pfE": "2023-12-03",
+  "UXiXfpWbDIU": "2024-05-28"
  }
 }

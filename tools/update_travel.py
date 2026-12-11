@@ -354,6 +354,7 @@ def build_daily():
             m = re.match(DAILY_DATE, title)
             date = "-".join(x for x in m.groups()[:3] if x) if m else ""
             shown = (m.group(4) if m else title).strip() or title
+            date = date or cfg.get("dates", {}).get(v["id"], "")   # upload date for titles without one
             key = assigned.get(v["id"])
             if key is None:
                 key = next((k for k, rx in rules if rx.search(title)), None)

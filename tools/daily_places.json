@@ -5,7 +5,8 @@
   "New videos not listed here are placed by the first place whose 'match' (title regex) finds them, otherwise left off.",
   "places: kind 'travel' puts that place under Travel (as 'Day trips YEAR') instead of Daily life. No lat/lon = no pin (used for homes).",
   "The guesses made on 2026-12-10 (untitled lab/campus clips -> ntu, restaurants -> food) are only guesses: change a video id here to move it.",
-  "places: \"join\": PLAYLIST_ID adds the clips of that place to the trip from that playlist (same county), e.g. a ramen clip into Ramen."
+  "places: \"join\": PLAYLIST_ID adds the clips of that place to the trip from that playlist (same county), e.g. a ramen clip into Ramen.",
+  "places: \"short\": {\"zh\", \"en\"} is the chip label when the full name is long; the full name shows above the video list."
  ],
  "places": {
   "unboxing": {
@@ -86,7 +87,11 @@
    },
    "lat": 25.0593,
    "lon": 121.3856,
-   "match": "長庚|Chang Gung|Medical Village"
+   "match": "長庚|Chang Gung|Medical Village",
+   "short": {
+    "zh": "長庚社區",
+    "en": "Chang Gung"
+   }
   },
   "taipei": {
    "place": "TW:臺北市",
@@ -118,15 +123,6 @@
    "kind": "travel",
    "match": "台南行"
   },
-  "kengzixi": {
-   "place": "TW:桃園市",
-   "city": {
-    "zh": "坑子溪觀牛平台",
-    "en": "Kengzixi Cow Viewing Platform"
-   },
-   "kind": "travel",
-   "match": "Kengzixi"
-  },
   "food": {
    "place": "TW:臺北市",
    "city": {
@@ -144,7 +140,11 @@
    "lat": 22.7339,
    "lon": 120.2846,
    "kind": "travel",
-   "match": "^2023\\d*_.*化學年會"
+   "match": "^2023\\d*_.*化學年會",
+   "short": {
+    "zh": "化學年會",
+    "en": "Chem Meeting"
+   }
   },
   "cnm2024": {
    "place": "TW:新北市",
@@ -155,7 +155,11 @@
    "lat": 25.1757,
    "lon": 121.4497,
    "kind": "travel",
-   "match": "^2024\\d*_.*化學年會"
+   "match": "^2024\\d*_.*化學年會",
+   "short": {
+    "zh": "化學年會",
+    "en": "Chem Meeting"
+   }
   },
   "cnm2025": {
    "place": "TW:臺中市",
@@ -166,7 +170,11 @@
    "lat": 24.2265,
    "lon": 120.5779,
    "kind": "travel",
-   "match": "^2025\\d*_.*化學年會"
+   "match": "^2025\\d*_.*化學年會",
+   "short": {
+    "zh": "化學年會",
+    "en": "Chem Meeting"
+   }
   },
   "camp": {
    "place": "TW:宜蘭縣",
@@ -184,7 +192,11 @@
     "en": "Grandma's (Yuanshan)"
    },
    "kind": "travel",
-   "match": "外婆家"
+   "match": "外婆家",
+   "short": {
+    "zh": "外婆家",
+    "en": "Grandma's"
+   }
   },
   "puxin": {
    "place": "TW:彰化縣",
@@ -193,7 +205,11 @@
     "en": "Qingming visit (Puxin)"
    },
    "kind": "travel",
-   "match": "清明返鄉"
+   "match": "清明返鄉",
+   "short": {
+    "zh": "清明返鄉",
+    "en": "Qingming"
+   }
   },
   "yuanlin": {
    "place": "TW:彰化縣",
@@ -213,7 +229,11 @@
     "en": "High school camping"
    },
    "kind": "travel",
-   "match": "高中露營"
+   "match": "高中露營",
+   "short": {
+    "zh": "高中露營",
+    "en": "HS camping"
+   }
   },
   "zikeshe": {
    "place": "TW:宜蘭縣",
@@ -222,7 +242,11 @@
     "en": "Science club trip"
    },
    "kind": "travel",
-   "match": "自科社遊"
+   "match": "自科社遊",
+   "short": {
+    "zh": "自科社遊",
+    "en": "Science club"
+   }
   },
   "fju": {
    "place": "TW:新北市",
@@ -233,18 +257,26 @@
    "lat": 25.036,
    "lon": 121.432,
    "kind": "travel",
-   "match": "ACS Graduate Student Conference"
+   "match": "ACS Graduate Student Conference",
+   "short": {
+    "zh": "ACS 研討會",
+    "en": "ACS GSC"
+   }
   },
   "tpe_airport": {
    "place": "TW:桃園市",
    "city": {
-    "zh": "桃園機場",
-    "en": "Taoyuan Airport"
+    "zh": "桃園機場與機捷",
+    "en": "Taoyuan Airport & MRT"
    },
    "lat": 25.0797,
    "lon": 121.2342,
    "kind": "travel",
-   "match": "桃園機場|Taoyuan Airport|飛機場"
+   "match": "桃園機場|Taoyuan Airport|飛機場|Kengzixi",
+   "short": {
+    "zh": "桃園機場",
+    "en": "Taoyuan Airport"
+   }
   },
   "lkjh": {
    "place": "TW:新北市",
@@ -254,7 +286,11 @@
    },
    "lat": 25.077,
    "lon": 121.3771,
-   "match": "林中|林口國中"
+   "match": "林中|林口國中",
+   "short": {
+    "zh": "林口國中",
+    "en": "Linkou JHS"
+   }
   },
   "hsnu": {
    "place": "TW:臺北市",
@@ -274,7 +310,11 @@
    },
    "lat": 25.0421,
    "lon": 121.614,
-   "match": "中研院|Academia Sinica"
+   "match": "中研院|Academia Sinica",
+   "short": {
+    "zh": "中研院",
+    "en": "Sinica"
+   }
   },
   "ramen": {
    "place": "TW:臺北市",
@@ -293,7 +333,11 @@
    },
    "lat": 24.8095,
    "lon": 120.9746,
-   "match": "巨城|Big City"
+   "match": "巨城|Big City",
+   "short": {
+    "zh": "新竹巨城",
+    "en": "Big City"
+   }
   }
  },
  "playlists": {
@@ -745,7 +789,7 @@
   "eizz2_D1QgM": "taipei",
   "JvRA0ptU2eU": "ntu",
   "MDZu7GkSdyY": "ntu",
-  "ip3WbvdU8aw": "kengzixi",
+  "ip3WbvdU8aw": "tpe_airport",
   "i9XRTVmban0": "ntu",
   "v4fueh4eYEs": "ntu",
   "u90Z8v63xaw": "ntu",

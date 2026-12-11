@@ -432,7 +432,11 @@
                 "RLYJSpFuIPM"
               ]
             }
-          ]
+          ],
+          "short": {
+            "zh": "高中畢旅",
+            "en": "Grad Trip"
+          }
         }
       ]
     }

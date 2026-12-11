@@ -316,7 +316,7 @@ def build():
             "count": sum(len(s["videos"]) for s in stops),
             "stops": [{"place": place_key(first(s.get("place"))), "a2": (first(s.get("place")) or "")[:2].upper(),
                        **({"also": [place_key(x) for x in s["place"][1:]]} if isinstance(s.get("place"), list) else {}),
-                       "city": s["city"],
+                       "city": s["city"], **({"short": s["short"]} if s.get("short") else {}),
                        **({"lat": s["lat"], "lon": s["lon"]} if "lat" in s else {}),
                        **({"spots": s["spots"]} if s.get("spots") else {}),
                        "videos": s["videos"]} for s in stops if s["videos"]],
@@ -376,6 +376,7 @@ def build_daily():
                     continue
                 sort_videos(vids)
                 stops.append({"place": place_key(pc["place"]), "a2": pc["place"][:2].upper(), "city": pc["city"],
+                              **({"short": pc["short"]} if pc.get("short") else {}),
                               **({"lat": pc["lat"], "lon": pc["lon"]} if "lat" in pc else {}), "videos": vids})
             if not stops:
                 continue

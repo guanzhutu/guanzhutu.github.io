@@ -310,6 +310,8 @@
     .mnav a { color: var(--text); padding: 11px 8px; border-radius: 8px; font-size: 15.5px; }
     .mnav a:hover, .mnav a:active { background: var(--bg-2); text-decoration: none; }
     .mnav-group { color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 12px 8px 2px; }
+    .mnav a.mnav-group { color: var(--muted); font-size: 12px; padding: 12px 8px 2px; }   /* "Life" heading links to its page */
+    .mnav a.mnav-group::after { content: " →"; }
     .mnav a.sub { display: flex; align-items: center; gap: 10px; padding-left: 14px; font-size: 15px; }
     .mnav a.sub .ic { color: var(--accent); width: 17px; height: 17px; }
     .mnav-social { display: flex; align-items: center; gap: 4px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
@@ -374,7 +376,7 @@
             <a role="menuitem" href="#focuslock"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg><span>FocusLock<small><span class="en">Website &amp; app blocker</span><span class="zh">網站／程式封鎖工具</span></small></span></a>
           </div>
         </div>
-        <div class="dd" id="lifeDD">
+        <div class="dd" id="lifeDD" data-href="life.html">
           <button class="dd-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="en">Life</span><span class="zh">生活</span><svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
           <div class="dd-menu" role="menu">
             <a role="menuitem" href="gallery.html"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg><span><span class="en">Gallery</span><span class="zh">相簿</span><small><span class="en">Photos of events &amp; trips</span><span class="zh">活動與旅行照片</span></small></span></a>
@@ -404,7 +406,7 @@
       <div class="mnav-group"><span class="en">Projects</span><span class="zh">作品</span></div>
       <a class="sub" href="#manuals"><svg class="ic" aria-hidden="true"><use href="#i-microscope"/></svg><span class="en">Lab Manuals</span><span class="zh">儀器教學影片</span></a>
       <a class="sub" href="#focuslock"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>FocusLock</a>
-      <div class="mnav-group"><span class="en">Life</span><span class="zh">生活</span></div>
+      <a class="mnav-group" href="life.html"><span class="en">Life</span><span class="zh">生活</span></a>
       <a class="sub" href="gallery.html"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg><span class="en">Gallery</span><span class="zh">相簿</span></a>
       <a class="sub" href="life.html#travel"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span class="en">Travel Map</span><span class="zh">旅遊地圖</span></a>
       <a class="sub" href="life.html#life"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a>
@@ -877,6 +879,8 @@ document.querySelectorAll('.links .dd').forEach(dd => {
   dd.close = () => set(false);
   btn.addEventListener('click', e => {
     e.stopPropagation();
+    // With a mouse the menu opens on hover, so a click goes to the section's own page (Life)
+    if (dd.dataset.href && matchMedia('(hover: hover)').matches) { location.href = dd.dataset.href; return; }
     document.querySelectorAll('.links .dd').forEach(o => o !== dd && o.close && o.close());   // one menu open at a time
     set(!dd.classList.contains('open'));
   });

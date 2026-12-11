@@ -131,17 +131,6 @@
    },
    "match": "皮蛋拌麵|金大鋤|鴨母王|導生宴|海底撈|Sushiro|洋庭坊|鷹流|新馬辣|早餐屋|沾麵|聚餐"
   },
-  "yingge": {
-   "place": "TW:新北市",
-   "city": {
-    "zh": "鶯歌",
-    "en": "Yingge"
-   },
-   "lat": 24.9545,
-   "lon": 121.3507,
-   "kind": "travel",
-   "match": "鶯歌|Yingge"
-  },
   "cnm2023": {
    "place": "TW:高雄市",
    "city": {
@@ -979,7 +968,7 @@
   "4Q-oAXgX0h8": "ntu",
   "-PwgYPFkqkM": "ntu",
   "wPihcIJxUQI": "ntu",
-  "S1w8UJVJhG0": "yingge",
+  "S1w8UJVJhG0": "ntu",
   "JyxSxeZMrIA": "ntu",
   "MGPNGI8te74": "ntu",
   "irzQY_JTsBc": "ntu",

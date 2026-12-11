@@ -8,7 +8,8 @@
     "Simple trips don't need an entry here: put a line like '📍 臺北市', '📍 臺北市 臺北動物園 / Taipei Zoo' or '📍 JP 京都 / Kyoto @35.01,135.76' in the YouTube playlist description and the daily sync adds it. To split off videos from another place, add a line ending in '= keywords', e.g. '📍 屏東縣 大鵬灣 / Dapeng Bay = 大鵬灣、Dapeng': titles containing a keyword go there, the rest stay with the main 📍 line. Entries here override that.",
     "A playlist mixing a trip with other clips: list the trip's video ids in each stop's 'ids' and set \"only_matched\": true, so the other clips are left out quietly.",
     "\"kind\": \"daily\" puts a trip under the Daily life button instead of Travel; add \"by_year\": true to split it by year into the Daily life YEAR groups (e.g. NSRRC).",
-    "A stop can carry \"sections\": [{\"zh\", \"en\", \"ids\": [...]}, ...] to split its video list under headings (e.g. one per sight of a trip)."
+    "A stop can carry \"sections\": [{\"zh\", \"en\", \"ids\": [...]}, ...] to split its video list under headings (e.g. one per sight of a trip).",
+    "\"dates\": {\"VIDEO_ID\": \"2025-07-03\", ...} gives a date (e.g. the upload date) to videos whose titles have none."
   ],
   "trips": [
     {
@@ -240,7 +241,16 @@
         }
       ],
       "kind": "daily",
-      "by_year": true
+      "by_year": true,
+      "dates": {
+        "NGGYUMMD3i0": "2025-07-03",
+        "fyWdVTC65-0": "2025-07-03",
+        "XFildgNhHRo": "2025-07-03",
+        "GAVrRwcW-RI": "2025-07-03",
+        "hD8Phh99Aio": "2025-07-03",
+        "am2okRXhLm8": "2025-07-03",
+        "aTDcMODh9wE": "2024-04-26"
+      }
     },
     {
       "playlist": "PLAffO1BCgSvY",

@@ -66,7 +66,8 @@
    },
    "lat": 24.7868,
    "lon": 120.9975,
-   "match": "交大|Chiao Tung|NYCU"
+   "match": "交大|Chiao Tung|NYCU",
+   "kind": "travel"
   },
   "linkou": {
    "place": "TW:新北市",
@@ -243,9 +244,43 @@
    "lon": 121.2342,
    "kind": "travel",
    "match": "桃園機場|Taoyuan Airport|飛機場"
+  },
+  "lkjh": {
+   "place": "TW:新北市",
+   "city": {
+    "zh": "林口國中",
+    "en": "Linkou Junior High"
+   },
+   "lat": 25.077,
+   "lon": 121.3771,
+   "match": "林中|林口國中"
+  },
+  "hsnu": {
+   "place": "TW:臺北市",
+   "city": {
+    "zh": "師大附中",
+    "en": "HSNU"
+   },
+   "lat": 25.0354,
+   "lon": 121.5407,
+   "match": "附中"
+  },
+  "sinica": {
+   "place": "TW:臺北市",
+   "city": {
+    "zh": "中研院",
+    "en": "Academia Sinica"
+   },
+   "lat": 25.0421,
+   "lon": 121.614,
+   "match": "中研院|Academia Sinica"
   }
  },
  "playlists": {
+  "PLdTzv0UsPDUmGQO4n0Gn6FmgMuTNSDksD": {
+   "zh": "2014–2019",
+   "en": "2014–2019"
+  },
   "PLdTzv0UsPDUnTKD6JYC4j1vwHBBUnmPSG": {
    "zh": "2020",
    "en": "2020"
@@ -1216,6 +1251,47 @@
   "VnFMbCEt5ZA": "ntu",
   "bHDpZVugba4": "taipei",
   "KnCZZ1sH0oo": "ntu",
-  "uF2LB0s0fxU": "ntu"
+  "uF2LB0s0fxU": "ntu",
+  "EfRvXxHyvaY": "lkjh",
+  "BeZZCWS6Yqs": "lkjh",
+  "G4BNHA68UsI": "lkjh",
+  "Z4fKNR2MjP8": "hsnu",
+  "Muvio1kY3sE": "hsnu",
+  "xL-a7ocSwyM": "hsnu",
+  "ssfWsshYEgg": "hsnu",
+  "-yN3vmY5FKM": "yuanshan",
+  "tZGy87KnWF8": "lkjh",
+  "lad6HT9qMmY": "hsnu",
+  "fWu6KMiftNg": "",
+  "WieZR_VzLf8": "",
+  "cKNqMcZvPtE": "",
+  "VDcGykggzvI": "",
+  "iGO9RefHCQA": "",
+  "v5gSw01kb2o": "",
+  "FC06SKMAtco": "",
+  "moj8SAdVcYQ": "",
+  "Sa-qNVHlT3o": "cgu",
+  "VLPWU-2OAuY": "",
+  "YRN6_agxodE": "",
+  "QGBAlWkncY4": "",
+  "-j6XxAHZlIU": "",
+  "RnH7JYPfJos": "",
+  "jp3bo-JRwbw": "",
+  "2hJZlrTeICQ": "",
+  "7gk7ZDavvFs": "",
+  "fAEE-B4XOuI": "",
+  "0Vr_n13Gtgc": "",
+  "u3bwrSqN1eU": "",
+  "RLYJSpFuIPM": "",
+  "3ihZPNxIluY": "hsnu",
+  "__mQGKb9y0U": "hsnu",
+  "poh_60e0AmI": "hsnu",
+  "J1-BSct8nIs": "linkou",
+  "0WwmaKGp43s": "linkou",
+  "VByjnSRM1bY": "linkou",
+  "c1Y9IXBF26A": "",
+  "m5zqr_V0nq0": "sinica",
+  "BXTJT18E26s": "hsnu",
+  "jod-9aeJn9Q": "linkou"
  }
 }

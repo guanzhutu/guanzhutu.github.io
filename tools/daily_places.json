@@ -77,20 +77,20 @@
     "zh": "林口",
     "en": "Linkou"
    },
-   "match": "Linkou|林口"
+   "match": "Linkou|林口|林中|林口國中"
   },
   "cgu": {
    "place": "TW:桃園市",
    "city": {
-    "zh": "長庚社區（龜山）",
-    "en": "Chang Gung Community, Guishan"
+    "zh": "長庚里（龜山）",
+    "en": "Changgeng Village, Guishan"
    },
    "lat": 25.0593,
    "lon": 121.3856,
    "match": "長庚|Chang Gung|Medical Village",
    "short": {
-    "zh": "長庚社區",
-    "en": "Chang Gung"
+    "zh": "長庚里",
+    "en": "Changgeng"
    }
   },
   "taipei": {
@@ -267,20 +267,6 @@
     "en": "Taoyuan Airport"
    }
   },
-  "lkjh": {
-   "place": "TW:新北市",
-   "city": {
-    "zh": "林口國中",
-    "en": "Linkou Junior High"
-   },
-   "lat": 25.077,
-   "lon": 121.3771,
-   "match": "林中|林口國中",
-   "short": {
-    "zh": "林口國中",
-    "en": "Linkou JHS"
-   }
-  },
   "hsnu": {
    "place": "TW:臺北市",
    "city": {
@@ -324,6 +310,14 @@
    "lon": 120.5704,
    "kind": "travel",
    "match": "員林|Yuanlin"
+  },
+  "guishan": {
+   "place": "TW:桃園市",
+   "city": {
+    "zh": "龜山",
+    "en": "Guishan"
+   },
+   "match": "Walking Home|回家"
   }
  },
  "playlists": {
@@ -834,7 +828,7 @@
   "lOsArUqIF6g": "taipei",
   "-9Wwwzz-OJE": "ntu",
   "XP0ZIaBsoBI": "food",
-  "dv-lLUuaHSU": "taipei",
+  "dv-lLUuaHSU": "food",
   "f1HeGORYAKk": "food",
   "XGi4TgIamnM": "ntu",
   "GNREdTuzkZk": "ntu",
@@ -1172,7 +1166,7 @@
   "aBEDu035ygQ": "nsrrc",
   "Tr4IpfXcX8c": "ntulab",
   "T17Q-XbeF84": "ntulab",
-  "XP4DPGzd9XM": "cgu",
+  "XP4DPGzd9XM": "guishan",
   "v_WHa_DpDwk": "ntu",
   "mb3qWoBzxnQ": "ntu",
   "53X6wxEyt5o": "ntu",
@@ -1188,7 +1182,7 @@
   "N268KDxLVKI": "ntu",
   "u9mY2baHUow": "ntu",
   "55jFP5dPrKY": "food",
-  "rPMPCoKKuP8": "cgu",
+  "rPMPCoKKuP8": "guishan",
   "mJj3ieuWhSw": "unboxing",
   "EnohhJe01Jo": "ntu",
   "pcucDeYnqaM": "ntu",
@@ -1302,15 +1296,15 @@
   "bHDpZVugba4": "taipei",
   "KnCZZ1sH0oo": "ntu",
   "uF2LB0s0fxU": "ntu",
-  "EfRvXxHyvaY": "lkjh",
-  "BeZZCWS6Yqs": "lkjh",
-  "G4BNHA68UsI": "lkjh",
+  "EfRvXxHyvaY": "linkou",
+  "BeZZCWS6Yqs": "linkou",
+  "G4BNHA68UsI": "linkou",
   "Z4fKNR2MjP8": "hsnu",
   "Muvio1kY3sE": "hsnu",
   "xL-a7ocSwyM": "hsnu",
   "ssfWsshYEgg": "hsnu",
   "-yN3vmY5FKM": "yuanshan",
-  "tZGy87KnWF8": "lkjh",
+  "tZGy87KnWF8": "linkou",
   "lad6HT9qMmY": "hsnu",
   "fWu6KMiftNg": "",
   "WieZR_VzLf8": "",
@@ -1334,9 +1328,9 @@
   "u3bwrSqN1eU": "",
   "RLYJSpFuIPM": "",
   "3ihZPNxIluY": "hsnu",
-  "__mQGKb9y0U": "hsnu",
-  "poh_60e0AmI": "hsnu",
-  "J1-BSct8nIs": "linkou",
+  "__mQGKb9y0U": "linkou",
+  "poh_60e0AmI": "linkou",
+  "J1-BSct8nIs": "cgu",
   "0WwmaKGp43s": "linkou",
   "VByjnSRM1bY": "linkou",
   "c1Y9IXBF26A": "",

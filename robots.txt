@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /dmv/
 
 Sitemap: https://guanzhutu.github.io/sitemap.xml

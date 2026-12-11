@@ -64,6 +64,12 @@ def main():
     page = TEMPLATE.replace("%SALT%", b64(salt)).replace("%IV%", b64(iv)).replace("%CT%", b64(ct)).replace("%ROUNDS%", str(ROUNDS))
     OUT.write_text(page, encoding="utf-8")
     print(f"Wrote {OUT.name} ({len(page) // 1024} KB). Commit and push it; private/ stays on this PC.")
+    try:   # the DMV quiz (dmv/) uses the same password and salt; re-lock it so the saved key keeps working there
+        import lock_dmv
+        if (lock_dmv.SRC / "index.html").exists():
+            lock_dmv.build(pw)
+    except ImportError:
+        pass
 
 TEMPLATE = r"""<!doctype html>
 <html lang="zh-Hant" data-theme="light">

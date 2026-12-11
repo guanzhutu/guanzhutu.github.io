@@ -4,7 +4,8 @@
   "videos: video id -> place key; \"\" = not on the map (place unknown, a home, or an event held elsewhere). Change a value to move a video.",
   "New videos not listed here are placed by the first place whose 'match' (title regex) finds them, otherwise left off.",
   "places: kind 'travel' puts that place under Travel (as 'Day trips YEAR') instead of Daily life. No lat/lon = no pin (used for homes).",
-  "The guesses made on 2026-12-10 (untitled lab/campus clips -> ntu, restaurants -> food) are only guesses: change a video id here to move it."
+  "The guesses made on 2026-12-10 (untitled lab/campus clips -> ntu, restaurants -> food) are only guesses: change a video id here to move it.",
+  "places: \"join\": PLAYLIST_ID adds the clips of that place to the trip from that playlist (same county), e.g. a ramen clip into Ramen."
  ],
  "places": {
   "unboxing": {
@@ -132,7 +133,7 @@
     "zh": "吃飯",
     "en": "Food"
    },
-   "match": "金大鋤|導生宴|海底撈|Sushiro|洋庭坊|鷹流|新馬辣|早餐屋|沾麵|聚餐"
+   "match": "金大鋤|導生宴|海底撈|Sushiro|洋庭坊|新馬辣|早餐屋|沾麵|聚餐"
   },
   "cnm2023": {
    "place": "TW:高雄市",
@@ -274,6 +275,25 @@
    "lat": 25.0421,
    "lon": 121.614,
    "match": "中研院|Academia Sinica"
+  },
+  "ramen": {
+   "place": "TW:臺北市",
+   "city": {
+    "zh": "拉麵",
+    "en": "Ramen"
+   },
+   "join": "PLewhhyLFX6Pc",
+   "match": "鷹流"
+  },
+  "bigcity": {
+   "place": "TW:新竹市",
+   "city": {
+    "zh": "新竹巨城",
+    "en": "Big City, Hsinchu"
+   },
+   "lat": 24.8095,
+   "lon": 120.9746,
+   "match": "巨城|Big City"
   }
  },
  "playlists": {
@@ -767,15 +787,15 @@
   "jPMPEOelhd4": "yuanshan",
   "R8PL7UDBKsU": "ntu",
   "OlT2eE3AV_8": "food",
-  "GbJn8FCVTxU": "food",
-  "v1aEHn_JU84": "food",
+  "GbJn8FCVTxU": "ntulab",
+  "v1aEHn_JU84": "ntulab",
   "1-xdnk1ca0k": "linkou",
   "auyG9WOlIJ0": "taipei",
   "K8g0GecYTtA": "ntu",
   "mLR51UNcS0o": "ntu",
   "RJquTvudkG4": "linkou",
   "g2t9JiPRkQU": "food",
-  "g6u-mua6eyU": "food",
+  "g6u-mua6eyU": "ramen",
   "47Uwxy52QGM": "taipei",
   "fE_jtKWdE6s": "taipei",
   "qIRHvqTP9eU": "taipei",
@@ -793,7 +813,7 @@
   "o4sgI_50A7g": "ntu",
   "np4nrcAB4aI": "ntu",
   "S6ncItZwtpo": "ntu",
-  "t9SQW5zUlYw": "food",
+  "t9SQW5zUlYw": "bigcity",
   "l9L1stz1pfE": "ntu",
   "LeKn8pXxUYk": "ntu",
   "JTE9s2wQ7nQ": "ntu",
@@ -1106,7 +1126,7 @@
   "N0Y3fBQul1I": "ntu",
   "po3fmNduPQg": "ntu",
   "N49b5nXfpwI": "ntu",
-  "V3mMZ5ey6Eg": "taipei",
+  "V3mMZ5ey6Eg": "linkou",
   "eZoWXUzpI2M": "ntu",
   "w0U0KqIjyE8": "ntu",
   "4-KwlzAwHag": "ntu",

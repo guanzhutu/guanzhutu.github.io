@@ -367,6 +367,11 @@ def build_daily():
             stops = []
             for key, vids in by.items():
                 pc = places[key]
+                if pc.get("join"):   # goes into a trip's stop instead (e.g. a ramen clip -> the Ramen playlist)
+                    if kind == "daily":
+                        sort_videos(vids)
+                        JOINS.append((pc["join"], place_key(pc["place"]), vids))
+                    continue
                 if pc.get("kind", "daily") != kind:
                     continue
                 sort_videos(vids)
@@ -380,6 +385,23 @@ def build_daily():
         print(f"{pl} (daily {label['en']}): " + ", ".join(f"{places[k]['city']['en']} {len(v)}" for k, v in by.items())
               + (f"; not placed: {len(unplaced)}" if unplaced else ""))
     return out
+
+JOINS = []   # (trip playlist, place key, videos) collected by build_daily
+
+
+def apply_joins(trips):
+    for pl, place, vids in JOINS:
+        t = next((t for t in trips if t["playlist"] == pl), None)
+        st = t and next((s for s in t["stops"] if s["place"] == place), None)
+        if not st:
+            print(f"  join target {pl} / {place} not found; {len(vids)} videos left off")
+            continue
+        st["videos"] = sorted(st["videos"] + vids, key=lambda v: v[2])
+        dates = sorted(v[2] for s in t["stops"] for v in s["videos"] if v[2])
+        t.update(start=dates[0] if dates else t["start"], end=dates[-1] if dates else t["end"],
+                 count=sum(len(s["videos"]) for s in t["stops"]))
+    return trips
+
 
 def merge_by_year(trips):
     """Trips marked "by_year" (e.g. the NSRRC playlist under Daily life) are split by year, and each
@@ -410,7 +432,7 @@ def merge_by_year(trips):
 
 
 def main():
-    data = json.dumps({"trips": sorted(merge_by_year(build() + build_daily()), key=lambda x: x["start"], reverse=True)}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data = json.dumps({"trips": sorted(merge_by_year(apply_joins(build() + build_daily())), key=lambda x: x["start"], reverse=True)}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     s = SITE.read_text(encoding="utf-8")
     s, n = re.subn(r'(<script id="travel-data" type="application/json">).*?(</script>)',
                    lambda m: m.group(1) + data + m.group(2), s, count=1, flags=re.S)

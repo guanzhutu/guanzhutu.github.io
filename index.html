@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guan-Zhu Tu 凃冠竹</title>
+<title data-zh="凃冠竹">Guan-Zhu Tu</title>
 <meta name="description" content="Guan-Zhu Tu (凃冠竹) — Ph.D. student in Materials Science and Engineering at Stanford University, working on solution-derived epitaxial BiVO4 thin films for photoelectrochemistry.">
 <link rel="canonical" href="https://guanzhutu.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="google-site-verification" content="sEjg496l3jZEZYKmZXbIrcyV5A-Zuk4_mvu_zxX7WMY">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Guan-Zhu Tu 凃冠竹">
+<meta property="og:title" content="Guan-Zhu Tu">
 <meta property="og:description" content="Ph.D. student, Materials Science and Engineering, Stanford University. Epitaxial thin films and photoelectrochemistry.">
 <meta property="og:url" content="https://guanzhutu.github.io/">
 <script type="application/ld+json">
@@ -427,7 +427,7 @@
   <canvas id="lattice" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <p class="hello"><span class="en">HI, I'M</span><span class="zh">你好，我是</span></p>
-    <h1><span class="en">Guan-Zhu Tu<span class="alt">凃冠竹</span></span><span class="zh">凃冠竹<span class="alt">Guan-Zhu Tu</span></span></h1>
+    <h1><span class="en">Guan-Zhu Tu</span><span class="zh">凃冠竹<span class="alt">Guan-Zhu Tu</span></span></h1>
     <p class="role">
       <span class="en"><strong>Ph.D. Student</strong> · Materials Science &amp; Engineering · Stanford University</span>
       <span class="zh"><strong>博士生</strong> · 材料科學與工程學系 · 史丹佛大學</span>
@@ -747,6 +747,9 @@
   function setLang(l) {
     body.dataset.lang = l; root.lang = l === 'zh' ? 'zh-Hant' : 'en';
     document.getElementById('langBtn').textContent = l === 'zh' ? 'EN' : '中文';
+    const t = document.querySelector('title');   // English tab title has no Chinese name, and the other way round
+    if (!t.dataset.en) t.dataset.en = t.textContent;
+    document.title = l === 'zh' ? t.dataset.zh : t.dataset.en;
     store.set('lang', l);
   }
   setLang(store.get('lang') || 'en');

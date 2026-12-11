@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Life · Guan-Zhu Tu 凃冠竹</title>
+<title data-zh="生活 · 凃冠竹">Life · Guan-Zhu Tu</title>
 <meta name="description" content="Guan-Zhu Tu (凃冠竹) — YouTube channels and a travel map of the places I have been, with videos.">
 <link rel="canonical" href="https://guanzhutu.github.io/life.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Guan-Zhu Tu 凃冠竹">
+<meta property="og:title" content="Guan-Zhu Tu">
 <meta property="og:description" content="Ph.D. student, Materials Science and Engineering, Stanford University. Epitaxial thin films and photoelectrochemistry.">
 <meta property="og:url" content="https://guanzhutu.github.io/life.html">
 <script>
@@ -506,6 +506,9 @@
   function setLang(l) {
     body.dataset.lang = l; root.lang = l === 'zh' ? 'zh-Hant' : 'en';
     document.getElementById('langBtn').textContent = l === 'zh' ? 'EN' : '中文';
+    const t = document.querySelector('title');   // English tab title has no Chinese name, and the other way round
+    if (!t.dataset.en) t.dataset.en = t.textContent;
+    document.title = l === 'zh' ? t.dataset.zh : t.dataset.en;
     store.set('lang', l);
   }
   setLang(store.get('lang') || 'en');

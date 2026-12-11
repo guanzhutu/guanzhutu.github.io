@@ -184,7 +184,7 @@
     "en": "Taichung"
    },
    "kind": "travel",
-   "match": "^20250329_回台大|葉綠宿"
+   "match": "^20250329_回台大"
   },
   "camp": {
    "place": "TW:宜蘭縣",
@@ -1303,8 +1303,8 @@
   "-_UkPhckuh8": "ntu",
   "O6q_C87gCko": "ntu",
   "XGbJ4Z0e6OE": "cnm2025",
-  "T2rbruT0d5c": "taichung",
-  "SxaDaxcyMnY": "taichung",
+  "T2rbruT0d5c": "cnm2025",
+  "SxaDaxcyMnY": "cnm2025",
   "rN_u7xT5j8E": "ntulab",
   "LaSN5u6KS3o": "ntulab",
   "q3W050CQ5hM": "taipei",

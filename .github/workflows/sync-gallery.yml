@@ -1,0 +1,49 @@
+name: Sync photo gallery
+
+# Rebuilds gallery.html from the shared Google Drive "Gallery" folder every day:
+# new photos are downloaded, shrunk to webp with all metadata (EXIF, GPS) removed, and committed.
+on:
+  schedule:
+    - cron: "30 10 * * *"   # daily 10:30 UTC, after the YouTube sync
+  workflow_dispatch:         # "Run workflow" button on the Actions tab
+  push:
+    branches: [main]
+    paths:
+      - tools/update_gallery.py
+      - .github/workflows/sync-gallery.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-gallery
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: pip install --upgrade gdown pillow pillow-heif
+
+      - name: Rebuild gallery
+        run: python tools/update_gallery.py
+
+      - name: Commit if changed
+        run: |
+          git add -A gallery.html tools/gallery.json images/gallery 2>/dev/null || git add gallery.html tools/gallery.json
+          if git diff --cached --quiet; then
+            echo "Gallery unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync photo gallery with Google Drive"
+          git pull --rebase
+          git push

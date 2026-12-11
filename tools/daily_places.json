@@ -176,6 +176,15 @@
     "en": "Chem Meeting"
    }
   },
+  "taichung": {
+   "place": "TW:臺中市",
+   "city": {
+    "zh": "台中",
+    "en": "Taichung"
+   },
+   "kind": "travel",
+   "match": "^20250329_回台大"
+  },
   "camp": {
    "place": "TW:宜蘭縣",
    "city": {
@@ -788,7 +797,7 @@
   "Tf4gnp3Mr7w": "ntu",
   "hyngjzAUSuQ": "ntulab",
   "qN1mrD_G8Ak": "ntu",
-  "uLoAGd3-9do": "ntu",
+  "uLoAGd3-9do": "taichung",
   "9GDpsLHs9eQ": "ntu",
   "ozEEGosukj0": "taipei",
   "Cs9LeswvwIM": "ntu",
@@ -1268,20 +1277,20 @@
   "oqd_klM-cCM": "ntulab",
   "OyLILSSo2z0": "taipei",
   "pD7qUm6uRG4": "ntu",
-  "czjHlSE9pbs": "ntu",
+  "czjHlSE9pbs": "ntulab",
   "usoxj3xelAI": "ntu",
   "jZBX4SzP4uE": "ntu",
   "Q0hAz9W0jSA": "ntu",
-  "HzyI6TINheM": "ntu",
+  "HzyI6TINheM": "ntulab",
   "GKR5E9gYL0s": "ntu",
-  "oBbE1zb2kTM": "ntu",
+  "oBbE1zb2kTM": "ntulab",
   "NG63KJ2TgzU": "ntu",
-  "D7GyY2xWkzE": "ntu",
-  "JEqIC9lqj_I": "ntu",
-  "nWB-uy390M0": "ntu",
-  "NRgLb_pKB20": "ntu",
-  "17KN-jwX-Y4": "ntu",
-  "_kgFRL58Z8U": "ntu",
+  "D7GyY2xWkzE": "ntulab",
+  "JEqIC9lqj_I": "ntulab",
+  "nWB-uy390M0": "ntulab",
+  "NRgLb_pKB20": "ntulab",
+  "17KN-jwX-Y4": "ntulab",
+  "_kgFRL58Z8U": "ntulab",
   "V9TYpROATkY": "ntu",
   "L7a3KcbxgT4": "ntu",
   "1DN5qZZqKgY": "ntu",

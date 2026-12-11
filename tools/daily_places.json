@@ -190,6 +190,57 @@
    },
    "kind": "travel",
    "match": "清明返鄉"
+  },
+  "yuanlin": {
+   "place": "TW:彰化縣",
+   "city": {
+    "zh": "員林",
+    "en": "Yuanlin"
+   },
+   "lat": 23.959,
+   "lon": 120.5704,
+   "kind": "travel",
+   "match": "員林|Yuanlin"
+  },
+  "hscamp": {
+   "place": "TW:新北市",
+   "city": {
+    "zh": "高中露營",
+    "en": "High school camping"
+   },
+   "kind": "travel",
+   "match": "高中露營"
+  },
+  "zikeshe": {
+   "place": "TW:宜蘭縣",
+   "city": {
+    "zh": "自科社遊",
+    "en": "Science club trip"
+   },
+   "kind": "travel",
+   "match": "自科社遊"
+  },
+  "fju": {
+   "place": "TW:新北市",
+   "city": {
+    "zh": "ACS 研究生研討會（輔大）",
+    "en": "ACS Graduate Student Conference (FJU)"
+   },
+   "lat": 25.036,
+   "lon": 121.432,
+   "kind": "travel",
+   "match": "ACS Graduate Student Conference"
+  },
+  "tpe_airport": {
+   "place": "TW:桃園市",
+   "city": {
+    "zh": "桃園機場",
+    "en": "Taoyuan Airport"
+   },
+   "lat": 25.0797,
+   "lon": 121.2342,
+   "kind": "travel",
+   "match": "桃園機場|Taoyuan Airport|飛機場"
   }
  },
  "playlists": {
@@ -656,10 +707,10 @@
   "wFmwxG9WTAI": "ntu",
   "eLSSUhF4FJ0": "taipei",
   "2DyZEBdlXcE": "taipei",
-  "fZ24l_y1eHw": "",
+  "fZ24l_y1eHw": "hscamp",
   "HMGCM0S8zt8": "linkou",
-  "bs6Qk2l-P3Q": "",
-  "8WgED2ssbfw": "",
+  "bs6Qk2l-P3Q": "zikeshe",
+  "8WgED2ssbfw": "zikeshe",
   "fE5q2luS1_I": "linkou",
   "udhDJZNcCVY": "linkou",
   "4SeXGQNOvKk": "camp",
@@ -681,11 +732,11 @@
   "OlT2eE3AV_8": "food",
   "GbJn8FCVTxU": "food",
   "v1aEHn_JU84": "food",
-  "1-xdnk1ca0k": "",
+  "1-xdnk1ca0k": "linkou",
   "auyG9WOlIJ0": "taipei",
   "K8g0GecYTtA": "ntu",
-  "mLR51UNcS0o": "",
-  "RJquTvudkG4": "",
+  "mLR51UNcS0o": "ntu",
+  "RJquTvudkG4": "linkou",
   "g2t9JiPRkQU": "food",
   "g6u-mua6eyU": "food",
   "47Uwxy52QGM": "taipei",
@@ -730,7 +781,7 @@
   "q-nW-1ysXFw": "ntu",
   "ui1rtwVxTHc": "ntu",
   "N-gE1sI63OI": "food",
-  "8_ohKb1BuZw": "",
+  "8_ohKb1BuZw": "cgu",
   "fqnA5glunaQ": "cnm2023",
   "O1PcZJGFdFI": "food",
   "anciCyMC_6U": "ntu",
@@ -748,7 +799,7 @@
   "aMpPgXlu5Uo": "ntu",
   "iv8KvcegI8c": "food",
   "lb6aWH-0uOs": "ntu",
-  "sX8q0k7A7cA": "",
+  "sX8q0k7A7cA": "yuanlin",
   "IU1Gsz7Rjlo": "ntu",
   "WbcGC8gRdZw": "ntu",
   "r5x3QFcLeCI": "ntu",
@@ -827,8 +878,8 @@
   "-GKi3KE3ERE": "linkou",
   "l6_O2XhsJeg": "linkou",
   "FsSCmaLho48": "ntu",
-  "62dn_8ZZAfs": "",
-  "jbCwmI2b4NM": "",
+  "62dn_8ZZAfs": "ntu",
+  "jbCwmI2b4NM": "ntu",
   "kEc6Edh-KTI": "ntu",
   "UtoD_MYoVaM": "ntu",
   "vi67gnXK6es": "ntu",
@@ -1045,12 +1096,12 @@
   "yTZsForPQ3Q": "ntu",
   "6FeMEoNM8yM": "ntu",
   "4fZXkuRDZRc": "ntu",
-  "7dETXPv8x3g": "",
+  "7dETXPv8x3g": "ntu",
   "dSk-7jP0ZUo": "ntu",
   "N268KDxLVKI": "ntu",
   "u9mY2baHUow": "ntu",
   "55jFP5dPrKY": "food",
-  "rPMPCoKKuP8": "",
+  "rPMPCoKKuP8": "cgu",
   "mJj3ieuWhSw": "unboxing",
   "EnohhJe01Jo": "ntu",
   "pcucDeYnqaM": "ntu",
@@ -1083,13 +1134,13 @@
   "EiJS78q0YYg": "ntu",
   "6B6h0loKvjA": "ntu",
   "EqMhVudl1e8": "ntu",
-  "eAUyB4ZdkTM": "",
+  "eAUyB4ZdkTM": "ntulab",
   "OsOcZlXOsj8": "ntu",
   "FbdJhiZ_cBc": "ntu",
   "d90OG1VaPgU": "ntu",
   "VhQ0lx8JIf4": "ntu",
   "SnzK84ooP_U": "ntu",
-  "SrhARqBZGGY": "",
+  "SrhARqBZGGY": "tpe_airport",
   "O8IfszIYnxo": "ntu",
   "CP4Sz-Y3edY": "ntu",
   "Wl19avYv_Bg": "ntu",
@@ -1110,7 +1161,7 @@
   "vLi4MyOjkF8": "ntu",
   "4Pt1fFYzE-I": "ntu",
   "io776636qNE": "ntu",
-  "8Vp7oJe3n2w": "",
+  "8Vp7oJe3n2w": "fju",
   "btFsCJOC26c": "ntu",
   "vwfBALBGaNU": "ntu",
   "bzMz5QIfvvc": "ntu",
@@ -1125,7 +1176,7 @@
   "9jEQYsVHhMg": "ntu",
   "oqd_klM-cCM": "ntu",
   "OyLILSSo2z0": "taipei",
-  "pD7qUm6uRG4": "",
+  "pD7qUm6uRG4": "ntu",
   "czjHlSE9pbs": "ntu",
   "usoxj3xelAI": "ntu",
   "jZBX4SzP4uE": "ntu",

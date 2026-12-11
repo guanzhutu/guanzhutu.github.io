@@ -132,7 +132,7 @@
     "zh": "吃飯",
     "en": "Food"
    },
-   "match": "皮蛋拌麵|金大鋤|導生宴|海底撈|Sushiro|洋庭坊|鷹流|新馬辣|早餐屋|沾麵|聚餐"
+   "match": "金大鋤|導生宴|海底撈|Sushiro|洋庭坊|鷹流|新馬辣|早餐屋|沾麵|聚餐"
   },
   "cnm2023": {
    "place": "TW:高雄市",
@@ -822,12 +822,12 @@
   "fqnA5glunaQ": "cnm2023",
   "O1PcZJGFdFI": "food",
   "anciCyMC_6U": "ntu",
-  "-pmfts9qwlw": "food",
-  "StCcwqD-f2o": "food",
-  "_KGzYGbAMrE": "food",
-  "CPsuurnmaQA": "food",
-  "SqWbu5D6S1Y": "food",
-  "oT3dEdra0uA": "food",
+  "-pmfts9qwlw": "ntu",
+  "StCcwqD-f2o": "ntu",
+  "_KGzYGbAMrE": "ntu",
+  "CPsuurnmaQA": "ntu",
+  "SqWbu5D6S1Y": "ntu",
+  "oT3dEdra0uA": "ntu",
   "lWJfEqXfjDo": "ntu",
   "MQEOry9eEWA": "ntu",
   "iejYR0j3-TQ": "ntu",

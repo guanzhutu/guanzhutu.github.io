@@ -46,6 +46,16 @@ COVER = re.compile(r"^\s*(cover|封面)", re.I)   # the event card / carousel pi
 CAMERA_NAME = re.compile(r"^(IMG|DSC|DSCN|DSCF|PXL|MVIMG|P|DJI|GOPR|Screenshot)?[_\-\s]?\d[\d_\-\s.]*(~\d+)?$", re.I)
 
 
+SEQ_SUFFIX = re.compile(r"[\s_\-]+\d{1,3}$")   # "嘉義教育旅行_8" -> "嘉義教育旅行"
+
+
+def _days(a, b):
+    try:
+        return abs((date.fromisoformat(b[:10]) - date.fromisoformat(a[:10])).days)
+    except ValueError:
+        return 999
+
+
 DATE_IN_NAME = re.compile(r"^\s*((?:19|20)\d{2})(?:[-_.]?(\d{2}))?(?:[-_.]?(\d{2}))?(?=[\s_\-]|$)[\s_\-]*")
 
 
@@ -159,12 +169,30 @@ def main():
         print("  removed:", state.pop(gone)["name"])
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
-    events = {}   # a folder is one event; a loose photo is an event of its own
+    # A folder is one event. Loose photos named "<date>_<title>_<n>" with the same title and dates
+    # at most 7 days apart are one event too (2017-10-17_嘉義教育旅行_2 ... 2017-10-21_嘉義教育旅行_12);
+    # any other loose photo is an event of its own.
+    events, loose = {}, []
     for pid, e in state.items():
-        key = e["folder"] or "\0" + pid
-        ev = events.setdefault(key, {"src": e["folder"] or e["name"], "photos": []})
-        ev["photos"].append({"id": pid, "w": e["w"], "h": e["h"], "d": e["date"],
-                             "cover": bool(COVER.match(e["name"]))})
+        photo = {"id": pid, "w": e["w"], "h": e["h"], "d": e["date"], "cover": bool(COVER.match(e["name"]))}
+        if e["folder"]:
+            events.setdefault(e["folder"], {"src": e["folder"], "photos": []})["photos"].append(photo)
+            continue
+        base = SEQ_SUFFIX.sub("", e["name"])
+        ndate, title = title_of(base)
+        if title is None:
+            events["\0" + pid] = {"src": e["name"], "photos": [photo]}
+        else:
+            loose.append((title["zh"], ndate or e["date"] or "", base, photo))
+    loose.sort(key=lambda x: (x[0], x[1]))
+    run = None
+    for zh, d, base, photo in loose:
+        if run and run["zh"] == zh and d and run["last"] and _days(run["last"], d) <= 7:
+            run["ev"]["photos"].append(photo); run["last"] = d
+            continue
+        ev = {"src": base, "photos": [photo]}
+        events["\1" + photo["id"]] = ev
+        run = {"zh": zh, "last": d, "ev": ev}
     trips, by_day = map_links()
     data = []
     for ev in events.values():

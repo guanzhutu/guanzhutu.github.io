@@ -40,6 +40,8 @@ PAGE = ROOT / "gallery.html"
 LIFE = ROOT / "life.html"   # travel-map data, to link an event to its videos
 OUT = ROOT / "images" / "gallery"
 STATE = ROOT / "tools" / "gallery.json"
+TITLES_EN = ROOT / "tools" / "gallery_titles.json"   # Chinese title -> English, for files named without "| English"
+CJK = re.compile(r"[\u3400-\u9fff]")
 EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".tif", ".tiff"}
 BIG, THUMB = 1800, 520   # long edge, px
 COVER = re.compile(r"^\s*(cover|封面)", re.I)   # the event card / carousel picture of a folder
@@ -194,9 +196,19 @@ def main():
         events["\1" + photo["id"]] = ev
         run = {"zh": zh, "last": d, "ev": ev}
     trips, by_day = map_links()
+    try:
+        en_of = json.loads(TITLES_EN.read_text(encoding="utf-8"))
+    except Exception:
+        en_of = {}
+    missing = set()
     data = []
     for ev in events.values():
         date, title = title_of(ev["src"])
+        if title and title["en"] == title["zh"] and CJK.search(title["zh"]):   # no English given in the name
+            if title["zh"] in en_of:
+                title["en"] = en_of[title["zh"]]
+            else:
+                missing.add(title["zh"])
         # the cover (a file named "cover…" / "封面…") first, then by date; otherwise the earliest photo leads
         photos = sorted(ev["photos"], key=lambda p: (not p.pop("cover"), p["d"] or "9999", p["id"]))
         if not date:
@@ -208,6 +220,8 @@ def main():
             item["m"] = link
         data.append(item)
     data.sort(key=lambda x: x["d"], reverse=True)   # newest event first
+    if missing:
+        print("No English title (add to tools/gallery_titles.json):", ", ".join(sorted(missing)))
 
     html = PAGE.read_text(encoding="utf-8")
     blob = json.dumps({"events": data}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

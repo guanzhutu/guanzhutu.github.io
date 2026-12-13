@@ -1,0 +1,12 @@
+{
+ "_note": "English names for gallery titles that are only in Chinese. Key = Chinese title as shown on the site (file name without date and _number), value = English. A file name with '中文 | English' wins over this table.",
+ "暑期活動": "Summer activities",
+ "畢業舞會": "Graduation prom",
+ "運動會": "Sports day",
+ "班級合照": "Class photo",
+ "新詩朗誦比賽": "Poetry recitation contest",
+ "嘉義教育旅行": "Chiayi school trip",
+ "戶外活動合照": "Outdoor activity",
+ "實彈射擊體驗": "Live-fire shooting experience",
+ "啦啦隊比賽": "Cheerleading competition"
+}

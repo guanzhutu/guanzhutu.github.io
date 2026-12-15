@@ -144,6 +144,10 @@ TEMPLATE = r"""<!doctype html>
   .cat li a:hover { background: color-mix(in srgb, var(--c) 9%, transparent); }
   .cat li a:hover::after { opacity: 1; }
   .nohit { color: var(--muted); margin-top: 24px; }
+  .dmvframe { display: block; width: 100%; height: calc(100vh - 170px); height: calc(100dvh - 170px); min-height: 480px; margin-top: 18px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .dmvmsg { color: var(--muted); margin-top: 28px; }
+  .pfilter[hidden] { display: none; }
   #content table { border-collapse: collapse; } #content td, #content th { border: 1px solid var(--line); padding: 6px 10px; }
 </style>
 </head>
@@ -183,7 +187,7 @@ TEMPLATE = r"""<!doctype html>
     if (dEl && views) {   // course list (JSON) -> cards, grouped by type or by semester
       const D = JSON.parse(dEl.textContent);
       const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-      const row = x => `<li><a href="https://drive.google.com/drive/folders/${encodeURIComponent(x.id)}?usp=drive_link" target="_blank" rel="noopener"><span class="cn">${esc(x.zh)}<small>${esc(x.en)}</small></span></a></li>`;
+      const row = x => x.view ? `<li><a href="#${esc(x.view)}" data-goto="${esc(x.view)}"><span class="cn">${esc(x.zh)}<small>${esc(x.en)}</small></span></a></li>` : `<li><a href="https://drive.google.com/drive/folders/${encodeURIComponent(x.id)}?usp=drive_link" target="_blank" rel="noopener"><span class="cn">${esc(x.zh)}<small>${esc(x.en)}</small></span></a></li>`;
       const card = (zh, en, icon, c, items) => `<div class="cat" data-c="${esc(c)}"><h3><span class="ci">${esc(icon)}</span><span class="ct">${esc(zh)}<small>${esc(en)}</small></span><small class="cc">${items.length}</small></h3><ul>${items.map(row).join('')}</ul></div>`;
       const group = (list, key) => { const out = []; list.forEach(g => { let t = out.find(t => t.zh === g[key][0]); if (!t) out.push(t = { zh: g[key][0], en: g[key][1], cards: [] }); t.cards.push(g.html); }); return out; };
       const tiers = ts => ts.map(t => `<section class="tier"><h2>${esc(t.zh)} <span>${esc(t.en)}</span></h2><div class="cats">${t.cards.join('')}</div></section>`).join('');
@@ -192,16 +196,48 @@ TEMPLATE = r"""<!doctype html>
         type: () => tiers(group(D.cats.map(c => ({ t: [c.tier, c.tier_en], html: card(c.zh, c.en, c.icon, c.c, D.courses.filter(x => x.cat === c.zh)) })), 't')),
         sem: () => tiers(group(D.sems.map(s => ({ s, items: D.courses.filter(x => x.sem.includes(s.k)) })).filter(g => g.items.length)
           .map(g => ({ y: g.s.year, html: card(g.s.zh, g.s.en, '📅', YC[g.s.k.slice(0, 2)] || 'app', g.items) })), 'y')),
+        dmv: () => '<p class="dmvmsg">題庫載入中… · Loading the quiz…</p>',
+      };
+      let quiz = null;   // DMV quiz: dmv/data.bin is encrypted with this same key (tools/lock_dmv.py); loaded only when its tab is opened
+      const loadQuiz = async () => {
+        if (!quiz) quiz = (async () => {
+          const r = await fetch('dmv/data.bin', { cache: 'no-cache' });
+          if (!r.ok) throw new Error('fetch');
+          const buf = new Uint8Array(await r.arrayBuffer());
+          if (new TextDecoder().decode(buf.subarray(0, 4)) !== 'DMV1' || buf.subarray(8, 24).some((b, i) => b !== bytes(SALT)[i])) throw new Error('relock');
+          const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+          const plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(24, 36) }, key, buf.subarray(36)));
+          const n = new DataView(plain.buffer, plain.byteOffset, 4).getUint32(0);
+          const M = JSON.parse(new TextDecoder().decode(plain.subarray(4, 4 + n)));
+          const url = {}, img = {};
+          for (const [name, mime, off, len] of M.files) url[name] = URL.createObjectURL(new Blob([plain.subarray(4 + n + off, 4 + n + off + len)], { type: mime }));
+          Object.keys(url).forEach(k => { if (k.startsWith('img/')) img[k.slice(4)] = url[k]; });
+          return M.app.replace(M.patch[0], '(' + JSON.stringify(img) + ')[p.split("/").pop()]').replace(M.patch[1], 'fetch(' + JSON.stringify(url['questions.json']) + ')');
+        })();
+        try {
+          const app = await quiz;
+          if (!views.querySelector('.dmvmsg')) return;   // switched away meanwhile
+          const f = document.createElement('iframe');
+          f.className = 'dmvframe'; f.title = '加州駕照刷題 · DMV quiz'; f.srcdoc = app;
+          views.innerHTML = ''; views.appendChild(f);   // (not replaceChildren: missing before iOS 14)
+        } catch (e) {
+          quiz = null;
+          const m = views.querySelector('.dmvmsg');
+          if (m) m.textContent = e.message === 'relock' ? '題庫需要重新上鎖（python tools/lock_dmv.py）· Quiz needs to be re-locked' : '題庫載入失敗，請重新整理 · Could not load the quiz, please reload';
+        }
       };
       const btns = $('content').querySelectorAll('.pview button');
       const show = v => {
         if (!render[v]) v = 'type';
         views.innerHTML = render[v]();
+        const pf = $('content').querySelector('.pfilter'); if (pf) pf.hidden = v === 'dmv';
+        if (v === 'dmv') loadQuiz();
         btns.forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
         try { localStorage.setItem('private-view', v); } catch (e) {}
         const q = $('content').querySelector('.pfilter'); if (q && q.value) q.dispatchEvent(new Event('input'));
       };
       btns.forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+      views.addEventListener('click', e => { const a = e.target.closest('[data-goto]'); if (a) { e.preventDefault(); show(a.dataset.goto); scrollTo(0, 0); } });
       let v0 = 'type'; try { v0 = localStorage.getItem('private-view') || 'type'; } catch (e) {}
       show(v0);
     }

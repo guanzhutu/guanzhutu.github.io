@@ -148,6 +148,7 @@ TEMPLATE = r"""<!doctype html>
     border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
   .dmvmsg { color: var(--muted); margin-top: 28px; }
   .pfilter[hidden] { display: none; }
+  .pview button[data-view=dmv] { display: none; }   /* the quiz is opened from its card under 其他 · Other */
   #content table { border-collapse: collapse; } #content td, #content th { border: 1px solid var(--line); padding: 6px 10px; }
 </style>
 </head>

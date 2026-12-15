@@ -222,6 +222,10 @@ def main():
     data.sort(key=lambda x: x["d"], reverse=True)   # newest event first
     if missing:
         print("No English title (add to tools/gallery_titles.json):", ", ".join(sorted(missing)))
+    from attention import write_section
+    todo = [f"{zh} — no English title (add to tools/gallery_titles.json, or name the file '中文 | English')" for zh in sorted(missing)]
+    todo += [f"Photo from {x['d'] or 'unknown date'} has no title (rename it on Drive like 2019-07-08_活動名稱_1.jpg)" for x in data if not x["t"]]
+    write_section("gallery", "Gallery photos to name", todo)
 
     html = PAGE.read_text(encoding="utf-8")
     blob = json.dumps({"events": data}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

@@ -12,6 +12,7 @@ on:
       - tools/update_manuals.py
       - tools/update_travel.py
       - tools/travel_trips.json
+      - tools/attention.py
       - .github/workflows/sync-manuals.yml
 
 permissions:
@@ -48,6 +49,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html life.html tools/manuals_titles.json tools/travel_cache.json
+          git add index.html life.html tools/manuals_titles.json tools/travel_cache.json tools/needs_attention.md
           git commit -m "Sync Lab Manuals and travel map with YouTube playlists"
+          git pull --rebase
           git push

@@ -295,6 +295,7 @@ def build():
             if stop is None:
                 if not t.get("only_matched"):
                     print(f"  no stop matched, skipped: {title}")
+                    UNPLACED.append(f"{name}: {title} — https://youtu.be/{v['id']} (add an id or match to its stop in travel_trips.json)")
                 continue
             if date:
                 dates.append(date)   # only videos on the map count for the trip dates
@@ -361,6 +362,7 @@ def build_daily():
             if not key:
                 if key is None:
                     unplaced.append(title)
+                    UNPLACED.append(f"日常 {label['zh']}: {title} — https://youtu.be/{v['id']} (add to daily_places.json videos)")
                 continue
             by.setdefault(key, []).append([v["id"], shown, date, same_day_order(title, pos)])
         for kind, name in (("daily", {"zh": "日常 " + label["zh"], "en": "Daily life " + label["en"]}),
@@ -389,6 +391,7 @@ def build_daily():
     return out
 
 JOINS = []   # (trip playlist, place key, videos) collected by build_daily
+UNPLACED = []   # clips the map could not place -> tools/needs_attention.md
 
 
 def apply_joins(trips):
@@ -441,6 +444,8 @@ def main():
     assert n == 1, "travel-data block not found in life.html"
     SITE.write_text(s, encoding="utf-8")
     print(f"Updated {SITE.name}")
+    from attention import write_section
+    write_section("travel", "Clips not on the Travel Map", UNPLACED)
 
 if __name__ == "__main__":
     main()

@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - tools/update_gallery.py
+      - tools/attention.py
       - .github/workflows/sync-gallery.yml
 
 permissions:
@@ -37,7 +38,7 @@ jobs:
 
       - name: Commit if changed
         run: |
-          git add -A gallery.html tools/gallery.json images/gallery 2>/dev/null || git add gallery.html tools/gallery.json
+          git add -A gallery.html tools/gallery.json tools/needs_attention.md images/gallery 2>/dev/null || git add gallery.html tools/gallery.json tools/needs_attention.md
           if git diff --cached --quiet; then
             echo "Gallery unchanged."
             exit 0

@@ -12,6 +12,7 @@ on:
       - tools/update_manuals.py
       - tools/update_travel.py
       - tools/travel_trips.json
+      - tools/daily_places.json
       - tools/attention.py
       - .github/workflows/sync-manuals.yml
 

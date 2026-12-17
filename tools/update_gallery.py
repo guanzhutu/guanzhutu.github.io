@@ -221,6 +221,8 @@ def main():
         ndate, title = title_of(base)
         d = ndate or e["date"] or ""
         per = next((x for x in periods if d and x["from"] <= d[:10] <= x["to"]), None)
+        if title and (per or title["zh"] in daily_titles or DAILY_NAME.match(title["zh"])) and not DAILY_NAME.match(title["zh"]):
+            photo["c"] = dict(title)   # shown with the photo in the viewer: what this picture is about
         if per:
             events.setdefault("\3" + per["zh"], {"period": per, "photos": []})["photos"].append(photo)
         elif title is None or title["zh"] in daily_titles or DAILY_NAME.match(title["zh"]):
@@ -242,7 +244,25 @@ def main():
     date_today = TODAY
     auto_before = json.dumps(en_of, sort_keys=True)
     data = []
+    def english(t):
+        """English for a Chinese-only title: the table, else machine translation (saved to the table)."""
+        if t["en"] != t["zh"] or not CJK.search(t["zh"]):
+            return t
+        if t["zh"] not in en_of:
+            en = translate(t["zh"])
+            if en:
+                en_of[t["zh"]] = en
+                en_of.setdefault("_auto", {})[t["zh"]] = date_today
+                print(f"  auto-translated: {t['zh']} -> {en}")
+        if t["zh"] in en_of:
+            t["en"] = en_of[t["zh"]]
+        else:
+            missing.add(t["zh"])
+        return t
     for ev in events.values():
+        for ph in ev["photos"]:
+            if ph.get("c"):
+                ph["c"] = english(ph["c"])
         if ev.get("period"):
             per = ev["period"]
             photos = sorted(ev["photos"], key=lambda p: (not p.pop("cover"), p["d"] or "9999", p["id"]))

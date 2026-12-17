@@ -16,7 +16,13 @@
   "902班級拼貼",
   "戶外活動合照",
   "圖書館",
-  "建國中學"
+  "建國中學",
+  "運動會",
+  "新詩朗誦比賽",
+  "實彈射擊體驗",
+  "啦啦隊比賽",
+  "畢業舞會",
+  "暑期活動"
  ],
  "教師節卡片": "Teacher's Day cards",
  "會考倒數": "Countdown to the high school entrance exam",
@@ -27,5 +33,10 @@
    "zh": "林口國中",
    "en": "LKJH · Linkou Junior High School"
   }
- ]
+ ],
+ "同學生活照": "With classmates",
+ "班級跳躍合照": "Class jump photo",
+ "902班級拼貼": "Class 902 collage",
+ "圖書館": "Library",
+ "建國中學": "Jianguo High School"
 }

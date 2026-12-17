@@ -81,21 +81,45 @@ def title_of(name):
 GRADE = re.compile(r"^(?:(?:國|高|大|碩|博)[一二三四五六](?:上|下)?(?:暑假|寒假)?|(?:國|高|大|碩|博)?(?:暑假|寒假)|畢業暑假)$")
 
 
-def parse_name(stem):
-    """'2020-08-12_大一暑假_JU遊_海邊日出' -> ('2020-08-12', 'JU遊', '海邊日出').
-    The school-year word (大一暑假, 高三, 畢業暑假 ...) is dropped, the next part is the event and the
-    rest describes the photo; a trailing number (_2) only keeps names unique. Names without a
-    school-year word keep the older rule: the whole name is the event ('嘉義教育旅行_8')."""
-    if CAMERA_NAME.match(stem):
-        return "", None, None
+SCHOOL_YEAR = re.compile(r"^\s*((?:19|20)\d{2})\s*[-–~]\s*(?:19|20)\d{2}(?=[\s_\-]|$)[\s_\-]*")
+
+
+def name_date(stem):
+    """Date at the start of a name -> ('2017-09-03' / '2017-09' / '2017', rest of the name).
+    A school year '2016-2017' counts as its first year; impossible months / days are dropped."""
+    m = SCHOOL_YEAR.match(stem)
+    if m:
+        return m.group(1), stem[m.end():]
     m = DATE_IN_NAME.match(stem)
-    date = "-".join(x for x in m.groups() if x) if m else ""
-    rest = SEQ_SUFFIX.sub("", stem[m.end():] if m else stem).strip(" _-")
+    if not m:
+        return "", stem
+    y, mo, dd = m.groups()
+    if mo and not 1 <= int(mo) <= 12:
+        mo = dd = None
+    if dd and not 1 <= int(dd) <= 31:
+        dd = None
+    return "-".join(x for x in (y, mo, dd) if x), stem[m.end():]
+
+
+def parse_name(stem):
+    """'2020-08-12_大一暑假_JU遊_海邊日出' -> ('2020-08-12', 'JU遊', '海邊日出', '大').
+    The school-year word (大一暑假, 高三, 畢業暑假 ...) is not shown; it only tells the school stage
+    (國 / 高 / 大) for photos dated by year alone. The next part is the event, the rest describes the
+    photo, and a trailing number (_2) only keeps names unique. Without a school-year word the first
+    part is the event ('2017-09_台南教育旅行_水晶教堂'); '中文 | English' names keep the older rule."""
+    if CAMERA_NAME.match(stem):
+        return "", None, None, None
+    date, rest = name_date(stem)
+    rest = SEQ_SUFFIX.sub("", rest).strip(" _-")
     parts = [x.strip() for x in rest.split("_") if x.strip()]
-    if len(parts) >= 2 and GRADE.match(parts[0]) and "|" not in rest:
-        return date, parts[1], " · ".join(parts[2:]) or None
-    _, title = title_of(rest)
-    return date, title, None   # title is a {zh, en} dict here (or None)
+    stage = None
+    if len(parts) >= 2 and GRADE.match(parts[0]):
+        word = parts.pop(0)
+        stage = word[0] if word[0] in "國高大碩博" else None
+    if "|" in rest or not parts:
+        _, title = title_of(rest)
+        return date, title, None, stage   # title is a {zh, en} dict here (or None)
+    return date, parts[0], " · ".join(parts[1:]) or None, stage
 
 
 def map_links():
@@ -179,7 +203,7 @@ def save(im, path, edge, quality):
 
 def main():
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
-    seen = set()
+    seen, failed = set(), []
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         # listing only; gdown still creates the folder tree under output, so keep it in tmp
@@ -195,9 +219,19 @@ def main():
             if entry:   # already processed: only follow renames / moves
                 entry.update(folder=folder, name=stem)
                 continue
+            done = OUT / f"{f.id}.webp"
+            if done.exists() and (OUT / f"{f.id}_t.webp").exists():   # processed by a run that stopped early
+                with Image.open(done) as im0:
+                    state[f.id] = {"folder": folder, "name": stem, "date": photo_date(im0, stem), "w": im0.width, "h": im0.height}
+                continue
             src = Path(tmp) / (f.id + Path(f.path).suffix.lower())
-            if not gdown.download(id=f.id, output=str(src), quiet=True):
-                print("  download failed:", f.path)
+            try:
+                ok = gdown.download(id=f.id, output=str(src), quiet=True)
+            except Exception as e:   # Drive refuses now and then (too many requests); the next run tries again
+                ok = False
+                print("  download refused:", f.path, type(e).__name__)
+            if not ok:
+                failed.append(f.path)
                 continue
             try:
                 with Image.open(src) as im0:
@@ -215,6 +249,8 @@ def main():
             p.unlink(missing_ok=True)
         print("  removed:", state.pop(gone)["name"])
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    if failed:
+        print(f"  {len(failed)} photo(s) not downloaded this time; the next run tries again")
 
     # A folder is one event. Loose photos are named "<date>_<年級>_<活動>_<說明>_<n>"
     # (2020-08-12_大一暑假_JU遊_海邊日出) or the older "<date>_<活動>_<n>" (2017-10-17_嘉義教育旅行_2).
@@ -233,10 +269,19 @@ def main():
     # inside it, cards work as usual (themed events, plus one 日常照片 card per year).
     periods = en_of.get("_periods", [])
     events, loose = {}, []
-    def period_of(d):
-        return next((k for k, x in enumerate(periods) if d and x["from"] <= d[:10] <= x["to"]), -1)
-    def to_daily(photo, d):
-        year, pi = d[:4] or "—", period_of(d)   # 2016 photos before / after the summer belong to different periods
+    def period_of(d, stage=None):
+        if stage:   # 高一 etc. decides, so a photo dated "2016" alone still lands in the right period
+            k = next((k for k, x in enumerate(periods) if x.get("stage") == stage), -1)
+            if k >= 0:
+                return k
+        return next((k for k, x in enumerate(periods) if d and x["from"][:len(d)] <= d[:10] <= x["to"]), -1)
+    def near(a, b):   # same event if at most 7 days apart; dates given as a month or a year only must match
+        if len(a) < 10 or len(b) < 10:
+            n = min(len(a), len(b))
+            return a[:n] == b[:n]
+        return _days(a, b) <= 7
+    def to_daily(photo, d, pi):
+        year = d[:4] or "—"   # 2016 photos before / after the summer belong to different periods
         events.setdefault(f"\2{year}\0{pi}", {"daily": year, "per": pi, "photos": []})["photos"].append(photo)
     for pid, e in state.items():
         photo = {"id": pid, "w": e["w"], "h": e["h"], "d": e["date"], "cover": bool(COVER.match(e["name"]))}
@@ -244,42 +289,47 @@ def main():
         if folder:
             events.setdefault(folder, {"src": folder, "photos": []})["photos"].append(photo)
             continue
-        ndate, event, desc = parse_name(e["name"])
+        ndate, event, desc, stage = parse_name(e["name"])
         d = ndate or e["date"] or ""
+        photo["d"] = d
+        pi = period_of(d, stage)
         if isinstance(event, dict):   # older names: {zh, en}
             if event["en"] != event["zh"]:
                 photo["t"] = event   # English given in the name ("中文 | English")
             event = event["zh"]
         if event is None or DAILY_NAME.match(event):
-            to_daily(photo, d)
+            to_daily(photo, d, pi)
         elif event in daily_titles:
             photo["c"] = [event] + ([desc] if desc else [])   # what this picture is about, shown in the viewer
-            to_daily(photo, d)
+            to_daily(photo, d, pi)
         else:
             if desc:
                 photo["c"] = [desc]
-            loose.append((event, d, photo))
+            loose.append((event, d, photo, pi))
     # photos of one event uploaded at different times: same event name, at most 7 days apart
     loose.sort(key=lambda x: (x[0], x[1]))
     runs, run = [], None
-    for event, d, photo in loose:
-        if run and run["event"] == event and d and run["last"] and _days(run["last"], d) <= 7:
+    for event, d, photo, pi in loose:
+        if run and run["event"] == event and d and run["last"] and near(run["last"], d):
             run["photos"].append((d, photo)); run["last"] = d
         else:
-            run = {"event": event, "last": d, "photos": [(d, photo)]}
+            run = {"event": event, "last": d, "photos": [(d, photo)], "per": pi}
             runs.append(run)
     for r in runs:
         d0 = min((d for d, _ in r["photos"] if d), default="")
-        if len(r["photos"]) == 1 and period_of(d0) >= 0:   # a lone photo in the school years: into that year's 日常照片
+        if len(r["photos"]) == 1 and r["per"] >= 0:   # a lone photo in the school years: into that year's 日常照片
             d, photo = r["photos"][0]
             photo["c"] = [r["event"]] + photo.get("c", [])
             photo.pop("t", None)
-            to_daily(photo, d)
+            to_daily(photo, d, r["per"])
             continue
         t = next((ph["t"] for _, ph in r["photos"] if ph.get("t")), None)
+        if len(r["photos"]) == 1 and not t and r["photos"][0][1].get("c"):   # a lone photo: its description joins the title
+            t = {"zh": " · ".join([r["event"]] + r["photos"][0][1].pop("c"))}
+            t["en"] = t["zh"]
         for _, ph in r["photos"]:
             ph.pop("t", None)
-        events["\1" + r["photos"][0][1]["id"]] = {"title": t or {"zh": r["event"], "en": r["event"]}, "d": d0,
+        events["\1" + r["photos"][0][1]["id"]] = {"title": t or {"zh": r["event"], "en": r["event"]}, "d": d0, "per": r["per"],
                                                   "photos": [ph for _, ph in r["photos"]]}
     trips, by_day = map_links()
     missing = set()
@@ -331,6 +381,8 @@ def main():
             dates = sorted(p["d"] for p in photos if p["d"])
             date = dates[0] if dates else ""
         item = {"t": title, "d": date, "photos": photos}
+        if ev.get("per", -1) >= 0:
+            item["_per"] = ev["per"]
         link = link_for([date] + [p["d"] for p in photos], trips, by_day)
         if link:
             item["m"] = link

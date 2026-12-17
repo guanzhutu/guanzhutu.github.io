@@ -3,11 +3,32 @@
 Written by the nightly GitHub syncs (no Claude usage). Empty sections mean nothing to do.
 
 <!-- gallery -->
-## Gallery photos to name (0)
+## Gallery photos to name (22)
 
 Checked 2026-12-17 UTC.
 
-_Nothing to do._
+- 三仙台 → Sanxiantai — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 中秋烤肉 → Mid-autumn barbecue — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 中秋連假聚會 → Mid-Autumn Festival holiday party — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 化學營 → Chemistry camp — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 北回歸線標誌 → Tropic of Cancer sign — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 台南教育旅行 · 水晶教堂 → Tainan Educational Travel·Crystal Church — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 台南教育旅行 · 藍光裝置藝術 → Tainan Educational Travel · Blu-ray Installation Art — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 台南教育旅行 · 藍色手繪房間 → Tainan Educational Travel · Blue Hand-painted Room — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 同學合照 → Group photo of classmates — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 大教室上課 → Class in large classroom — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 校園裝置藝術 → Campus installation art — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 水壩 → Dam — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 海港騎單車 → Harbor bike ride — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 海邊觀景台 → Seaside observation deck — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 海邊躺石頭 → Lying on stones by the sea — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 火鍋聚餐 → Hot pot dinner — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 畢業暑假 → Graduation summer vacation — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 畢業照 → Graduation photo — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 竹林山觀音寺 → Zhulinshan Guanyin Temple — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 露營 → Camping — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 高三作業 · 筆袋文具 → Senior year homework·Pencil case and stationery — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 鹿野高台 → Luye Highland — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 <!-- /gallery -->
 
 <!-- travel -->

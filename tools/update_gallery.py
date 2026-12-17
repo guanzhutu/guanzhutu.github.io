@@ -288,8 +288,17 @@ def main():
     for pid, e in state.items():
         photo = {"id": pid, "w": e["w"], "h": e["h"], "d": e["date"], "cover": bool(COVER.match(e["name"]))}
         folder = "" if YEAR_FOLDER.match(e["folder"]) else e["folder"]
-        if folder:
-            events.setdefault(folder, {"src": folder, "photos": []})["photos"].append(photo)
+        if folder:   # a folder is one event; each photo's own name (minus the folder's title) is its caption
+            ndate, event, desc, stage = parse_name(e["name"])
+            photo["d"] = ndate or e["date"]
+            event = event["zh"] if isinstance(event, dict) else event
+            fdate, ft = title_of(folder)
+            fz = ft["zh"] if ft else folder
+            cap = ([event] if event and event != fz else []) + ([desc] if desc else [])
+            if cap:
+                photo["c"] = cap
+            ev = events.setdefault(folder, {"src": folder, "photos": [], "fz": fz, "per": period_of(fdate or photo["d"], stage)})
+            ev["photos"].append(photo)
             continue
         ndate, event, desc, stage = parse_name(e["name"])
         d = ndate or e["date"] or ""
@@ -341,6 +350,19 @@ def main():
                     runs.remove(b); merged = True
                     break
             if merged:
+                break
+    # a new loose upload that belongs to an event already sorted into a folder joins that folder's card
+    for r in runs[:]:
+        for ev in events.values():
+            if "fz" in ev and ev["per"] == r["per"] and any(common(n, ev["fz"]) for n in r["names"]) \
+                    and any(near(a, p["d"]) for a, _ in r["photos"] for p in ev["photos"] if a and p["d"]):
+                for _, ph in r["photos"]:
+                    own = ph.pop("_ev")
+                    if own != ev["fz"]:
+                        ph["c"] = [own] + ph.get("c", [])
+                    ph.pop("t", None)
+                    ev["photos"].append(ph)
+                runs.remove(r)
                 break
     for r in runs:
         if len(r["names"]) > 1:   # card title: the shortest name if it is inside all the others, else their common part

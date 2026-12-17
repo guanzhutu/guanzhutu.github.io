@@ -207,6 +207,9 @@ def main():
     except Exception:
         en_of = {}
     daily_titles = set(en_of.get("_daily", []))
+    # "_periods": every photo dated inside a period is one event, whatever its name
+    # (e.g. 2014-02 .. 2016-08 = 林口國中 · LKJH); shown with the period's years.
+    periods = en_of.get("_periods", [])
     events, loose = {}, []
     for pid, e in state.items():
         photo = {"id": pid, "w": e["w"], "h": e["h"], "d": e["date"], "cover": bool(COVER.match(e["name"]))}
@@ -217,7 +220,10 @@ def main():
         base = SEQ_SUFFIX.sub("", e["name"])
         ndate, title = title_of(base)
         d = ndate or e["date"] or ""
-        if title is None or title["zh"] in daily_titles or DAILY_NAME.match(title["zh"]):
+        per = next((x for x in periods if d and x["from"] <= d[:10] <= x["to"]), None)
+        if per:
+            events.setdefault("\3" + per["zh"], {"period": per, "photos": []})["photos"].append(photo)
+        elif title is None or title["zh"] in daily_titles or DAILY_NAME.match(title["zh"]):
             year = d[:4] or "—"
             events.setdefault("\2" + year, {"daily": year, "photos": []})["photos"].append(photo)
         else:
@@ -237,6 +243,13 @@ def main():
     auto_before = json.dumps(en_of, sort_keys=True)
     data = []
     for ev in events.values():
+        if ev.get("period"):
+            per = ev["period"]
+            photos = sorted(ev["photos"], key=lambda p: (not p.pop("cover"), p["d"] or "9999", p["id"]))
+            years = sorted({p["d"][:4] for p in photos if p["d"]})
+            span = years[0] + ("–" + years[-1] if len(years) > 1 else "") if years else ""
+            data.append({"t": {"zh": per["zh"], "en": per["en"]}, "d": span, "photos": photos})
+            continue
         if ev.get("daily"):
             photos = sorted(ev["photos"], key=lambda p: (not p.pop("cover"), p["d"] or "9999", p["id"]))
             data.append({"t": {"zh": "日常照片", "en": "Daily life photos"}, "d": ev["daily"].strip("—"), "photos": photos})

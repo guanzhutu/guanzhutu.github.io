@@ -1,5 +1,5 @@
 {
- "_note": "English names for gallery titles that are only in Chinese. Key = Chinese title as shown on the site (file name without date and _number), value = English. A file name with '中文 | English' wins over this table. '_daily' lists titles that are not a real theme: those photos go into one 日常照片 · Daily life photos card per year.",
+ "_note": "English names for gallery titles that are only in Chinese. Key = Chinese title as shown on the site (file name without date and _number), value = English. A file name with '中文 | English' wins over this table. '_daily' lists titles that are not a real theme: those photos go into one 日常照片 · Daily life photos card per year. '_periods' makes all photos dated in a range one event (from/to as YYYY-MM-DD).",
  "暑期活動": "Summer activities",
  "畢業舞會": "Graduation prom",
  "運動會": "Sports day",
@@ -19,5 +19,13 @@
   "建國中學"
  ],
  "教師節卡片": "Teacher's Day cards",
- "會考倒數": "Countdown to the high school entrance exam"
+ "會考倒數": "Countdown to the high school entrance exam",
+ "_periods": [
+  {
+   "from": "2014-01-01",
+   "to": "2016-08-31",
+   "zh": "林口國中",
+   "en": "LKJH · Linkou Junior High School"
+  }
+ ]
 }

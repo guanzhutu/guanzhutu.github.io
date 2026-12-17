@@ -3,7 +3,7 @@
 Written by the nightly GitHub syncs (no Claude usage). Empty sections mean nothing to do.
 
 <!-- gallery -->
-## Gallery photos to name (22)
+## Gallery photos to name (23)
 
 Checked 2026-12-17 UTC.
 
@@ -29,6 +29,7 @@ Checked 2026-12-17 UTC.
 - 露營 → Camping — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 高三作業 · 筆袋文具 → Senior year homework·Pencil case and stationery — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 鹿野高台 → Luye Highland — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 麥當勞 → McDonald's — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 <!-- /gallery -->
 
 <!-- travel -->

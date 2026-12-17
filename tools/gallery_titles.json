@@ -95,7 +95,8 @@
   "海邊觀景台": "2026-12-17",
   "鹿野高台": "2026-12-17",
   "畢業暑假": "2026-12-17",
-  "畢業照": "2026-12-17"
+  "畢業照": "2026-12-17",
+  "麥當勞": "2026-12-17"
  },
  "海邊": "At the beach",
  "露營": "Camping",
@@ -165,5 +166,11 @@
  "藍光裝置藝術": "Blue light installation",
  "高一寒假": "Winter break",
  "畢業暑假": "Graduation summer vacation",
- "畢業照": "Graduation photo"
+ "畢業照": "Graduation photo",
+ "_same": {
+  "_note": "Merge differently named events by hand: \"other name\": \"card name\" (dates must still be within 7 days)."
+ },
+ "中秋": "Mid-Autumn Festival",
+ "醫研社": "Medical club",
+ "麥當勞": "McDonald's"
 }

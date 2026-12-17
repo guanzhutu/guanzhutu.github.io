@@ -19,6 +19,7 @@ An event whose date falls in a trip on the Travel Map (or matches a video's date
 Usage:  python tools/update_gallery.py
 """
 import json
+from difflib import SequenceMatcher
 import re
 from datetime import date
 import sys
@@ -268,6 +269,7 @@ def main():
     # "_periods": a stretch of years shown under one heading, e.g. "2014–2016 (LKJH)" (林口國中);
     # inside it, cards work as usual (themed events, plus one 日常照片 card per year).
     periods = en_of.get("_periods", [])
+    same = {k: v for k, v in en_of.get("_same", {}).items() if not k.startswith("_")}
     events, loose = {}, []
     def period_of(d, stage=None):
         if stage:   # 高一 etc. decides, so a photo dated "2016" alone still lands in the right period
@@ -305,6 +307,8 @@ def main():
         else:
             if desc:
                 photo["c"] = [desc]
+            event = same.get(event, event)   # "_same" in gallery_titles.json: names you want merged by hand
+            photo["_ev"] = event
             loose.append((event, d, photo, pi))
     # photos of one event uploaded at different times: same event name, at most 7 days apart
     loose.sort(key=lambda x: (x[0], x[1]))
@@ -315,6 +319,44 @@ def main():
         else:
             run = {"event": event, "last": d, "photos": [(d, photo)], "per": pi}
             runs.append(run)
+    # Names written a little differently for one event (慶生 / 慶生活動, 中秋烤肉 / 中秋過夜): merge runs
+    # whose names share at least two characters (one name inside the other, or a common part such
+    # as 中秋) and whose dates are at most 7 days apart. Photos that only share a day stay apart
+    # (麥當勞點餐 and 房間耍廢 on the same evening are different things).
+    def common(a, b):
+        m = SequenceMatcher(None, a, b, autojunk=False).find_longest_match(0, len(a), 0, len(b))
+        part = a[m.a:m.a + m.size].strip(" ·-")
+        return part if len(part) >= (2 if CJK.search(part) else 4) else ""
+    def close(r1, r2):
+        return any(near(a, b) for a, _ in r1["photos"] for b, _ in r2["photos"] if a and b)
+    for r in runs:
+        r["names"] = [r["event"]]
+    merged = True
+    while merged:
+        merged = False
+        for i, a in enumerate(runs):
+            for b in runs[i + 1:]:
+                if a["per"] == b["per"] and close(a, b) and any(common(x, y) for x in a["names"] for y in b["names"]):
+                    a["photos"] += b["photos"]; a["names"] += [n for n in b["names"] if n not in a["names"]]
+                    runs.remove(b); merged = True
+                    break
+            if merged:
+                break
+    for r in runs:
+        if len(r["names"]) > 1:   # card title: the shortest name if it is inside all the others, else their common part
+            short = min(r["names"], key=len)
+            if all(short in n for n in r["names"]):
+                r["event"] = short
+            else:
+                part = r["names"][0]
+                for n in r["names"][1:]:
+                    part = common(part, n) or part
+                r["event"] = part if all(part in n for n in r["names"]) else short
+            r["photos"].sort(key=lambda x: x[0])
+        for _, ph in r["photos"]:   # a photo whose own name differs from the card title keeps it as its caption
+            ev = ph.pop("_ev", r["event"])
+            if ev != r["event"]:
+                ph["c"] = [ev] + ph.get("c", [])
     for r in runs:
         d0 = min((d for d, _ in r["photos"] if d), default="")
         if len(r["photos"]) == 1 and r["per"] >= 0:   # a lone photo in the school years: into that year's 日常照片

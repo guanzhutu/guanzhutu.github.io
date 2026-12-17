@@ -78,6 +78,26 @@ def title_of(name):
     return date, {"zh": zh or en, "en": en or zh}
 
 
+GRADE = re.compile(r"^(?:(?:國|高|大|碩|博)[一二三四五六](?:上|下)?(?:暑假|寒假)?|(?:國|高|大|碩|博)?(?:暑假|寒假)|畢業暑假)$")
+
+
+def parse_name(stem):
+    """'2020-08-12_大一暑假_JU遊_海邊日出' -> ('2020-08-12', 'JU遊', '海邊日出').
+    The school-year word (大一暑假, 高三, 畢業暑假 ...) is dropped, the next part is the event and the
+    rest describes the photo; a trailing number (_2) only keeps names unique. Names without a
+    school-year word keep the older rule: the whole name is the event ('嘉義教育旅行_8')."""
+    if CAMERA_NAME.match(stem):
+        return "", None, None
+    m = DATE_IN_NAME.match(stem)
+    date = "-".join(x for x in m.groups() if x) if m else ""
+    rest = SEQ_SUFFIX.sub("", stem[m.end():] if m else stem).strip(" _-")
+    parts = [x.strip() for x in rest.split("_") if x.strip()]
+    if len(parts) >= 2 and GRADE.match(parts[0]) and "|" not in rest:
+        return date, parts[1], " · ".join(parts[2:]) or None
+    _, title = title_of(rest)
+    return date, title, None   # title is a {zh, en} dict here (or None)
+
+
 def map_links():
     """Travel-map lookups: real trips (playlist + date range) and every video by its date."""
     try:
@@ -196,9 +216,11 @@ def main():
         print("  removed:", state.pop(gone)["name"])
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
-    # A folder is one event. Loose photos named "<date>_<title>_<n>" with the same title and dates
-    # at most 7 days apart are one event too (2017-10-17_嘉義教育旅行_2 ... 2017-10-21_嘉義教育旅行_12);
-    # any other loose photo is an event of its own.
+    # A folder is one event. Loose photos are named "<date>_<年級>_<活動>_<說明>_<n>"
+    # (2020-08-12_大一暑假_JU遊_海邊日出) or the older "<date>_<活動>_<n>" (2017-10-17_嘉義教育旅行_2).
+    # Photos with the same 活動 and dates at most 7 days apart are one event, however they were
+    # uploaded; 說明 becomes the photo's caption. A lone photo from the school years goes into that
+    # year's 日常照片 card, captioned "活動 · 說明".
     # Photos with no real theme (no title, or a title listed in "_daily" of gallery_titles.json, such as
     # 班級合照) go into one "日常照片 · Daily life photos" event per year. Folders named only by a
     # year ("2017") are just for sorting on Drive, not events.
@@ -211,33 +233,54 @@ def main():
     # inside it, cards work as usual (themed events, plus one 日常照片 card per year).
     periods = en_of.get("_periods", [])
     events, loose = {}, []
+    def period_of(d):
+        return next((k for k, x in enumerate(periods) if d and x["from"] <= d[:10] <= x["to"]), -1)
+    def to_daily(photo, d):
+        year, pi = d[:4] or "—", period_of(d)   # 2016 photos before / after the summer belong to different periods
+        events.setdefault(f"\2{year}\0{pi}", {"daily": year, "per": pi, "photos": []})["photos"].append(photo)
     for pid, e in state.items():
         photo = {"id": pid, "w": e["w"], "h": e["h"], "d": e["date"], "cover": bool(COVER.match(e["name"]))}
         folder = "" if YEAR_FOLDER.match(e["folder"]) else e["folder"]
         if folder:
             events.setdefault(folder, {"src": folder, "photos": []})["photos"].append(photo)
             continue
-        base = SEQ_SUFFIX.sub("", e["name"])
-        ndate, title = title_of(base)
+        ndate, event, desc = parse_name(e["name"])
         d = ndate or e["date"] or ""
-        per = next((x for x in periods if d and x["from"] <= d[:10] <= x["to"]), None)
-        if title and title["zh"] in daily_titles and not DAILY_NAME.match(title["zh"]):
-            photo["c"] = dict(title)   # shown with the photo in the viewer: what this picture is about
-        if title is None or title["zh"] in daily_titles or DAILY_NAME.match(title["zh"]):
-            year = d[:4] or "—"
-            pi = periods.index(per) if per else -1   # 2016 photos before / after the summer belong to different periods
-            events.setdefault(f"\2{year}\0{pi}", {"daily": year, "per": pi, "photos": []})["photos"].append(photo)
+        if isinstance(event, dict):   # older names: {zh, en}
+            if event["en"] != event["zh"]:
+                photo["t"] = event   # English given in the name ("中文 | English")
+            event = event["zh"]
+        if event is None or DAILY_NAME.match(event):
+            to_daily(photo, d)
+        elif event in daily_titles:
+            photo["c"] = [event] + ([desc] if desc else [])   # what this picture is about, shown in the viewer
+            to_daily(photo, d)
         else:
-            loose.append((title["zh"], d, base, photo))
+            if desc:
+                photo["c"] = [desc]
+            loose.append((event, d, photo))
+    # photos of one event uploaded at different times: same event name, at most 7 days apart
     loose.sort(key=lambda x: (x[0], x[1]))
-    run = None
-    for zh, d, base, photo in loose:
-        if run and run["zh"] == zh and d and run["last"] and _days(run["last"], d) <= 7:
-            run["ev"]["photos"].append(photo); run["last"] = d
+    runs, run = [], None
+    for event, d, photo in loose:
+        if run and run["event"] == event and d and run["last"] and _days(run["last"], d) <= 7:
+            run["photos"].append((d, photo)); run["last"] = d
+        else:
+            run = {"event": event, "last": d, "photos": [(d, photo)]}
+            runs.append(run)
+    for r in runs:
+        d0 = min((d for d, _ in r["photos"] if d), default="")
+        if len(r["photos"]) == 1 and period_of(d0) >= 0:   # a lone photo in the school years: into that year's 日常照片
+            d, photo = r["photos"][0]
+            photo["c"] = [r["event"]] + photo.get("c", [])
+            photo.pop("t", None)
+            to_daily(photo, d)
             continue
-        ev = {"src": base, "photos": [photo]}
-        events["\1" + photo["id"]] = ev
-        run = {"zh": zh, "last": d, "ev": ev}
+        t = next((ph["t"] for _, ph in r["photos"] if ph.get("t")), None)
+        for _, ph in r["photos"]:
+            ph.pop("t", None)
+        events["\1" + r["photos"][0][1]["id"]] = {"title": t or {"zh": r["event"], "en": r["event"]}, "d": d0,
+                                                  "photos": [ph for _, ph in r["photos"]]}
     trips, by_day = map_links()
     missing = set()
     date_today = TODAY
@@ -261,12 +304,16 @@ def main():
     for ev in events.values():
         for ph in ev["photos"]:
             if ph.get("c"):
-                ph["c"] = english(ph["c"])
+                parts = [english({"zh": x, "en": x}) for x in ph["c"]]
+                ph["c"] = {"zh": " · ".join(x["zh"] for x in parts), "en": " · ".join(x["en"] for x in parts)}
         if ev.get("daily"):
             photos = sorted(ev["photos"], key=lambda p: (not p.pop("cover"), p["d"] or "9999", p["id"]))
             data.append({"t": {"zh": "日常照片", "en": "Daily life photos"}, "d": ev["daily"].strip("—"), "photos": photos, "_per": ev["per"]})
             continue
-        date, title = title_of(ev["src"])
+        if "title" in ev:
+            date, title = ev["d"], ev["title"]
+        else:
+            date, title = title_of(ev["src"])
         if title and title["en"] == title["zh"] and CJK.search(title["zh"]):   # no English given in the name
             if title["zh"] not in en_of:
                 en = translate(title["zh"])
@@ -288,12 +335,13 @@ def main():
         if link:
             item["m"] = link
         data.append(item)
-    data.sort(key=lambda x: x["d"], reverse=True)   # newest event first
     for x in data:   # which period a card belongs to: daily cards know it, other cards go by their date
         pi = x.pop("_per", None)
         if pi is None:
             pi = next((i for i, per in enumerate(periods) if len(x["d"]) >= 10 and per["from"] <= x["d"][:10] <= per["to"]), -1)
         x["_pi"] = pi
+    # newest first; a year split between two periods (2019: 附中 until summer, then 臺大) keeps each period together
+    data.sort(key=lambda x: (x["d"][:4], periods[x["_pi"]]["from"] if x["_pi"] >= 0 else "9", x["d"]), reverse=True)
     for i, per in enumerate(periods):   # section heading for the cards of a period, with the years it really covers
         inside = [x for x in data if x["_pi"] == i]
         years = sorted({x["d"][:4] for x in inside})

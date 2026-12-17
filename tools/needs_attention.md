@@ -11,9 +11,37 @@ _Nothing to do._
 <!-- /gallery -->
 
 <!-- travel -->
-## Clips not on the Travel Map (0)
+## Clips not on the Travel Map (29)
 
-Checked 2026-12-16 UTC.
+Checked 2026-12-17 UTC.
 
-_Nothing to do._
+- 日常 2014–2019: 20140925_班級影片 1 — https://youtu.be/OPUnT8WrbIs (add to daily_places.json videos)
+- 日常 2014–2019: 20151016_運動會影片 4 — https://youtu.be/l-fUNisFpTY (add to daily_places.json videos)
+- 日常 2014–2019: 20151016_運動會影片 3 — https://youtu.be/INY2Qv2vnwA (add to daily_places.json videos)
+- 日常 2014–2019: 20151016_運動會影片 2 — https://youtu.be/uG47b8OlB_Y (add to daily_places.json videos)
+- 日常 2014–2019: 20141214_班級影片 2 — https://youtu.be/InIwPDemIVw (add to daily_places.json videos)
+- 日常 2014–2019: 20140416_班級影片 2 — https://youtu.be/3zYYLBkwH5A (add to daily_places.json videos)
+- 日常 2014–2019: 20140429_班級影片 1 — https://youtu.be/6xLIZ1o4LaY (add to daily_places.json videos)
+- 日常 2014–2019: 20141214_班級影片 1 — https://youtu.be/8BgybLhTdjs (add to daily_places.json videos)
+- 日常 2014–2019: 20141214_班級影片 2 — https://youtu.be/InIwPDemIVw (add to daily_places.json videos)
+- 日常 2014–2019: 20150205_班級影片 1 — https://youtu.be/Jr3Tak0EcVU (add to daily_places.json videos)
+- 日常 2014–2019: 20140422_班級影片 1 — https://youtu.be/Obr_iO9Kj0Y (add to daily_places.json videos)
+- 日常 2014–2019: 20140810_班級影片 1 — https://youtu.be/St5MSiT6ghc (add to daily_places.json videos)
+- 日常 2014–2019: 20141231_班級影片 1 — https://youtu.be/cFWrPSfNwM8 (add to daily_places.json videos)
+- 日常 2014–2019: 20140716_班級影片 1 — https://youtu.be/fkG4POJ3Whc (add to daily_places.json videos)
+- 日常 2014–2019: 20150522_班級影片 1 — https://youtu.be/lTUOo0FNRiU (add to daily_places.json videos)
+- 日常 2014–2019: 20141213_班級影片 1 — https://youtu.be/lVRtXfisQpw (add to daily_places.json videos)
+- 日常 2014–2019: 20140810_班級影片 2 — https://youtu.be/ps0CA0LoTSg (add to daily_places.json videos)
+- 日常 2014–2019: 20140117_班級影片 1 — https://youtu.be/rG1yUNuSnAw (add to daily_places.json videos)
+- 日常 2014–2019: 20140416_班級影片 1 — https://youtu.be/tDAvsul9lAo (add to daily_places.json videos)
+- 日常 2014–2019: 20140121_班級影片 1 — https://youtu.be/zmxnDgkYzrU (add to daily_places.json videos)
+- 日常 2014–2019: 20160603_運動會影片 1 — https://youtu.be/46cdwObBWN4 (add to daily_places.json videos)
+- 日常 2014–2019: 20151016_運動會影片 3 — https://youtu.be/INY2Qv2vnwA (add to daily_places.json videos)
+- 日常 2014–2019: 20151016_運動會影片 6 — https://youtu.be/N5Trq7AjyyA (add to daily_places.json videos)
+- 日常 2014–2019: 20151016_運動會影片 5 — https://youtu.be/SXxGBxn-D8k (add to daily_places.json videos)
+- 日常 2014–2019: 20151016_運動會影片 1 — https://youtu.be/Xjjw3J0tguI (add to daily_places.json videos)
+- 日常 2014–2019: 20151212_運動會影片 1 — https://youtu.be/Ys87PkoI2Mc (add to daily_places.json videos)
+- 日常 2014–2019: 20151016_運動會影片 4 — https://youtu.be/l-fUNisFpTY (add to daily_places.json videos)
+- 日常 2014–2019: 20160615_運動會影片 1 — https://youtu.be/nDCt4Wx6_kM (add to daily_places.json videos)
+- 日常 2014–2019: 20151016_運動會影片 2 — https://youtu.be/uG47b8OlB_Y (add to daily_places.json videos)
 <!-- /travel -->

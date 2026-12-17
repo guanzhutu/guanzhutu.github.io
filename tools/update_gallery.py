@@ -207,8 +207,8 @@ def main():
     except Exception:
         en_of = {}
     daily_titles = set(en_of.get("_daily", []))
-    # "_periods": every photo dated inside a period is one event, whatever its name
-    # (e.g. 2014-02 .. 2016-08 = 林口國中 · LKJH); shown with the period's years.
+    # "_periods": a stretch of years shown under one heading, e.g. "2014–2016 (LKJH)" (林口國中);
+    # inside it, cards work as usual (themed events, plus one 日常照片 card per year).
     periods = en_of.get("_periods", [])
     events, loose = {}, []
     for pid, e in state.items():
@@ -221,13 +221,12 @@ def main():
         ndate, title = title_of(base)
         d = ndate or e["date"] or ""
         per = next((x for x in periods if d and x["from"] <= d[:10] <= x["to"]), None)
-        if title and (per or title["zh"] in daily_titles or DAILY_NAME.match(title["zh"])) and not DAILY_NAME.match(title["zh"]):
+        if title and title["zh"] in daily_titles and not DAILY_NAME.match(title["zh"]):
             photo["c"] = dict(title)   # shown with the photo in the viewer: what this picture is about
-        if per:
-            events.setdefault("\3" + per["zh"], {"period": per, "photos": []})["photos"].append(photo)
-        elif title is None or title["zh"] in daily_titles or DAILY_NAME.match(title["zh"]):
+        if title is None or title["zh"] in daily_titles or DAILY_NAME.match(title["zh"]):
             year = d[:4] or "—"
-            events.setdefault("\2" + year, {"daily": year, "photos": []})["photos"].append(photo)
+            pi = periods.index(per) if per else -1   # 2016 photos before / after the summer belong to different periods
+            events.setdefault(f"\2{year}\0{pi}", {"daily": year, "per": pi, "photos": []})["photos"].append(photo)
         else:
             loose.append((title["zh"], d, base, photo))
     loose.sort(key=lambda x: (x[0], x[1]))
@@ -263,16 +262,9 @@ def main():
         for ph in ev["photos"]:
             if ph.get("c"):
                 ph["c"] = english(ph["c"])
-        if ev.get("period"):
-            per = ev["period"]
-            photos = sorted(ev["photos"], key=lambda p: (not p.pop("cover"), p["d"] or "9999", p["id"]))
-            years = sorted({p["d"][:4] for p in photos if p["d"]})
-            span = years[0] + ("–" + years[-1] if len(years) > 1 else "") if years else ""
-            data.append({"t": {"zh": per["zh"], "en": per["en"]}, "d": span, "photos": photos})
-            continue
         if ev.get("daily"):
             photos = sorted(ev["photos"], key=lambda p: (not p.pop("cover"), p["d"] or "9999", p["id"]))
-            data.append({"t": {"zh": "日常照片", "en": "Daily life photos"}, "d": ev["daily"].strip("—"), "photos": photos})
+            data.append({"t": {"zh": "日常照片", "en": "Daily life photos"}, "d": ev["daily"].strip("—"), "photos": photos, "_per": ev["per"]})
             continue
         date, title = title_of(ev["src"])
         if title and title["en"] == title["zh"] and CJK.search(title["zh"]):   # no English given in the name
@@ -297,6 +289,20 @@ def main():
             item["m"] = link
         data.append(item)
     data.sort(key=lambda x: x["d"], reverse=True)   # newest event first
+    for x in data:   # which period a card belongs to: daily cards know it, other cards go by their date
+        pi = x.pop("_per", None)
+        if pi is None:
+            pi = next((i for i, per in enumerate(periods) if len(x["d"]) >= 10 and per["from"] <= x["d"][:10] <= per["to"]), -1)
+        x["_pi"] = pi
+    for i, per in enumerate(periods):   # section heading for the cards of a period, with the years it really covers
+        inside = [x for x in data if x["_pi"] == i]
+        years = sorted({x["d"][:4] for x in inside})
+        if years:
+            span = years[0] + ("–" + years[-1] if len(years) > 1 else "")
+            for x in inside:
+                x["g"] = {"zh": f"{span}（{per['zh']}）", "en": f"{span} ({per['en']})"}
+    for x in data:
+        x.pop("_pi")
     if missing:
         print("No English title (add to tools/gallery_titles.json):", ", ".join(sorted(missing)))
     from attention import write_section

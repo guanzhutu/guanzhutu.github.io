@@ -273,7 +273,7 @@ def main():
     events, loose = {}, []
     def period_of(d, stage=None):
         if stage:   # 高一 etc. decides, so a photo dated "2016" alone still lands in the right period
-            k = next((k for k, x in enumerate(periods) if x.get("stage") == stage), -1)
+            k = next((k for k, x in enumerate(periods) if stage in x.get("stage", "")), -1)
             if k >= 0:
                 return k
         return next((k for k, x in enumerate(periods) if d and x["from"][:len(d)] <= d[:10] <= x["to"]), -1)
@@ -285,7 +285,26 @@ def main():
     def to_daily(photo, d, pi):
         year = d[:4] or "—"   # 2016 photos before / after the summer belong to different periods
         events.setdefault(f"\2{year}\0{pi}", {"daily": year, "per": pi, "photos": []})["photos"].append(photo)
+    # The same picture uploaded twice (same or different name): show it once and list it in the report.
+    # Of the copies, the longer name is kept (usually the corrected one: 2016-2017_高一_… over 2017_高一_…).
+    def look(pid):   # tiny grey copy of the thumbnail: equal for the same picture, whatever the file name
+        try:
+            with Image.open(OUT / f"{pid}_t.webp") as im:
+                return im.convert("L").resize((16, 16)).tobytes()
+        except Exception:
+            return pid
+    copies = {}
+    for pid in sorted(state, key=lambda k: (-len(state[k]["name"]), state[k]["folder"], k)):
+        copies.setdefault(look(pid), []).append(pid)
+    duplicates = []
+    for keep, *extra in copies.values():
+        for x in extra:
+            duplicates.append(f'Same picture twice on Drive: {state[x]["folder"] + "/" if state[x]["folder"] else ""}{state[x]["name"]}'
+                              f' (shown: {state[keep]["name"]}) — delete one copy')
+    hidden = {x for keep, *extra in copies.values() for x in extra}
     for pid, e in state.items():
+        if pid in hidden:
+            continue
         photo = {"id": pid, "w": e["w"], "h": e["h"], "d": e["date"], "cover": bool(COVER.match(e["name"]))}
         folder = "" if YEAR_FOLDER.match(e["folder"]) else e["folder"]
         if folder:   # a folder is one event; each photo's own name (minus the folder's title) is its caption
@@ -336,8 +355,8 @@ def main():
         m = SequenceMatcher(None, a, b, autojunk=False).find_longest_match(0, len(a), 0, len(b))
         part = a[m.a:m.a + m.size].strip(" ·-")
         return part if len(part) >= (2 if CJK.search(part) else 4) else ""
-    def close(r1, r2):
-        return any(near(a, b) for a, _ in r1["photos"] for b, _ in r2["photos"] if a and b)
+    def close(r1, r2):   # a date given as a year or month only is "close" only to one written the same way
+        return any(near(a, b) for a, _ in r1["photos"] for b, _ in r2["photos"] if a and b and (len(a) == len(b) or min(len(a), len(b)) >= 10))
     for r in runs:
         r["names"] = [r["event"]]
     merged = True
@@ -460,11 +479,10 @@ def main():
     data.sort(key=lambda x: (x["d"][:4], periods[x["_pi"]]["from"] if x["_pi"] >= 0 else "9", x["d"]), reverse=True)
     for i, per in enumerate(periods):   # section heading for the cards of a period, with the years it really covers
         inside = [x for x in data if x["_pi"] == i]
-        years = sorted({x["d"][:4] for x in inside})
-        if years:
-            span = years[0] + ("–" + years[-1] if len(years) > 1 else "")
-            for x in inside:
-                x["g"] = {"zh": f"{span}（{per['zh']}）", "en": f"{span} ({per['en']})"}
+        a, b = per["from"][:4], per["to"][:4]   # the years the period stands for; "to" far ahead = still going
+        zh, en = (f"{a} 至今", f"{a}–present") if b >= "2090" else ((a, a) if a == b else (f"{a}–{b}",) * 2)
+        for x in inside:
+            x["g"] = {"zh": f"{zh}（{per['zh']}）", "en": f"{en} ({per['en']})"}
     for x in data:
         x.pop("_pi")
     if missing:
@@ -476,7 +494,7 @@ def main():
     if json.dumps(en_of, sort_keys=True) != auto_before:
         TITLES_EN.write_text(json.dumps(en_of, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     todo += [f"Photo from {x['d'] or 'unknown date'} has no title (rename it on Drive like 2019-07-08_活動名稱_1.jpg)" for x in data if not x["t"]]
-    write_section("gallery", "Gallery photos to name", todo)
+    write_section("gallery", "Gallery photos to name", todo + sorted(duplicates))
 
     html = PAGE.read_text(encoding="utf-8")
     blob = json.dumps({"events": data}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

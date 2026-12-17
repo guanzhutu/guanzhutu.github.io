@@ -45,10 +45,17 @@
   },
   {
    "from": "2019-09-01",
-   "to": "2023-08-31",
+   "to": "2026-08-31",
    "zh": "臺大",
    "en": "NTU",
-   "stage": "大"
+   "stage": "大碩"
+  },
+  {
+   "from": "2026-09-01",
+   "to": "2099-12-31",
+   "zh": "史丹佛",
+   "en": "Stanford",
+   "stage": "博"
   }
  ],
  "同學生活照": "With classmates",
@@ -95,8 +102,9 @@
   "海邊觀景台": "2026-12-17",
   "鹿野高台": "2026-12-17",
   "畢業暑假": "2026-12-17",
-  "畢業照": "2026-12-17",
-  "麥當勞": "2026-12-17"
+  "麥當勞": "2026-12-17",
+  "跟圓頭老師畢業合照": "2026-12-17",
+  "海底撈": "2026-12-17"
  },
  "海邊": "At the beach",
  "露營": "Camping",
@@ -166,11 +174,36 @@
  "藍光裝置藝術": "Blue light installation",
  "高一寒假": "Winter break",
  "畢業暑假": "Graduation summer vacation",
- "畢業照": "Graduation photo",
+ "畢業照": "Graduation photos",
  "_same": {
   "_note": "Merge differently named events by hand: \"other name\": \"card name\" (dates must still be within 7 days)."
  },
  "中秋": "Mid-Autumn Festival",
  "醫研社": "Medical club",
- "麥當勞": "McDonald's"
+ "麥當勞": "McDonald's",
+ "去鈞羿家": "At Junyi's place",
+ "小巨蛋溜冰": "Ice skating at Taipei Arena",
+ "教室下課": "Break between classes",
+ "SEM電顯影像": "SEM images",
+ "化學系尾牙": "Chemistry department year-end party",
+ "吃拉麵": "Ramen",
+ "同步輻射": "Synchrotron beamtime",
+ "外婆家": "Grandma's house",
+ "實驗室": "In the lab",
+ "實驗室慶生": "Lab birthday party",
+ "金色三麥": "Le Blé d'Or",
+ "導生宴": "Mentor group dinner",
+ "怪店": "A quirky shop",
+ "排隊買滷味": "Waiting in line for lu wei",
+ "教室": "Classroom",
+ "無塵室": "Clean room",
+ "無塵室PLD": "PLD in the clean room",
+ "燒肉聚餐": "Yakiniku dinner",
+ "林口國中": "Back at Linkou Junior High",
+ "截圖": "Screenshot",
+ "跟圓頭老師畢業合照": "Graduation photo with Teacher Yuantou",
+ "過年拜拜": "Lunar New Year temple visit",
+ "開會討論": "Group meeting",
+ "海底撈": "Haidilao",
+ "頂維慶生": "Ding-Wei's birthday"
 }

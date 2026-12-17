@@ -3,7 +3,7 @@
 Written by the nightly GitHub syncs (no Claude usage). Empty sections mean nothing to do.
 
 <!-- gallery -->
-## Gallery photos to name (23)
+## Gallery photos to name (48)
 
 Checked 2026-12-17 UTC.
 
@@ -19,17 +19,42 @@ Checked 2026-12-17 UTC.
 - 大教室上課 → Class in large classroom — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 校園裝置藝術 → Campus installation art — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 水壩 → Dam — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 海底撈 → Haidilao — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 海港騎單車 → Harbor bike ride — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 海邊觀景台 → Seaside observation deck — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 海邊躺石頭 → Lying on stones by the sea — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 火鍋聚餐 → Hot pot dinner — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 畢業暑假 → Graduation summer vacation — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
-- 畢業照 → Graduation photo — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 竹林山觀音寺 → Zhulinshan Guanyin Temple — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 跟圓頭老師畢業合照 → Graduation photo with Teacher Yuantou — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 露營 → Camping — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 高三作業 · 筆袋文具 → Senior year homework·Pencil case and stationery — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 鹿野高台 → Luye Highland — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 麥當勞 → McDonald's — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- Same picture twice on Drive: 2017/2017_高一_去鈞羿家 (shown: 2016-2017_高一_去鈞羿家) — delete one copy
+- Same picture twice on Drive: 2017/2017_高一_小巨蛋溜冰 (shown: 2016-2017_高一_小巨蛋溜冰) — delete one copy
+- Same picture twice on Drive: 2018/2018_高二_教室下課 (shown: 2017-2018_高二_教室下課) — delete one copy
+- Same picture twice on Drive: 2022/2022-03-21_大三下_排隊買滷味 (shown: 2022-03-21_大三下_排隊買滷味) — delete one copy
+- Same picture twice on Drive: 2022/2022-04-15_大三下_SEM電顯影像 (shown: 2022-04-15_大三下_SEM電顯影像) — delete one copy
+- Same picture twice on Drive: 2022/2022-05-24_大三下_同步輻射 (shown: 2022-05-24_大三下_同步輻射) — delete one copy
+- Same picture twice on Drive: 2022/2022-06-10_大三下_宿舍 (shown: 2022-06-10_大三下_宿舍) — delete one copy
+- Same picture twice on Drive: 2022/2022-06-23_大三下_吃拉麵 (shown: 2022-06-23_大三下_吃拉麵) — delete one copy
+- Same picture twice on Drive: 2022/2022-07-13_大三暑假_無塵室PLD (shown: 2022-07-13_大三暑假_無塵室PLD) — delete one copy
+- Same picture twice on Drive: 2022/2022-07-29_大三暑假_實驗室 (shown: 2022-07-29_大三暑假_實驗室) — delete one copy
+- Same picture twice on Drive: 2022/2022-09-22_大四_導生宴_金色三麥 (shown: 2022-09-22_大四_導生宴_金色三麥) — delete one copy
+- Same picture twice on Drive: 2022/2022-10-10_大四上_外婆家 (shown: 2022-10-10_大四上_外婆家) — delete one copy
+- Same picture twice on Drive: 2022/2022-10-28_大四上_開會討論 (shown: 2022-10-28_大四上_開會討論) — delete one copy
+- Same picture twice on Drive: 2022/2022-10-29_大四上_燒肉聚餐 (shown: 2022-10-29_大四上_燒肉聚餐) — delete one copy
+- Same picture twice on Drive: 2022/2022-11-16_大四上_宿舍 (shown: 2022-11-16_大四上_宿舍) — delete one copy
+- Same picture twice on Drive: 2022/2022-11-19_大四上_跟圓頭老師畢業合照_截圖 (shown: 2022-11-19_大四上_跟圓頭老師畢業合照_截圖) — delete one copy
+- Same picture twice on Drive: 2022/2022-11-24_大四上_無塵室 (shown: 2022-11-24_大四上_無塵室) — delete one copy
+- Same picture twice on Drive: 2022/2022-12-28_大四上_化學系尾牙 (shown: 2022-12-28_大四上_化學系尾牙) — delete one copy
+- Same picture twice on Drive: 2023/2023-01-20_大四寒假_過年拜拜 (shown: 2023-01-20_大四寒假_過年拜拜) — delete one copy
+- Same picture twice on Drive: 2023/2023-02-03_大四寒假_實驗室慶生 (shown: 2023-02-03_大四寒假_實驗室慶生) — delete one copy
+- Same picture twice on Drive: 2023/2023-02-04_大四_畢業照_林口國中 (shown: 2023-02-04_大四_畢業照_林口國中) — delete one copy
+- Same picture twice on Drive: 2023/2023-02-04_大四_畢業照_林口國中_2 (shown: 2023-02-04_大四_畢業照_林口國中_2) — delete one copy
+- Same picture twice on Drive: 2023/2023-02-11_大四寒假_怪店 (shown: 2023-02-11_大四寒假_怪店) — delete one copy
+- Same picture twice on Drive: 2023/2023-02-21_大四下_頂維慶生_海底撈 (shown: 2023-02-21_大四下_頂維慶生_海底撈) — delete one copy
 <!-- /gallery -->
 
 <!-- travel -->

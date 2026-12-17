@@ -42,6 +42,7 @@ OUT = ROOT / "images" / "gallery"
 STATE = ROOT / "tools" / "gallery.json"
 TITLES_EN = ROOT / "tools" / "gallery_titles.json"   # Chinese title -> English, for files named without "| English"
 CJK = re.compile(r"[\u3400-\u9fff]")
+TODAY = date.today().isoformat()   # (main() uses "date" as a variable name)
 EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".tif", ".tiff"}
 BIG, THUMB = 1800, 520   # long edge, px
 COVER = re.compile(r"^\s*(cover|封面)", re.I)   # the event card / carousel picture of a folder
@@ -109,6 +110,28 @@ def link_for(dates, trips, by_day):
         if d in by_day:
             _, vid, where = min(by_day[d], key=lambda x: x[0])
             return {"q": "v=" + vid, "l": where}
+    return None
+
+
+def translate(zh):
+    """Free machine translation for a title with no English (Google's free endpoint, else MyMemory).
+    Returns None when both fail; the title is then listed in needs_attention.md instead."""
+    import urllib.parse, urllib.request
+    q = urllib.parse.quote(zh)
+    tries = [
+        (f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-TW&tl=en&dt=t&q={q}",
+         lambda j: "".join(x[0] for x in j[0] if x and x[0])),
+        (f"https://api.mymemory.translated.net/get?q={q}&langpair=zh-TW|en",
+         lambda j: j["responseData"]["translatedText"] if j.get("responseStatus") == 200 else ""),
+    ]
+    for url, pick in tries:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            out = pick(json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8"))).strip()
+        except Exception:
+            continue
+        if out and not CJK.search(out):
+            return out[0].upper() + out[1:]
     return None
 
 
@@ -201,10 +224,18 @@ def main():
     except Exception:
         en_of = {}
     missing = set()
+    date_today = TODAY
+    auto_before = json.dumps(en_of, sort_keys=True)
     data = []
     for ev in events.values():
         date, title = title_of(ev["src"])
         if title and title["en"] == title["zh"] and CJK.search(title["zh"]):   # no English given in the name
+            if title["zh"] not in en_of:
+                en = translate(title["zh"])
+                if en:   # saved to the table, so it is translated once and can be corrected there
+                    en_of[title["zh"]] = en
+                    en_of.setdefault("_auto", {})[title["zh"]] = date_today
+                    print(f"  auto-translated: {title['zh']} -> {en}")
             if title["zh"] in en_of:
                 title["en"] = en_of[title["zh"]]
             else:
@@ -224,6 +255,10 @@ def main():
         print("No English title (add to tools/gallery_titles.json):", ", ".join(sorted(missing)))
     from attention import write_section
     todo = [f"{zh} — no English title (add to tools/gallery_titles.json, or name the file '中文 | English')" for zh in sorted(missing)]
+    auto = {k: v for k, v in en_of.get("_auto", {}).items() if k in en_of and _days(v, date_today) <= 14}
+    todo += [f"{zh} → {en_of[zh]} — auto-translated {d}; fix it in tools/gallery_titles.json if it reads oddly" for zh, d in sorted(auto.items())]
+    if json.dumps(en_of, sort_keys=True) != auto_before:
+        TITLES_EN.write_text(json.dumps(en_of, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     todo += [f"Photo from {x['d'] or 'unknown date'} has no title (rename it on Drive like 2019-07-08_活動名稱_1.jpg)" for x in data if not x["t"]]
     write_section("gallery", "Gallery photos to name", todo)
 

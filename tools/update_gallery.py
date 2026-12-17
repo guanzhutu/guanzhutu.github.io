@@ -42,7 +42,9 @@ OUT = ROOT / "images" / "gallery"
 STATE = ROOT / "tools" / "gallery.json"
 TITLES_EN = ROOT / "tools" / "gallery_titles.json"   # Chinese title -> English, for files named without "| English"
 CJK = re.compile(r"[\u3400-\u9fff]")
-TODAY = date.today().isoformat()   # (main() uses "date" as a variable name)
+TODAY = date.today().isoformat()
+YEAR_FOLDER = re.compile(r"^(19|20)\d{2}$")   # a Drive folder "2017" only sorts photos by year
+DAILY_NAME = re.compile(r"^(日常|daily)", re.I)   # a file named "2017-03-02_日常_1.jpg" is a daily photo   # (main() uses "date" as a variable name)
 EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".tif", ".tiff"}
 BIG, THUMB = 1800, 520   # long edge, px
 COVER = re.compile(r"^\s*(cover|封面)", re.I)   # the event card / carousel picture of a folder
@@ -197,18 +199,29 @@ def main():
     # A folder is one event. Loose photos named "<date>_<title>_<n>" with the same title and dates
     # at most 7 days apart are one event too (2017-10-17_嘉義教育旅行_2 ... 2017-10-21_嘉義教育旅行_12);
     # any other loose photo is an event of its own.
+    # Photos with no real theme (no title, or a title listed in "_daily" of gallery_titles.json, such as
+    # 班級合照) go into one "日常照片 · Daily life photos" event per year. Folders named only by a
+    # year ("2017") are just for sorting on Drive, not events.
+    try:
+        en_of = json.loads(TITLES_EN.read_text(encoding="utf-8"))
+    except Exception:
+        en_of = {}
+    daily_titles = set(en_of.get("_daily", []))
     events, loose = {}, []
     for pid, e in state.items():
         photo = {"id": pid, "w": e["w"], "h": e["h"], "d": e["date"], "cover": bool(COVER.match(e["name"]))}
-        if e["folder"]:
-            events.setdefault(e["folder"], {"src": e["folder"], "photos": []})["photos"].append(photo)
+        folder = "" if YEAR_FOLDER.match(e["folder"]) else e["folder"]
+        if folder:
+            events.setdefault(folder, {"src": folder, "photos": []})["photos"].append(photo)
             continue
         base = SEQ_SUFFIX.sub("", e["name"])
         ndate, title = title_of(base)
-        if title is None:
-            events["\0" + pid] = {"src": e["name"], "photos": [photo]}
+        d = ndate or e["date"] or ""
+        if title is None or title["zh"] in daily_titles or DAILY_NAME.match(title["zh"]):
+            year = d[:4] or "—"
+            events.setdefault("\2" + year, {"daily": year, "photos": []})["photos"].append(photo)
         else:
-            loose.append((title["zh"], ndate or e["date"] or "", base, photo))
+            loose.append((title["zh"], d, base, photo))
     loose.sort(key=lambda x: (x[0], x[1]))
     run = None
     for zh, d, base, photo in loose:
@@ -219,15 +232,15 @@ def main():
         events["\1" + photo["id"]] = ev
         run = {"zh": zh, "last": d, "ev": ev}
     trips, by_day = map_links()
-    try:
-        en_of = json.loads(TITLES_EN.read_text(encoding="utf-8"))
-    except Exception:
-        en_of = {}
     missing = set()
     date_today = TODAY
     auto_before = json.dumps(en_of, sort_keys=True)
     data = []
     for ev in events.values():
+        if ev.get("daily"):
+            photos = sorted(ev["photos"], key=lambda p: (not p.pop("cover"), p["d"] or "9999", p["id"]))
+            data.append({"t": {"zh": "日常照片", "en": "Daily life photos"}, "d": ev["daily"].strip("—"), "photos": photos})
+            continue
         date, title = title_of(ev["src"])
         if title and title["en"] == title["zh"] and CJK.search(title["zh"]):   # no English given in the name
             if title["zh"] not in en_of:

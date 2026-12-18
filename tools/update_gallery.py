@@ -266,6 +266,7 @@ def main():
     except Exception:
         en_of = {}
     daily_titles = set(en_of.get("_daily", []))
+    own_titles = set(en_of.get("_own", []))   # always a card of their own, even with one photo (Lake Tahoe)
     # "_periods": a stretch of years shown under one heading, e.g. "2014–2016 (LKJH)" (林口國中);
     # inside it, cards work as usual (themed events, plus one 日常照片 card per year).
     periods = en_of.get("_periods", [])
@@ -409,7 +410,7 @@ def main():
                 photo.pop("t", None)
                 to_daily(photo, d, r["per"])
             continue
-        if len(r["photos"]) == 1 and r["per"] >= 0:   # a lone photo in the school years: into that year's 日常照片
+        if len(r["photos"]) == 1 and r["per"] >= 0 and r["event"] not in own_titles:   # a lone photo in the school years: into that year's 日常照片
             d, photo = r["photos"][0]
             photo["c"] = [r["event"]] + photo.get("c", [])
             photo.pop("t", None)

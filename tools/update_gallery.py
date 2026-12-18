@@ -266,7 +266,10 @@ def main():
     except Exception:
         en_of = {}
     daily_titles = set(en_of.get("_daily", []))
-    own_titles = set(en_of.get("_own", []))   # always a card of their own, even with one photo (Lake Tahoe)
+    own_titles = set(en_of.get("_own", []))
+    rename = {k: v for k, v in en_of.get("_rename", {}).items() if not k.startswith("_")}
+    photo_to = {k: v for k, v in en_of.get("_photo", {}).items() if not k.startswith("_")}   # photo id -> card name / "@daily"
+    moved = []   # always a card of their own, even with one photo (Lake Tahoe)
     # "_periods": a stretch of years shown under one heading, e.g. "2014–2016 (LKJH)" (林口國中);
     # inside it, cards work as usual (themed events, plus one 日常照片 card per year).
     periods = en_of.get("_periods", [])
@@ -307,6 +310,17 @@ def main():
         if pid in hidden:
             continue
         photo = {"id": pid, "w": e["w"], "h": e["h"], "d": e["date"], "cover": bool(COVER.match(e["name"]))}
+        if pid in photo_to:   # "_photo" in gallery_titles.json: this photo was moved in the edit mode
+            ndate, event, desc, stage = parse_name(e["name"])
+            event = event["zh"] if isinstance(event, dict) else event
+            photo["d"] = ndate or e["date"] or ""
+            photo["k"] = event
+            photo["c"] = ([event] if event else []) + ([desc] if desc else [])
+            if photo_to[pid] == "@daily":
+                to_daily(photo, photo["d"], period_of(photo["d"], stage))
+            else:
+                moved.append((photo_to[pid], photo, stage))
+            continue
         folder = "" if YEAR_FOLDER.match(e["folder"]) else e["folder"]
         if folder:   # a folder is one event; each photo's own name (minus the folder's title) is its caption
             ndate, event, desc, stage = parse_name(e["name"])
@@ -314,6 +328,7 @@ def main():
             event = event["zh"] if isinstance(event, dict) else event
             fdate, ft = title_of(folder)
             fz = ft["zh"] if ft else folder
+            photo["k"] = event or fz   # the photo's own activity name, for the edit mode
             cap = ([event] if event and event != fz else []) + ([desc] if desc else [])
             if fz in daily_titles:   # a folder for something listed in "_daily": its photos go to the 日常照片 card
                 photo["c"] = cap or [fz]
@@ -321,7 +336,7 @@ def main():
                 continue
             if cap:
                 photo["c"] = cap
-            ev = events.setdefault(folder, {"src": folder, "photos": [], "fz": fz, "per": period_of(fdate or photo["d"], stage)})
+            ev = events.setdefault(folder, {"src": folder, "photos": [], "fz": fz, "k": fz, "kf": 1, "per": period_of(fdate or photo["d"], stage)})
             ev["photos"].append(photo)
             continue
         ndate, event, desc, stage = parse_name(e["name"])
@@ -332,6 +347,7 @@ def main():
             if event["en"] != event["zh"]:
                 photo["t"] = event   # English given in the name ("中文 | English")
             event = event["zh"]
+        photo["k"] = event   # the photo's own activity name, for the edit mode
         own = event   # "_same" in gallery_titles.json: names you want merged by hand (暑期活動 -> 數資班畢旅)
         event = same.get(event, event)
         if event is None or DAILY_NAME.match(event):
@@ -423,8 +439,18 @@ def main():
             t["en"] = t["zh"]
         for _, ph in r["photos"]:
             ph.pop("t", None)
-        events["\1" + r["photos"][0][1]["id"]] = {"title": t or {"zh": r["event"], "en": r["event"]}, "d": d0, "per": r["per"],
+        events["\1" + r["photos"][0][1]["id"]] = {"title": t or {"zh": r["event"], "en": r["event"]}, "d": d0, "per": r["per"], "k": r["event"],
                                                   "photos": [ph for _, ph in r["photos"]]}
+    for target, photo, stage in moved:   # photos moved by hand join the card with that name (else 日常照片)
+        ev = next((x for x in events.values() if x.get("k") == target), None)
+        if ev is None:
+            to_daily(photo, photo["d"], period_of(photo["d"], stage))
+            continue
+        if photo["c"] and photo["c"][0] == target:
+            photo["c"] = photo["c"][1:]
+        if not photo["c"]:
+            photo.pop("c")
+        ev["photos"].append(photo)
     trips, by_day = map_links()
     missing = set()
     date_today = TODAY
@@ -455,9 +481,11 @@ def main():
             data.append({"t": {"zh": "日常照片", "en": "Daily life photos"}, "d": ev["daily"].strip("—"), "photos": photos, "_per": ev["per"]})
             continue
         if "title" in ev:
-            date, title = ev["d"], ev["title"]
+            date, title = ev["d"], dict(ev["title"])
         else:
             date, title = title_of(ev["src"])
+        if title and ev.get("k") in rename:   # "_rename" in gallery_titles.json: card name -> new title (edit mode)
+            title = {"zh": rename[ev["k"]], "en": rename[ev["k"]]}
         if title and title["en"] == title["zh"] and CJK.search(title["zh"]):   # no English given in the name
             if title["zh"] not in en_of:
                 en = translate(title["zh"])
@@ -474,7 +502,9 @@ def main():
         if not date:
             dates = sorted(p["d"] for p in photos if p["d"])
             date = dates[0] if dates else ""
-        item = {"t": title, "d": date, "photos": photos}
+        item = {"t": title, "d": date, "photos": photos, "k": ev.get("k")}
+        if ev.get("kf"):
+            item["kf"] = 1   # a Drive folder: can't be merged by name
         if ev.get("per", -1) >= 0:
             item["_per"] = ev["per"]
         link = link_for([date] + [p["d"] for p in photos], trips, by_day)

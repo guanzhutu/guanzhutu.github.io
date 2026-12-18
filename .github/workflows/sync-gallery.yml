@@ -11,6 +11,7 @@ on:
     paths:
       - tools/update_gallery.py
       - tools/attention.py
+      - tools/gallery_titles.json   # edits from the edit mode
       - .github/workflows/sync-gallery.yml
 
 permissions:

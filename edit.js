@@ -253,12 +253,13 @@ async function editCard(data, i) {
   const e = data[i], daily = !e.k, cards = data.filter(x => x.k && x !== e);
   const opts = (sel = '') => cards.map(x => `<option value="${esc(x.k)}"${x.k === sel ? ' selected' : ''}>${esc(x.t.zh)}（${esc(x.d)}）</option>`).join('');
   const photos = e.photos.map((p, j) => `<div class="ph" data-j="${j}"><img src="images/gallery/${p.id}_t.webp" alt="">
-    <div><div class="muted">${esc(p.d || '')} · 活動名：${esc(p.k || '—')}</div>
+    <div><div class="muted">${esc(p.d || '')} · 活動名：${esc(p.k || '—')}
+      <label class="chk" style="display:inline-flex;margin:0 0 0 10px"><input type="radio" name="gzcover" value="${esc(p.id)}"${j === 0 ? ' checked' : ''}> 封面</label></div>
       ${(p.c ? splitCap(p.c) : []).map(([z, en], q) => `<div class="row" style="align-items:center"><span style="flex:0 0 auto">${esc(z)}</span><input type="text" data-cap="${q}" data-zh="${esc(z)}" value="${esc(en)}" placeholder="English"></div>`).join('')}
       <label style="font-weight:400" class="muted">這張移到…</label><select data-move><option value="">（不動）</option>${daily ? '' : '<option value="@daily">當年的日常照片</option>'}${opts()}<option value="@reset">取消之前的移動（回到原本的位置）</option></select>
     </div></div>`).join('');
   const ok = await modal(`<h3>${daily ? `日常照片 · ${esc(e.d)}` : '編輯卡片'}</h3>
-    ${daily ? '<p class="muted">日常照片沒有標題；可以修改每張照片說明的英文，或把照片移到某張卡片。</p>' : `
+    ${daily ? '<p class="muted">日常照片沒有標題；可以選封面、修改每張照片說明的英文，或把照片移到某張卡片。</p>' : `
       <div class="row"><div><label>中文標題</label><input type="text" id="gzzh" value="${esc(e.t.zh)}"></div>
         <div><label>English title</label><input type="text" id="gzen" value="${esc(e.t.en)}"></div></div>
       <label class="chk"><input type="checkbox" id="gzdaily"> 併入當年的日常照片（照片保留各自說明）</label>
@@ -269,7 +270,7 @@ async function editCard(data, i) {
     <div class="acts"><button class="gz-btn" data-no>取消</button><button class="gz-btn primary" data-ok>儲存</button></div>`, (box, close) => {
     $('[data-no]', box).onclick = () => close(null);
     $('[data-ok]', box).onclick = () => {
-      const r = { caps: {}, moves: [] };
+      const r = { caps: {}, moves: [], cover: $('input[name=gzcover]:checked', box)?.value };
       if (!daily) {
         r.zh = $('#gzzh', box).value.trim(); r.en = $('#gzen', box).value.trim();
         r.daily = $('#gzdaily', box).checked; r.own = $('#gzown', box)?.checked; r.merge = $('#gzmerge', box)?.value || '';
@@ -297,6 +298,10 @@ async function editCard(data, i) {
         if (ok.merge) e.photos.forEach(p => { obj('_photo')[p.id] = ok.merge; });
       }
       Object.entries(ok.caps).forEach(([zh, en]) => setEn(zh, en));
+      if (ok.cover && ok.cover !== e.photos[0].id) {   // one cover per card: the chosen photo leads the card
+        const ids = new Set(e.photos.map(p => p.id));
+        o._cover = (o._cover || []).filter(id => !ids.has(id)).concat(ok.cover);
+      }
       ok.moves.forEach(([id, to]) => { if (to === '@reset') delete obj('_photo')[id]; else obj('_photo')[id] = to; });
     }, msg);
     toast(changed ? '已儲存。GitHub 正在重建相簿，約 2 分鐘後重新整理就會看到。' : '沒有變更。', 6000);

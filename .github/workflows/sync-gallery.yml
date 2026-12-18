@@ -26,6 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # the newest version, not the one that started the run (quick edits queue up)
 
       - uses: actions/setup-python@v5
         with:

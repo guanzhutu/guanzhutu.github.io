@@ -123,6 +123,20 @@ def parse_name(stem):
     return date, parts[0], " · ".join(parts[1:]) or None, stage
 
 
+SMALL_WORDS = {"a", "an", "the", "and", "or", "nor", "but", "of", "in", "on", "at", "to", "for", "with", "by", "from", "as", "vs"}
+
+
+def title_case(en):
+    """English titles in Title Case: 'Daily life photos' -> 'Daily Life Photos', 'Ordering at McDonald's'
+    keeps 'at' small; words that already have capitals (NTU, McDonald's, PLD) stay as they are."""
+    words = en.split(" ")
+    def cap(w, first):   # each part of a hyphenated word on its own: Mid-autumn -> Mid-Autumn
+        if not w or w.startswith(("d'", "l'")) or (not first and w.lower() in SMALL_WORDS):
+            return w
+        return "-".join(x if any(c.isupper() for c in x) else x[:1].upper() + x[1:] for x in w.split("-"))
+    return " ".join(cap(w, i == 0) for i, w in enumerate(words))
+
+
 def map_links():
     """Travel-map lookups: real trips (playlist + date range) and every video by its date."""
     try:
@@ -268,6 +282,7 @@ def main():
     daily_titles = set(en_of.get("_daily", []))
     own_titles = set(en_of.get("_own", []))
     rename = {k: v for k, v in en_of.get("_rename", {}).items() if not k.startswith("_")}
+    covers = set(en_of.get("_cover", []))   # photo ids chosen as card covers in the edit mode
     photo_to = {k: v for k, v in en_of.get("_photo", {}).items() if not k.startswith("_")}   # photo id -> card name / "@daily"
     moved = []   # always a card of their own, even with one photo (Lake Tahoe)
     # "_periods": a stretch of years shown under one heading, e.g. "2014–2016 (LKJH)" (林口國中);
@@ -309,7 +324,7 @@ def main():
     for pid, e in state.items():
         if pid in hidden:
             continue
-        photo = {"id": pid, "w": e["w"], "h": e["h"], "d": e["date"], "cover": bool(COVER.match(e["name"]))}
+        photo = {"id": pid, "w": e["w"], "h": e["h"], "d": e["date"], "cover": bool(COVER.match(e["name"])) or pid in covers}
         if pid in photo_to:   # "_photo" in gallery_titles.json: this photo was moved in the edit mode
             ndate, event, desc, stage = parse_name(e["name"])
             event = event["zh"] if isinstance(event, dict) else event
@@ -471,14 +486,14 @@ def main():
         else:
             missing.add(t["zh"])
         return t
-    for ev in events.values():
+    for ev in events.values():   # (English titles and captions get Title Case below)
         for ph in ev["photos"]:
             if ph.get("c"):
                 parts = [english({"zh": x, "en": x}) for x in ph["c"]]
-                ph["c"] = {"zh": " · ".join(x["zh"] for x in parts), "en": " · ".join(x["en"] for x in parts)}
+                ph["c"] = {"zh": " · ".join(x["zh"] for x in parts), "en": " · ".join(title_case(x["en"]) for x in parts)}
         if ev.get("daily"):
             photos = sorted(ev["photos"], key=lambda p: (not p.pop("cover"), p["d"] or "9999", p["id"]))
-            data.append({"t": {"zh": "日常照片", "en": "Daily life photos"}, "d": ev["daily"].strip("—"), "photos": photos, "_per": ev["per"]})
+            data.append({"t": {"zh": "日常照片", "en": "Daily Life Photos"}, "d": ev["daily"].strip("—"), "photos": photos, "_per": ev["per"]})
             continue
         if "title" in ev:
             date, title = ev["d"], dict(ev["title"])
@@ -502,6 +517,8 @@ def main():
         if not date:
             dates = sorted(p["d"] for p in photos if p["d"])
             date = dates[0] if dates else ""
+        if title:
+            title = {"zh": title["zh"], "en": " · ".join(title_case(x) for x in title["en"].split(" · "))}
         item = {"t": title, "d": date, "photos": photos, "k": ev.get("k")}
         if ev.get("kf"):
             item["kf"] = 1   # a Drive folder: can't be merged by name

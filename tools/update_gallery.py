@@ -332,6 +332,8 @@ def main():
             if event["en"] != event["zh"]:
                 photo["t"] = event   # English given in the name ("中文 | English")
             event = event["zh"]
+        own = event   # "_same" in gallery_titles.json: names you want merged by hand (暑期活動 -> 數資班畢旅)
+        event = same.get(event, event)
         if event is None or DAILY_NAME.match(event):
             to_daily(photo, d, pi)
         elif event in daily_titles:
@@ -340,8 +342,7 @@ def main():
         else:
             if desc:
                 photo["c"] = [desc]
-            event = same.get(event, event)   # "_same" in gallery_titles.json: names you want merged by hand
-            photo["_ev"] = event
+            photo["_ev"] = event if own in daily_titles else own   # a plain name (暑期活動) makes no caption
             loose.append((event, d, photo, pi))
     # photos of one event uploaded at different times: same event name, at most 7 days apart
     loose.sort(key=lambda x: (x[0], x[1]))

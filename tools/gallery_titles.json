@@ -185,7 +185,9 @@
  "畢業暑假": "Graduation summer vacation",
  "畢業照": "Graduation photos",
  "_same": {
-  "_note": "Merge differently named events by hand: \"other name\": \"card name\" (dates must still be within 7 days)."
+  "_note": "Merge differently named events by hand: \"other name\": \"card name\" (dates must still be within 7 days).",
+  "暑期活動": "數資班畢旅",
+  "海港騎單車": "數資班畢旅"
  },
  "中秋": "Mid-Autumn Festival",
  "醫研社": "Medical club",
@@ -218,5 +220,6 @@
  "辰拉麵": "Chen Ramen",
  "_own": [
   "Thanksgiving"
- ]
+ ],
+ "數資班畢旅": "Graduation trip with the math & science classes"
 }

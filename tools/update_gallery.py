@@ -400,10 +400,15 @@ def main():
             r["photos"].sort(key=lambda x: x[0])
         for _, ph in r["photos"]:   # a photo whose own name differs from the card title keeps it as its caption
             ev = ph.pop("_ev", r["event"])
-            if ev != r["event"]:
+            if ev != r["event"] or r["event"] in daily_titles:
                 ph["c"] = [ev] + ph.get("c", [])
     for r in runs:
         d0 = min((d for d, _ in r["photos"] if d), default="")
+        if r["event"] in daily_titles and r["per"] >= 0:   # merged into one name listed in "_daily" (中秋烤肉 + 中秋過夜 -> 中秋)
+            for d, photo in r["photos"]:
+                photo.pop("t", None)
+                to_daily(photo, d, r["per"])
+            continue
         if len(r["photos"]) == 1 and r["per"] >= 0:   # a lone photo in the school years: into that year's 日常照片
             d, photo = r["photos"][0]
             photo["c"] = [r["event"]] + photo.get("c", [])

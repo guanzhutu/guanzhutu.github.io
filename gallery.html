@@ -518,7 +518,7 @@
   // Reveal sections on scroll
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.08 }) : null;
+  }), { threshold: 0, rootMargin: "0px 0px -40px 0px" }) : null;   // any part on screen: tall sections (a long gallery on a phone) never reach a percentage
   document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 
   // Interactive crystal lattice: atoms are pushed away by the cursor and spring back

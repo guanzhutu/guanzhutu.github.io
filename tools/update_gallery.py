@@ -314,6 +314,10 @@ def main():
             fdate, ft = title_of(folder)
             fz = ft["zh"] if ft else folder
             cap = ([event] if event and event != fz else []) + ([desc] if desc else [])
+            if fz in daily_titles:   # a folder for something listed in "_daily": its photos go to the 日常照片 card
+                photo["c"] = cap or [fz]
+                to_daily(photo, photo["d"] or fdate, period_of(photo["d"] or fdate, stage))
+                continue
             if cap:
                 photo["c"] = cap
             ev = events.setdefault(folder, {"src": folder, "photos": [], "fz": fz, "per": period_of(fdate or photo["d"], stage)})

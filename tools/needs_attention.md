@@ -3,13 +3,14 @@
 Written by the nightly GitHub syncs (no Claude usage). Empty sections mean nothing to do.
 
 <!-- gallery -->
-## Gallery photos to name (28)
+## Gallery photos to name (26)
 
-Checked 2026-12-18 UTC.
+Checked 2026-12-19 UTC.
 
 - 三仙台 → Sanxiantai — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 中秋烤肉 → Mid-autumn barbecue — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 中秋連假聚會 → Mid-Autumn Festival holiday party — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
+- 仲一 → Zhongyi — auto-translated 2026-12-19; fix it in tools/gallery_titles.json if it reads oddly
 - 化學營 → Chemistry camp — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 北回歸線標誌 → Tropic of Cancer sign — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 台南教育旅行 · 水晶教堂 → Tainan Educational Travel·Crystal Church — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
@@ -32,9 +33,6 @@ Checked 2026-12-18 UTC.
 - 高三作業 · 筆袋文具 → Senior year homework·Pencil case and stationery — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 鹿野高台 → Luye Highland — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
 - 麥當勞 → McDonald's — auto-translated 2026-12-17; fix it in tools/gallery_titles.json if it reads oddly
-- Same picture twice on Drive: 2017/2017_高一_去鈞羿家 (shown: 2016-2017_高一_去鈞羿家) — delete one copy
-- Same picture twice on Drive: 2017/2017_高一_小巨蛋溜冰 (shown: 2016-2017_高一_小巨蛋溜冰) — delete one copy
-- Same picture twice on Drive: 2018/2018_高二_教室下課 (shown: 2017-2018_高二_教室下課) — delete one copy
 <!-- /gallery -->
 
 <!-- travel -->

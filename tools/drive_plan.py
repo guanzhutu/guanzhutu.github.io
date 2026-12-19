@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FOLDER = "1gvKqrPBq_145e2zQhaQ-xMj2NNVDB_Os"
+FOLDER = "1F6QCaMzAOMxpvhnbiOS1b6dL6nP7GLL2"
 OUT = ROOT / "tools" / "organize_gallery.gs"
 
 

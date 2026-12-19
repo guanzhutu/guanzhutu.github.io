@@ -36,7 +36,7 @@ try:   # iPhone photos
 except ImportError:
     pass
 
-FOLDER = "1gvKqrPBq_145e2zQhaQ-xMj2NNVDB_Os"
+FOLDER = "1F6QCaMzAOMxpvhnbiOS1b6dL6nP7GLL2"
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "gallery.html"
 LIFE = ROOT / "life.html"   # travel-map data, to link an event to its videos

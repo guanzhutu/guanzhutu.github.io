@@ -27,6 +27,7 @@ import tempfile
 from pathlib import Path
 
 import gdown
+import os
 from PIL import Image, ImageOps
 
 try:   # iPhone photos
@@ -223,6 +224,12 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         # listing only; gdown still creates the folder tree under output, so keep it in tmp
         files = gdown.download_folder(id=FOLDER, output=str(Path(tmp) / "list"), quiet=True, skip_download=True) or []
+        listed = sum(1 for f in files if Path(f.path).suffix.lower() in EXT)
+        if state and listed < len(state) / 2 and not os.environ.get("GALLERY_ALLOW_SHRINK"):
+            # Drive answered with far fewer photos than last time: a half-done upload or a listing glitch.
+            # Keep the page as it is rather than removing most of it; the next run looks again.
+            print(f"Drive lists {listed} photos, last time {len(state)}: nothing changed this run (set GALLERY_ALLOW_SHRINK=1 if that is intended)")
+            return 0
         for f in files:
             parts = Path(f.path).parts
             if any(p.startswith("_") for p in parts) or Path(f.path).suffix.lower() not in EXT:
@@ -281,6 +288,12 @@ def main():
         en_of = {}
     daily_titles = set(en_of.get("_daily", []))
     own_titles = set(en_of.get("_own", []))
+    # "_cards": when present, only these titles (and "_own") get a card of their own; every other photo goes
+    # into that year's 日常照片 card, captioned with its activity name. Cards are picked by hand in the edit mode.
+    card_titles = set(en_of.get("_cards", []))
+    cards_only = "_cards" in en_of
+    def is_daily(t):
+        return t in daily_titles or (cards_only and t not in card_titles and t not in own_titles)
     rename = {k: v for k, v in en_of.get("_rename", {}).items() if not k.startswith("_")}
     covers = set(en_of.get("_cover", []))   # photo ids chosen as card covers in the edit mode
     photo_to = {k: v for k, v in en_of.get("_photo", {}).items() if not k.startswith("_")}   # photo id -> card name / "@daily"
@@ -345,7 +358,7 @@ def main():
             fz = ft["zh"] if ft else folder
             photo["k"] = event or fz   # the photo's own activity name, for the edit mode
             cap = ([event] if event and event != fz else []) + ([desc] if desc else [])
-            if fz in daily_titles:   # a folder for something listed in "_daily": its photos go to the 日常照片 card
+            if is_daily(fz):   # a folder for something listed in "_daily": its photos go to the 日常照片 card
                 photo["c"] = cap or [fz]
                 to_daily(photo, photo["d"] or fdate, period_of(photo["d"] or fdate, stage))
                 continue
@@ -367,7 +380,7 @@ def main():
         event = same.get(event, event)
         if event is None or DAILY_NAME.match(event):
             to_daily(photo, d, pi)
-        elif event in daily_titles:
+        elif is_daily(event):
             photo["c"] = [event] + ([desc] if desc else [])   # what this picture is about, shown in the viewer
             to_daily(photo, d, pi)
         else:
@@ -433,11 +446,11 @@ def main():
             r["photos"].sort(key=lambda x: x[0])
         for _, ph in r["photos"]:   # a photo whose own name differs from the card title keeps it as its caption
             ev = ph.pop("_ev", r["event"])
-            if ev != r["event"] or r["event"] in daily_titles:
+            if ev != r["event"] or is_daily(r["event"]):
                 ph["c"] = [ev] + ph.get("c", [])
     for r in runs:
         d0 = min((d for d, _ in r["photos"] if d), default="")
-        if r["event"] in daily_titles and r["per"] >= 0:   # merged into one name listed in "_daily" (中秋烤肉 + 中秋過夜 -> 中秋)
+        if is_daily(r["event"]) and r["per"] >= 0:   # merged into one name listed in "_daily" (中秋烤肉 + 中秋過夜 -> 中秋)
             for d, photo in r["photos"]:
                 photo.pop("t", None)
                 to_daily(photo, d, r["per"])

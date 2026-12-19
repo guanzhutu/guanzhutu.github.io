@@ -199,11 +199,6 @@
  "高一寒假": "Winter break",
  "畢業暑假": "Graduation summer vacation",
  "畢業照": "Graduation photos",
- "_same": {
-  "_note": "Merge differently named events by hand: \"other name\": \"card name\" (dates must still be within 7 days).",
-  "暑期活動": "數資班畢旅",
-  "海港騎單車": "數資班畢旅"
- },
  "中秋": "Mid-Autumn Festival",
  "醫研社": "Medical club",
  "麥當勞": "McDonald's",
@@ -237,14 +232,6 @@
   "Thanksgiving"
  ],
  "數資班畢旅": "Graduation Trip",
- "_cover": [
-  "1k0oSTOKunXs9ZF992VBLdy9b1U8UIcHj",
-  "1JbJSuBlnVDrY7u7DXzCrU9LxENHUDTfa",
-  "1sUjvtQjC5m5n-tMkyRdhCtJGIBVjkm6B",
-  "1vTnriz9jL0SfoPShxQ7lkgYRqiYEesy9",
-  "1bt5reY1ySaFfats5sMLwG1g-4YNP1g8e",
-  "1RmYiIgYuinka4_IHvUj4T9gDpaHNbBlF"
- ],
  "畢業班遊": "Graduation Trip",
  "露營團": "Camping Trip",
  "全國科展": "National Science Fair",
@@ -327,5 +314,14 @@
  "祖父母家": "Grandparents' House",
  "背板合照": "Photo at the Backdrop",
  "酒吧": "Bar",
- "旅館": "Hotel"
+ "旅館": "Hotel",
+ "_cards": [
+  "畢業班遊",
+  "畢業旅行",
+  "嘉義教育旅行",
+  "台南教育旅行",
+  "JU遊",
+  "迎新宿營",
+  "露營團"
+ ]
 }

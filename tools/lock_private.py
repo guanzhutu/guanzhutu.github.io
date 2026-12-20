@@ -68,6 +68,9 @@ def main():
         import lock_dmv
         if (lock_dmv.SRC / "index.html").exists():
             lock_dmv.build(pw)
+        import lock_pantry   # Pantry Ledger (pantry/), same password and salt
+        if (lock_pantry.SRC / "index.html").exists():
+            lock_pantry.build(pw)
     except ImportError:
         pass
 
@@ -148,7 +151,7 @@ TEMPLATE = r"""<!doctype html>
     border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
   .dmvmsg { color: var(--muted); margin-top: 28px; }
   .pfilter[hidden] { display: none; }
-  .pview button[data-view=dmv] { display: none; }   /* the quiz is opened from its card under 其他 · Other */
+  .pview button[data-view=dmv], .pview button[data-view=pantry] { display: none; }   /* opened from their cards under 其他 · Other */
   #content table { border-collapse: collapse; } #content td, #content th { border: 1px solid var(--line); padding: 6px 10px; }
 </style>
 </head>
@@ -198,14 +201,20 @@ TEMPLATE = r"""<!doctype html>
         sem: () => tiers(group(D.sems.map(s => ({ s, items: D.courses.filter(x => x.sem.includes(s.k)) })).filter(g => g.items.length)
           .map(g => ({ y: g.s.year, html: card(g.s.zh, g.s.en, '📅', YC[g.s.k.slice(0, 2)] || 'app', g.items) })), 'y')),
         dmv: () => '<p class="dmvmsg">題庫載入中… · Loading the quiz…</p>',
+        pantry: () => '<p class="dmvmsg">食帳本載入中… · Loading Pantry Ledger…</p>',
       };
-      let quiz = null;   // DMV quiz: dmv/data.bin is encrypted with this same key (tools/lock_dmv.py); loaded only when its tab is opened
-      const loadQuiz = async () => {
-        if (!quiz) quiz = (async () => {
-          const r = await fetch('dmv/data.bin', { cache: 'no-cache' });
+      // apps packed and encrypted with this same key, loaded only when their card is opened:
+      // dmv/data.bin (tools/lock_dmv.py) and pantry/data.bin (tools/lock_pantry.py)
+      const APPS = { dmv: { bin: 'dmv/data.bin', magic: 'DMV1', title: '加州駕照刷題 · DMV quiz', tool: 'lock_dmv.py' },
+                     pantry: { bin: 'pantry/data.bin', magic: 'PAN1', title: '食帳本 · Pantry Ledger', tool: 'lock_pantry.py' } };
+      const loaded = {};
+      const loadApp = async v => {
+        const A = APPS[v];
+        if (!loaded[v]) loaded[v] = (async () => {
+          const r = await fetch(A.bin, { cache: 'no-cache' });
           if (!r.ok) throw new Error('fetch');
           const buf = new Uint8Array(await r.arrayBuffer());
-          if (new TextDecoder().decode(buf.subarray(0, 4)) !== 'DMV1' || buf.subarray(8, 24).some((b, i) => b !== bytes(SALT)[i])) throw new Error('relock');
+          if (new TextDecoder().decode(buf.subarray(0, 4)) !== A.magic || buf.subarray(8, 24).some((b, i) => b !== bytes(SALT)[i])) throw new Error('relock');
           const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
           const plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(24, 36) }, key, buf.subarray(36)));
           const n = new DataView(plain.buffer, plain.byteOffset, 4).getUint32(0);
@@ -213,26 +222,28 @@ TEMPLATE = r"""<!doctype html>
           const url = {}, img = {};
           for (const [name, mime, off, len] of M.files) url[name] = URL.createObjectURL(new Blob([plain.subarray(4 + n + off, 4 + n + off + len)], { type: mime }));
           Object.keys(url).forEach(k => { if (k.startsWith('img/')) img[k.slice(4)] = url[k]; });
+          if (!M.patch.length) return M.app;   // everything already inside the page (Pantry Ledger)
           return M.app.replace(M.patch[0], '(' + JSON.stringify(img) + ')[p.split("/").pop()]').replace(M.patch[1], 'fetch(' + JSON.stringify(url['questions.json']) + ')');
         })();
         try {
-          const app = await quiz;
-          if (!views.querySelector('.dmvmsg')) return;   // switched away meanwhile
+          const app = await loaded[v];
+          if (!views.querySelector('.dmvmsg') || cur !== v) return;   // switched away meanwhile
           const f = document.createElement('iframe');
-          f.className = 'dmvframe'; f.title = '加州駕照刷題 · DMV quiz'; f.srcdoc = app;
+          f.className = 'dmvframe'; f.title = A.title; f.srcdoc = app;
           views.innerHTML = ''; views.appendChild(f);   // (not replaceChildren: missing before iOS 14)
         } catch (e) {
-          quiz = null;
+          loaded[v] = null;
           const m = views.querySelector('.dmvmsg');
-          if (m) m.textContent = e.message === 'relock' ? '題庫需要重新上鎖（python tools/lock_dmv.py）· Quiz needs to be re-locked' : '題庫載入失敗，請重新整理 · Could not load the quiz, please reload';
+          if (m && cur === v) m.textContent = e.message === 'relock' ? `需要重新上鎖（python tools/${A.tool}）· Needs to be re-locked` : '載入失敗，請重新整理 · Could not load, please reload';
         }
       };
+      let cur = '';
       const btns = $('content').querySelectorAll('.pview button');
       const show = v => {
         if (!render[v]) v = 'type';
-        views.innerHTML = render[v]();
-        const pf = $('content').querySelector('.pfilter'); if (pf) pf.hidden = v === 'dmv';
-        if (v === 'dmv') loadQuiz();
+        views.innerHTML = render[v](); cur = v;
+        const pf = $('content').querySelector('.pfilter'); if (pf) pf.hidden = !!APPS[v];
+        if (APPS[v]) loadApp(v);
         btns.forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
         try { localStorage.setItem('private-view', v); } catch (e) {}
         const q = $('content').querySelector('.pfilter'); if (q && q.value) q.dispatchEvent(new Event('input'));

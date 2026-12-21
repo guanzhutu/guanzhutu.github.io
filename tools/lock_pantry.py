@@ -45,6 +45,7 @@ def pack():
                 cache[p] = f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode()
                 n_img += 1
             it["img"] = cache[p]
+    data["uploads"] = uploads()   # pictures uploaded from the page (Sheet tab "Images"); they win over images/
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     app = (app.replace("<head>", '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
               .replace(DATA_JS, "<script>window.GROCERY_DATA = " + blob + ";</script>", 1)
@@ -52,6 +53,26 @@ def pack():
               .replace(FETCH_SNAP, "Promise.reject()", 1))   # the snapshot is inside the page already
     head = json.dumps({"app": app, "files": [], "patch": []}, ensure_ascii=False).encode("utf-8")
     return struct.pack(">I", len(head)) + head, n_img, len(data.get("items", []))
+
+
+def uploads():
+    """{item name (lowercase): data URI} from the Sheet's "Images" tab, read from data/grocery.xlsx
+    (update_data.py downloads it). data.json leaves these out; the page reads them like the live Sheet."""
+    xlsx = SRC / "data" / "grocery.xlsx"
+    if not xlsx.exists():
+        return {}
+    sys.path.insert(0, str(SRC))
+    import update_data
+    out = {}
+    for name, rows in update_data.read_workbook(xlsx.read_bytes()):
+        head = [str(update_data.text(rows[0], i) or "").strip().lower() for i in range(len(rows[0]))] if rows else []
+        if "image key" in head and "image data" in head:
+            ki, di = head.index("image key"), head.index("image data")
+            for r in rows[1:]:
+                k, v = str(update_data.text(r, ki) or "").strip().lower(), str(update_data.text(r, di) or "")
+                if k and v.startswith("data:image/"):
+                    out[k] = v
+    return out
 
 
 def build(pw):

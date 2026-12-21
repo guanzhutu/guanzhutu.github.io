@@ -191,22 +191,21 @@ TEMPLATE = r"""<!doctype html>
     if (dEl && views) {   // course list (JSON) -> cards, grouped by type or by semester
       const D = JSON.parse(dEl.textContent);
       const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-      const row = x => x.view ? `<li><a href="#${esc(x.view)}" data-goto="${esc(x.view)}"><span class="cn">${esc(x.zh)}<small>${esc(x.en)}</small></span></a></li>` : `<li><a href="https://drive.google.com/drive/folders/${encodeURIComponent(x.id)}?usp=drive_link" target="_blank" rel="noopener"><span class="cn">${esc(x.zh)}<small>${esc(x.en)}</small></span></a></li>`;
+      const row = x => x.href ? `<li><a href="${esc(x.href)}"><span class="cn">${esc(x.zh)}<small>${esc(x.en)}</small></span></a></li>` : x.view ? `<li><a href="#${esc(x.view)}" data-goto="${esc(x.view)}"><span class="cn">${esc(x.zh)}<small>${esc(x.en)}</small></span></a></li>` : `<li><a href="https://drive.google.com/drive/folders/${encodeURIComponent(x.id)}?usp=drive_link" target="_blank" rel="noopener"><span class="cn">${esc(x.zh)}<small>${esc(x.en)}</small></span></a></li>`;
       const card = (zh, en, icon, c, items) => `<div class="cat" data-c="${esc(c)}"><h3><span class="ci">${esc(icon)}</span><span class="ct">${esc(zh)}<small>${esc(en)}</small></span><small class="cc">${items.length}</small></h3><ul>${items.map(row).join('')}</ul></div>`;
       const group = (list, key) => { const out = []; list.forEach(g => { let t = out.find(t => t.zh === g[key][0]); if (!t) out.push(t = { zh: g[key][0], en: g[key][1], cards: [] }); t.cards.push(g.html); }); return out; };
       const tiers = ts => ts.map(t => `<section class="tier"><h2>${esc(t.zh)} <span>${esc(t.en)}</span></h2><div class="cats">${t.cards.join('')}</div></section>`).join('');
       const YC = { B1: 'math', B2: 'lab', B3: 'chem', B4: 'sr', M1: 'm1', M2: 'm3' };
       const render = {
-        type: () => tiers(group(D.cats.map(c => ({ t: [c.tier, c.tier_en], html: card(c.zh, c.en, c.icon, c.c, D.courses.filter(x => x.cat === c.zh)) })), 't')),
+        type: () => tiers(group(D.cats.filter(c => !c.life).map(c => ({ t: [c.tier, c.tier_en], html: card(c.zh, c.en, c.icon, c.c, D.courses.filter(x => x.cat === c.zh)) })), 't')),
         sem: () => tiers(group(D.sems.map(s => ({ s, items: D.courses.filter(x => x.sem.includes(s.k)) })).filter(g => g.items.length)
           .map(g => ({ y: g.s.year, html: card(g.s.zh, g.s.en, '📅', YC[g.s.k.slice(0, 2)] || 'app', g.items) })), 'y')),
+        life: () => tiers(group(D.cats.filter(c => c.life).map(c => ({ t: [c.tier, c.tier_en], html: card(c.zh, c.en, c.icon, c.c, D.courses.filter(x => x.cat === c.zh)) })), 't')),
         dmv: () => '<p class="dmvmsg">題庫載入中… · Loading the quiz…</p>',
-        pantry: () => '<p class="dmvmsg">食帳本載入中… · Loading Pantry Ledger…</p>',
       };
       // apps packed and encrypted with this same key, loaded only when their card is opened:
-      // dmv/data.bin (tools/lock_dmv.py) and pantry/data.bin (tools/lock_pantry.py)
-      const APPS = { dmv: { bin: 'dmv/data.bin', magic: 'DMV1', title: '加州駕照刷題 · DMV quiz', tool: 'lock_dmv.py' },
-                     pantry: { bin: 'pantry/data.bin', magic: 'PAN1', title: '食帳本 · Pantry Ledger', tool: 'lock_pantry.py' } };
+      // dmv/data.bin (tools/lock_dmv.py). Pantry Ledger opens as its own page instead (pantry/, "href" in content.html)
+      const APPS = { dmv: { bin: 'dmv/data.bin', magic: 'DMV1', title: '加州駕照刷題 · DMV quiz', tool: 'lock_dmv.py' } };
       const loaded = {};
       const loadApp = async v => {
         const A = APPS[v];
@@ -244,7 +243,7 @@ TEMPLATE = r"""<!doctype html>
         views.innerHTML = render[v](); cur = v;
         const pf = $('content').querySelector('.pfilter'); if (pf) pf.hidden = !!APPS[v];
         if (APPS[v]) loadApp(v);
-        btns.forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
+        btns.forEach(b => b.setAttribute('aria-selected', b.dataset.view === (APPS[v] ? 'life' : v)));   // the apps sit under Life
         try { localStorage.setItem('private-view', v); } catch (e) {}
         const q = $('content').querySelector('.pfilter'); if (q && q.value) q.dispatchEvent(new Event('input'));
       };

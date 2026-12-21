@@ -2,7 +2,8 @@
 
 The page, a snapshot of its data (data/data.json) and the product pictures are packed into one
 encrypted file (PBKDF2-SHA256 -> AES-256-GCM, same salt as private.html), so the public repo only
-holds encrypted bytes. private.html opens it from its card under 其他 · Other.
+holds encrypted bytes. pantry/index.html opens it as a full page (the card under 生活 · Life links
+there); the key saved by private.html in this browser is reused, so no second password.
 
 On the website the page shows the snapshot taken when this ran. To see and edit the live Google Sheet,
 open ⚙ in the page and paste the Apps Script URL and password once per browser (kept only in that
@@ -65,7 +66,23 @@ def build(pw):
     data = MAGIC + struct.pack(">I", rounds) + salt + iv + AESGCM(key).encrypt(iv, body, None)
     OUT.mkdir(exist_ok=True)
     (OUT / "data.bin").write_bytes(data)
-    print(f"Wrote pantry/data.bin ({len(data) // 1024} KB, {n_items} items, {n_img} pictures).")
+    (OUT / "index.html").write_text(loader(), encoding="utf-8")
+    print(f"Wrote pantry/data.bin ({len(data) // 1024} KB, {n_items} items, {n_img} pictures) and pantry/index.html.")
+
+
+def loader():
+    """The DMV quiz's loader page, retitled; the Pantry page needs no patching after decryption."""
+    page = lock_dmv.LOADER
+    for o, n in (("<title>加州駕照刷題 · Private</title>", "<title>食帳本 · Pantry Ledger</title>"),
+                 ("<h1>🚗 加州駕照刷題</h1>", "<h1>🛒 食帳本</h1>"),
+                 ("!== 'DMV1'", "!== 'PAN1'"),
+                 ("'題庫載入失敗，請重新整理 · Could not load, please reload'", "'載入失敗，請重新整理 · Could not load, please reload'"),
+                 ("""    const app = M.app.replace(M.patch[0], '(' + JSON.stringify(img) + ')[p.split("/").pop()]')
+                     .replace(M.patch[1], 'fetch(' + JSON.stringify(url['questions.json']) + ')');""", "    const app = M.app;")):
+        if page.count(o) != 1:
+            sys.exit(f"lock_dmv.LOADER changed ({o[:40]!r}); update tools/lock_pantry.py.")
+        page = page.replace(o, n)
+    return page
 
 
 def main():

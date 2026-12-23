@@ -181,6 +181,10 @@
   .topic figcaption { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
   .topic figure.narrow { max-width: 380px; margin-left: auto; margin-right: auto; }
   .topic figure.narrow figcaption { text-align: center; }
+  /* two figures side by side; columns sized so both images end at the same height */
+  .topic .figpair { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin-top: 18px; align-items: start; }
+  .topic .figpair figure { margin: 0; }
+  @media (max-width: 640px) { .topic .figpair { grid-template-columns: 1fr; } }
   .ahead { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; color: var(--muted); font-size: 15px; margin: 6px 0 0; }
 
   .pubhead { font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 26px 0 12px; }
@@ -523,18 +527,20 @@
       <h3><span class="en" data-x="184">Surface chemistry &amp; interfacial photoresponse</span><span class="zh" data-x="185">表面化學與介面光響應</span></h3>
       <p><span class="en" data-x="186">A well-defined (001) surface makes it possible to ask how molecules at the interface change a working photoanode. In N-hydroxysuccinimide (NHS)-mediated benzyl alcohol oxidation, pristine epitaxial BiVO<sub>4</sub> gives the highest initial photocurrent but loses ~60% of it within 10 min, whereas Mo-doped films retain far more — consistent with a model in which NHS<sup>−</sup> adsorbs at oxygen-vacancy sites and Mo substitution raises the vacancy formation energy. Same-electrode intensity-modulated photocurrent spectroscopy (IMPS) tracks the interface through operation: after 4 h of reaction the photoresponse collapses and the characteristic frequency shifts from ~134 to ~663 Hz (τ ≈ 1.19 → 0.24 ms); acetone cleaning restores both the amplitude and the timescale (~168 Hz), together with the chopped-light and LSV response. This identifies a recoverable, adsorption-associated deactivation — and shows that the benefit of crystallographic orientation depends on the reaction environment, defect chemistry, and molecular adsorbates.</span>
         <span class="zh" data-x="187">明確的 (001) 表面讓我們能探討介面上的分子如何改變運作中的光陽極。在 N-羥基琥珀醯亞胺（NHS）媒介的苯甲醇氧化中，未摻雜磊晶 BiVO<sub>4</sub> 初始光電流最高，卻在 10 分鐘內損失約 60%；Mo 摻雜薄膜則保留得多，符合「NHS<sup>−</sup> 吸附於氧空缺位置、Mo 取代提高氧空缺生成能」的模型。以同一電極的強度調制光電流譜（IMPS）追蹤操作前後的介面：反應 4 小時後光響應大幅下降，特徵頻率由約 134 Hz 移至約 663 Hz（τ ≈ 1.19 → 0.24 ms）；以丙酮清洗後，響應幅度與時間尺度（約 168 Hz）連同斬光電流與 LSV 皆大致恢復。這指出失活中有可恢復、與吸附相關的成分，也說明晶體取向的優勢取決於反應環境、缺陷化學與分子吸附物。</span></p>
-      <figure class="narrow">
+      <div class="figpair">
+      <figure>
         <a href="images/nhs-adsorption-model.webp" target="_blank" rel="noopener"><img src="images/nhs-adsorption-model.webp" width="895" height="986" loading="lazy"
           alt="Schematic comparing NHS adsorption at oxygen vacancies on epitaxial BiVO4(001) with Mo-doped BiVO4(001), and the resulting fast versus slow photocurrent loss."></a>
         <figcaption><span class="en" data-x="188">Vacancy-assisted NHS adsorption on epi-BiVO<sub>4</sub>(001) versus epi-Mo:BiVO<sub>4</sub>(001), and the resulting photocurrent loss.</span>
           <span class="zh" data-x="189">NHS 於 epi-BiVO<sub>4</sub>(001) 氧空缺上的吸附與 epi-Mo:BiVO<sub>4</sub>(001) 的比較，以及對應的光電流損失。</span></figcaption>
       </figure>
       <figure>
-        <a href="images/imps-before-after.webp" target="_blank" rel="noopener"><img src="images/imps-before-after.webp" width="1481" height="662" loading="lazy"
+        <a href="images/imps-before-after.webp" target="_blank" rel="noopener"><img src="images/imps-before-after.webp" width="748" height="1354" loading="lazy"
           alt="IMPS complex-plane and frequency-response plots of epitaxial BiVO4 before reaction, after reaction, and after acetone washing, with peak frequencies 133.67, 662.79 and 168.03 Hz."></a>
         <figcaption><span class="en" data-x="190">IMPS of the same epi-BiVO<sub>4</sub> electrode before reaction, after 4 h of NHS-mediated oxidation, and after acetone washing. Figures in this section reproduced from Tu <em>et al.</em>, <em>JACS Au</em> 2026 (Figs. 7a and 8a,b; CC BY-NC-ND 4.0).</span>
           <span class="zh" data-x="191">同一 epi-BiVO<sub>4</sub> 電極於反應前、NHS 媒介氧化 4 小時後及丙酮清洗後的 IMPS。本段圖片轉載自 Tu <em>et al.</em>, <em>JACS Au</em> 2026（圖 7a、8a,b；CC BY-NC-ND 4.0）。</span></figcaption>
       </figure>
+      </div>
     </div>
     <div class="topic">
       <h3><span class="en" data-x="44">Synchrotron X-ray probes</span><span class="zh" data-x="45">同步輻射 X 光探測</span></h3>

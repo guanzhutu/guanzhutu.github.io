@@ -181,6 +181,7 @@
   .topic figcaption { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
   .topic figure.narrow { max-width: 380px; margin-left: auto; margin-right: auto; }
   .topic figure.narrow figcaption { text-align: center; }
+  .topic figure.mid a { max-width: 520px; margin: 0 auto; }
   /* two figures side by side; columns sized so both images end at the same height */
   .topic .figpair { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin-top: 18px; align-items: start; }
   .topic .figpair figure { margin: 0; }
@@ -497,8 +498,8 @@
     <h2><svg class="ic" aria-hidden="true"><use href="#i-atom"/></svg><span class="en" data-x="30">Research</span><span class="zh" data-x="31">研究方向</span></h2>
     <div class="topic">
       <h3><span class="en" data-x="32">Solution-based oxide epitaxy</span><span class="zh" data-x="33">溶液法氧化物磊晶</span></h3>
-      <p><span class="en" data-x="34">Developed a solution-based route to epitaxial BiVO<sub>4</sub> and established its rapid-thermal-annealing conversion mechanism, validated by XRD and synchrotron measurements. (010) films show ~50% higher photocatalytic activity than (001) films.</span>
-        <span class="zh" data-x="35">建立溶液法磊晶 BiVO<sub>4</sub> 的製程，並以 XRD 與同步輻射量測解析其快速熱退火轉化機制；發現 (010) 取向薄膜的光催化活性比 (001) 高約 50%。</span></p>
+      <p><span class="en" data-x="34">Developed a solution route to epitaxial BiVO<sub>4</sub> and resolved its rapid-thermal-annealing conversion mechanism by XRD and synchrotron measurements.</span>
+        <span class="zh" data-x="35">建立溶液法磊晶 BiVO<sub>4</sub> 製程，並以 XRD 與同步輻射解析其快速熱退火轉化機制。</span></p>
       <figure>
         <a href="images/rta-mechanism.webp" target="_blank" rel="noopener"><img src="images/rta-mechanism.webp" width="1600" height="833" loading="lazy"
           alt="Rapid thermal annealing converts a polycrystalline BiVO4 film into an epitaxial film on YSZ; HRTEM and FFT confirm the epitaxial interface."></a>
@@ -508,8 +509,8 @@
     </div>
     <div class="topic">
       <h3><span class="en" data-x="38">Conductive epitaxial photoanodes</span><span class="zh" data-x="39">導電磊晶光陽極</span></h3>
-      <p><span class="en" data-x="40">Turned solution-derived epitaxy into working photoanodes by growing (001)-oriented BiVO<sub>4</sub> on a conductive epitaxial ITO/YSZ template, with Mo doping that keeps the epitaxial registry. Without any cocatalyst, pristine and Mo-doped films reach ~0.42 and ~1.00 mA cm<sup>−2</sup> at 1.23 V<sub>RHE</sub> for water oxidation, with higher charge-separation and hole-transfer efficiencies than polycrystalline controls.</span>
-        <span class="zh" data-x="41">將溶液法磊晶做成可實際運作的光陽極：在導電的磊晶 ITO/YSZ 模板上成長 (001) 取向 BiVO<sub>4</sub>，並在不破壞磊晶關係下摻入 Mo。在不使用輔助催化劑的情況下，未摻雜與 Mo 摻雜薄膜於 1.23 V<sub>RHE</sub> 的水氧化光電流分別約為 0.42 與 1.00 mA cm<sup>−2</sup>，電荷分離與電洞轉移效率皆高於多晶對照組。</span></p>
+      <p><span class="en" data-x="40">Grew (001)-oriented BiVO<sub>4</sub> on a conductive epitaxial ITO/YSZ template, with Mo doping. Without a cocatalyst, the films reach ~0.42 (pristine) and ~1.00 mA cm<sup>−2</sup> (Mo-doped) at 1.23 V<sub>RHE</sub>, outperforming polycrystalline controls.</span>
+        <span class="zh" data-x="41">在導電磊晶 ITO/YSZ 模板上成長 (001) 取向 BiVO<sub>4</sub> 並摻入 Mo；不加輔助催化劑，於 1.23 V<sub>RHE</sub> 達約 0.42（未摻雜）與 1.00 mA cm<sup>−2</sup>（Mo 摻雜），優於多晶對照組。</span></p>
       <figure>
         <a href="images/epi-bivo4-ito-architecture.webp" target="_blank" rel="noopener"><img src="images/epi-bivo4-ito-architecture.webp" width="1654" height="559" loading="lazy"
           alt="Schematic of the BiVO4(001)/ITO(001)/YSZ(001) photoanode with atomic models of each layer and the in-plane lattice mismatches."></a>
@@ -525,8 +526,8 @@
     </div>
     <div class="topic">
       <h3><span class="en" data-x="184">Surface chemistry &amp; interfacial photoresponse</span><span class="zh" data-x="185">表面化學與介面光響應</span></h3>
-      <p><span class="en" data-x="186">A well-defined (001) surface makes it possible to ask how molecules at the interface change a working photoanode. In N-hydroxysuccinimide (NHS)-mediated benzyl alcohol oxidation, pristine epitaxial BiVO<sub>4</sub> gives the highest initial photocurrent but loses ~60% of it within 10 min, whereas Mo-doped films retain far more — consistent with a model in which NHS<sup>−</sup> adsorbs at oxygen-vacancy sites and Mo substitution raises the vacancy formation energy. Same-electrode intensity-modulated photocurrent spectroscopy (IMPS) tracks the interface through operation: after 4 h of reaction the photoresponse collapses and the characteristic frequency shifts from ~134 to ~663 Hz (τ ≈ 1.19 → 0.24 ms); acetone cleaning restores both the amplitude and the timescale (~168 Hz), together with the chopped-light and LSV response. This identifies a recoverable, adsorption-associated deactivation — and shows that the benefit of crystallographic orientation depends on the reaction environment, defect chemistry, and molecular adsorbates.</span>
-        <span class="zh" data-x="187">明確的 (001) 表面讓我們能探討介面上的分子如何改變運作中的光陽極。在 N-羥基琥珀醯亞胺（NHS）媒介的苯甲醇氧化中，未摻雜磊晶 BiVO<sub>4</sub> 初始光電流最高，卻在 10 分鐘內損失約 60%；Mo 摻雜薄膜則保留得多，符合「NHS<sup>−</sup> 吸附於氧空缺位置、Mo 取代提高氧空缺生成能」的模型。以同一電極的強度調制光電流譜（IMPS）追蹤操作前後的介面：反應 4 小時後光響應大幅下降，特徵頻率由約 134 Hz 移至約 663 Hz（τ ≈ 1.19 → 0.24 ms）；以丙酮清洗後，響應幅度與時間尺度（約 168 Hz）連同斬光電流與 LSV 皆大致恢復。這指出失活中有可恢復、與吸附相關的成分，也說明晶體取向的優勢取決於反應環境、缺陷化學與分子吸附物。</span></p>
+      <p><span class="en" data-x="186">In NHS-mediated benzyl alcohol oxidation, pristine epitaxial films deactivate quickly while Mo-doped films are far more stable, consistent with NHS<sup>−</sup> adsorbing at oxygen vacancies. IMPS on the same electrode shows the photoresponse collapsing after reaction and recovering after cleaning — a reversible, adsorption-related change at the interface.</span>
+        <span class="zh" data-x="187">在 NHS 媒介的苯甲醇氧化中，未摻雜磊晶膜迅速失活，Mo 摻雜膜則穩定得多，符合 NHS<sup>−</sup> 吸附於氧空缺的模型。同一電極的 IMPS 顯示光響應在反應後大幅下降、清洗後恢復，指出介面上可逆、與吸附相關的變化。</span></p>
       <div class="figpair">
       <figure>
         <a href="images/nhs-adsorption-model.webp" target="_blank" rel="noopener"><img src="images/nhs-adsorption-model.webp" width="895" height="986" loading="lazy"
@@ -544,18 +545,18 @@
     </div>
     <div class="topic">
       <h3><span class="en" data-x="44">Synchrotron X-ray probes</span><span class="zh" data-x="45">同步輻射 X 光探測</span></h3>
-      <p><span class="en" data-x="46">Independently designed experiments at NSRRC combining reciprocal space mapping, pump–probe resonant scattering, and XAS to track twin-domain evolution, carrier-trapping pathways, VO<sub>4</sub> distortions, and oxidation-state changes during operation.</span>
-        <span class="zh" data-x="47">於國家同步輻射研究中心獨立設計實驗，結合倒空間映射（RSM）、泵浦–探測共振散射與 XAS，追蹤孿晶域演變、載子捕獲路徑、VO<sub>4</sub> 結構扭曲與操作過程中的氧化態變化。</span></p>
-      <figure class="narrow">
+      <p><span class="en" data-x="46">Designed experiments at NSRRC using reciprocal space mapping, pump–probe resonant scattering, and XAS to follow twin domains, carrier trapping, and V oxidation state.</span>
+        <span class="zh" data-x="47">於國家同步輻射研究中心設計實驗，以倒空間映射、泵浦–探測共振散射與 XAS 追蹤孿晶域、載子捕獲與 V 的氧化態。</span></p>
+      <figure class="mid">
         <a href="images/xas-v-kedge.webp" target="_blank" rel="noopener"><img src="images/xas-v-kedge.webp" width="1200" height="809" loading="lazy"
           alt="V K-edge X-ray absorption spectra of undoped, 3 at% Mo-doped and 6 at% Co-doped BiVO4 compared with V2O5 and V2O3 references."></a>
-        <figcaption><span class="en" data-x="48">V K-edge XAS of undoped, 3 at% Mo-doped, and 6 at% Co-doped BiVO<sub>4</sub>, compared with V<sub>2</sub>O<sub>5</sub> and V<sub>2</sub>O<sub>3</sub> references. The pre-edge feature and edge position report on the V oxidation state and VO<sub>4</sub> local symmetry.</span>
-          <span class="zh" data-x="49">未摻雜、3 at% Mo 摻雜與 6 at% Co 摻雜 BiVO<sub>4</sub> 的 V K-edge XAS，並與 V<sub>2</sub>O<sub>5</sub>、V<sub>2</sub>O<sub>3</sub> 標準品比較；前緣峰與吸收邊位置可反映 V 的氧化態與 VO<sub>4</sub> 局部對稱性。</span></figcaption>
+        <figcaption><span class="en" data-x="48">V K-edge XAS of undoped, 3 at% Mo-doped, and 6 at% Co-doped BiVO<sub>4</sub> with V<sub>2</sub>O<sub>5</sub> and V<sub>2</sub>O<sub>3</sub> references.</span>
+          <span class="zh" data-x="49">未摻雜、3 at% Mo 與 6 at% Co 摻雜 BiVO<sub>4</sub> 的 V K-edge XAS，並與 V<sub>2</sub>O<sub>5</sub>、V<sub>2</sub>O<sub>3</sub> 標準品比較。</span></figcaption>
       </figure>
     </div>
     <p class="ahead">
-      <span class="en" data-x="50">Looking ahead, I aim to build oxide heterostructure platforms that reveal the fundamental links among structure, defects, and transport — using operando characterization to follow defect evolution and interfacial charge transfer in working materials.</span>
-      <span class="zh" data-x="51">未來我希望建立氧化物異質結構平台，釐清結構、缺陷與傳輸之間的根本關聯，並透過臨場（operando）表徵追蹤材料運作中的缺陷演變與介面電荷轉移。</span>
+      <span class="en" data-x="50">Next, I aim to build oxide heterostructure platforms and use operando probes to follow how defects and interfacial charge transfer evolve in working materials.</span>
+      <span class="zh" data-x="51">未來希望建立氧化物異質結構平台，以臨場（operando）表徵追蹤運作中材料的缺陷與介面電荷轉移。</span>
     </p>
   </section>
 

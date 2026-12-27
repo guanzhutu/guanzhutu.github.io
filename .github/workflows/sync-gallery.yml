@@ -5,7 +5,7 @@ name: Sync photo gallery
 # The memes page (memes.html) is rebuilt the same way from the Drive "Meme" folder.
 on:
   schedule:
-    - cron: "30 8 * * *"    # daily 08:30 UTC = 00:30 Pacific (01:30 in summer time); GitHub cron is UTC only
+    - cron: "30 8 * * *"    # daily 08:30 UTC = 00:30 Pacific (01:30 in summer time), with the travel-map sync; GitHub cron is UTC only
   workflow_dispatch:         # "Run workflow" button on the Actions tab
   push:
     branches: [main]
@@ -55,5 +55,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Sync photo gallery and memes with Google Drive"
-          git pull --rebase
-          git push
+          # The travel-map sync runs at the same time; if it pushed first, take its commit and try again.
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep $((i * 10)); done
+          exit 1

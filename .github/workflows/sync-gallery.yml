@@ -5,7 +5,7 @@ name: Sync photo gallery
 # The memes page (memes.html) is rebuilt the same way from the Drive "Meme" folder.
 on:
   schedule:
-    - cron: "30 10 * * *"   # daily 10:30 UTC, after the YouTube sync
+    - cron: "30 8 * * *"    # daily 08:30 UTC = 00:30 Pacific (01:30 in summer time); GitHub cron is UTC only
   workflow_dispatch:         # "Run workflow" button on the Actions tab
   push:
     branches: [main]

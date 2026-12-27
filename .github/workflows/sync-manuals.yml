@@ -1,10 +1,11 @@
 name: Sync YouTube playlists
 
-# Rebuilds the Lab Manuals section and the travel-map data in index.html / life.html from the
-# YouTube playlists every day, and commits only when something changed.
+# Rebuilds the travel-map data in life.html from the YouTube playlists every day, and commits only
+# when something changed. The Lab Manuals section in index.html is no longer refreshed on the daily
+# schedule (2026-12-27); it still rebuilds on a manual "Run workflow" or a push to the tools below.
 on:
   schedule:
-    - cron: "0 10 * * *"   # daily 10:00 UTC (02:00 Pacific / 18:00 Taiwan)
+    - cron: "0 10 * * *"   # daily 10:00 UTC (02:00 Pacific / 18:00 Taiwan): travel map only
   workflow_dispatch:        # "Run workflow" button on the Actions tab
   push:
     branches: [main]
@@ -37,6 +38,7 @@ jobs:
         run: pip install --upgrade yt-dlp
 
       - name: Rebuild Lab Manuals
+        if: github.event_name != 'schedule'   # not on the daily run any more
         run: python tools/update_manuals.py
 
       - name: Rebuild travel map data

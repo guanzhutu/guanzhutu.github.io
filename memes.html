@@ -357,7 +357,18 @@
   .gmap .ic { width: 14px; height: 14px; }
   .glb .gmap { color: #7dd3fc; }
   /* Memes: masonry columns, each picture at its own shape */
-  .mgrid { columns: 4 240px; column-gap: 16px; margin-top: 26px; }
+  /* Random slideshow on top: one meme at a time, shuffled, auto-advancing */
+  .mshow { position: relative; margin: 26px 0 10px; border-radius: 18px; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line); }
+  .mshow .mstage { height: min(62vh, 560px); display: flex; align-items: center; justify-content: center; cursor: zoom-in; padding: 14px; }
+  .mshow .mstage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; opacity: 1; transition: opacity .35s ease; }
+  .mshow .mstage img.fade { opacity: 0; }
+  .mshow .mcap { text-align: center; font-weight: 600; padding: 0 16px 4px; min-height: 0; }
+  .mshow .mbar { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 0 14px; color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .mshow .mbar button { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+  .mshow .mbar button:hover { border-color: var(--accent); color: var(--accent); }
+  .mshow .gcar-nav { top: calc(50% - 40px); }
+  @media (max-width: 600px) { .mshow .mstage { height: 46vh; padding: 8px; } }
+  .mgrid { columns: 4 240px; column-gap: 16px; margin-top: 14px; }
   .mcard { break-inside: avoid; margin: 0 0 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: zoom-in; transition: transform .2s, border-color .2s; }
   .mcard:hover { transform: translateY(-2px); border-color: var(--accent); }
   .mcard img { display: block; width: 100%; height: auto; background: var(--bg-2); }
@@ -468,6 +479,8 @@
   </div>
 
   <section id="memes" class="reveal">
+    <div class="mshow" id="mshow" hidden></div>
+    <h3 class="gyear" id="mall" hidden><span class="en">All memes</span><span class="zh">全部梗圖</span></h3>
     <div class="mgrid" id="mgrid"></div>
     <script id="meme-data" type="application/json">{"memes":[{"id":"1Npiz4P6tZiucQ5lcoEYq7YjVrrq14fXE","t":null,"w":600,"h":590},{"id":"1xY1DHuEJ_yeGlnMCP-8K14J839H-2ipU","t":null,"w":575,"h":266},{"id":"1Joz_GM7eYuReB0gPmQ0VjU6rdl_Fx_kT","t":null,"w":720,"h":502},{"id":"1vlfv7qJZaRMmT1CfKhIZX-RsBV6H4uON","t":null,"w":540,"h":1208},{"id":"1k2MuWT_ILTsJpr0EDLYIC-SOnmEpu7ek","t":null,"w":619,"h":544},{"id":"1zHblEZKka8beUu_E6VWSIbchxqul9_7e","t":null,"w":881,"h":1400},{"id":"16r1iF1Ibw93kip9njZB8LyPO1ShBgBgh","t":null,"w":960,"h":894},{"id":"16-WEH1N5sysCsWzI5qWh4rmdi3GLt4uY","t":null,"w":619,"h":640},{"id":"1ED6vVOkLZcWJ9mfZ0F4ZEvGiqRQE0x5x","t":null,"w":609,"h":436},{"id":"1BCpG9wsLWi6e2vXe1iREhvpY_6ffzu6-","t":null,"w":720,"h":405},{"id":"1FztQZrf7sEiGzIX7CHPAJn2bDUceEXuk","t":null,"w":589,"h":385},{"id":"1r5dA870QpC8S9HMFjJMZJG06ciPkqZ-t","t":null,"w":421,"h":331}]}</script>
   </section>
@@ -689,6 +702,37 @@ document.querySelectorAll('.links .dd').forEach(dd => {
     el.addEventListener('click', () => open(+el.dataset.i));
     el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(+el.dataset.i); } });
   });
+  // Random slideshow: a shuffled order, a new meme every 6 s (paused while hovered, in the lightbox or on another tab)
+  const box = document.getElementById('mshow');
+  let order = [], pos = 0, timer = null, hover = false;
+  const shuffle = () => { order = data.map((_, i) => i); for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } pos = 0; };
+  if (data.length > 1) {
+    box.hidden = false; document.getElementById('mall').hidden = false;
+    box.innerHTML = `<div class="mstage" tabindex="0" role="button" aria-label="Open meme"><img alt=""></div><div class="mcap"></div>
+      <button class="gcar-nav gcar-prev" type="button" aria-label="Previous">‹</button><button class="gcar-nav gcar-next" type="button" aria-label="Next">›</button>
+      <div class="mbar"><button type="button" class="mshuf"><span class="en">🔀 Random</span><span class="zh">🔀 隨機</span></button><span class="mnum"></span></div>`;
+    const stage = box.querySelector('.mstage'), simg = stage.querySelector('img'), scap = box.querySelector('.mcap'), num = box.querySelector('.mnum');
+    const paint = () => { const i = order[pos], p = data[i];
+      simg.classList.add('fade');
+      const pre = new Image(); pre.onload = pre.onerror = () => { simg.src = pre.src; simg.alt = p.t ? p.t.en : 'Meme'; simg.classList.remove('fade'); };
+      pre.src = src(p);
+      scap.innerHTML = title(p); num.textContent = `${pos + 1} / ${order.length}`;
+      new Image().src = src(data[order[(pos + 1) % order.length]]); };   // preload the next one
+    const step = d => { pos += d; if (pos >= order.length) { const lastShown = order[order.length - 1]; shuffle(); if (order[0] === lastShown && order.length > 1) order.push(order.shift()); } if (pos < 0) pos = order.length - 1; paint(); };
+    const auto = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => { if (!hover && lb.hidden && !document.hidden) step(1); }, 6000); };
+    shuffle(); paint(); auto();
+    box.querySelector('.gcar-prev').addEventListener('click', () => { step(-1); auto(); });
+    box.querySelector('.gcar-next').addEventListener('click', () => { step(1); auto(); });
+    box.querySelector('.mshuf').addEventListener('click', () => { shuffle(); paint(); auto(); });
+    stage.addEventListener('click', () => open(order[pos]));
+    stage.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(order[pos]); } });
+    box.addEventListener('mouseenter', () => { hover = true; });
+    box.addEventListener('mouseleave', () => { hover = false; });
+    let sx = null;
+    stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40) { step(dx < 0 ? 1 : -1); auto(); } });
+  }
+
   lb.querySelector('.x').addEventListener('click', close);
   lb.querySelector('.p').addEventListener('click', () => show(at - 1));
   lb.querySelector('.n').addEventListener('click', () => show(at + 1));

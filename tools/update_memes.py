@@ -6,7 +6,9 @@ Drive folder layout (anyone-with-link, no API key needed):
         IMG_1234.jpg                             -> no caption (camera / screenshot names)
         some_folder/a.gif                        -> sub-folders are fine; their name is not shown
         _drafts/                                 -> anything starting with "_" is skipped
-Caption = "中文 | English" (either side optional); "_" inside a name reads as a space.
+Caption only when the name has a "|": "中文 | English" (either side may be empty, e.g. "| English").
+Any other name (01_temperature, received_5479..., 2024-04_碩一下_迷因) shows no caption.
+"_" inside a caption reads as a space.
 
 Each new image is downloaded, shrunk to webp (large + thumbnail; GIFs stay animated) and saved
 WITHOUT any metadata (EXIF, GPS). Results go to images/memes/<drive id>.webp and <drive id>_t.webp;
@@ -38,12 +40,11 @@ OUT = ROOT / "images" / "memes"
 STATE = ROOT / "tools" / "memes.json"
 EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".heic", ".heif", ".bmp"}
 BIG, THUMB = 1400, 560   # long edge, px
-CAMERA_NAME = re.compile(r"^(IMG|DSC|PXL|MVIMG|Screenshot|螢幕擷取畫面|截圖|image|photo|unnamed|download)?[_\-\s]*[\d_\-\s.()]*(~\d+)?$", re.I)
 
 
 def caption(stem):
-    """'實驗失敗 | When the XRD has no peaks' -> {'zh': ..., 'en': ...}; camera names -> None."""
-    if CAMERA_NAME.match(stem):
+    """'實驗失敗 | When the XRD has no peaks' -> {'zh': ..., 'en': ...}; names without "|" -> None."""
+    if "|" not in stem:
         return None
     zh, _, en = stem.partition("|")
     zh, en = (re.sub(r"[\s_]+", " ", x).strip(" -") for x in (zh, en))

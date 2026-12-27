@@ -2,6 +2,7 @@ name: Sync photo gallery
 
 # Rebuilds gallery.html from the shared Google Drive "Gallery" folder every day:
 # new photos are downloaded, shrunk to webp with all metadata (EXIF, GPS) removed, and committed.
+# The memes page (memes.html) is rebuilt the same way from the Drive "Meme" folder.
 on:
   schedule:
     - cron: "30 10 * * *"   # daily 10:30 UTC, after the YouTube sync
@@ -10,6 +11,7 @@ on:
     branches: [main]
     paths:
       - tools/update_gallery.py
+      - tools/update_memes.py
       - tools/attention.py
       - tools/gallery_titles.json   # edits from the edit mode
       - .github/workflows/sync-gallery.yml
@@ -39,8 +41,12 @@ jobs:
       - name: Rebuild gallery
         run: python tools/update_gallery.py
 
+      - name: Rebuild memes
+        run: python tools/update_memes.py
+
       - name: Commit if changed
         run: |
+          git add -A memes.html tools/memes.json images/memes 2>/dev/null || true
           git add -A gallery.html tools/gallery.json tools/gallery_titles.json tools/needs_attention.md images/gallery 2>/dev/null || git add gallery.html tools/gallery.json tools/gallery_titles.json tools/needs_attention.md
           if git diff --cached --quiet; then
             echo "Gallery unchanged."
@@ -48,6 +54,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Sync photo gallery with Google Drive"
+          git commit -m "Sync photo gallery and memes with Google Drive"
           git pull --rebase
           git push

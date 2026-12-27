@@ -11,7 +11,7 @@ Checked 2026-12-19 UTC.
 <!-- /gallery -->
 
 <!-- travel -->
-## Clips not on the Travel Map (122)
+## Clips not on the Travel Map (116)
 
 Checked 2026-12-27 UTC.
 
@@ -118,12 +118,6 @@ Checked 2026-12-27 UTC.
 - 日常 2026: 20260402_華人之光子生日 [3] — https://youtu.be/i1O3TNzzy_U (add to daily_places.json videos)
 - 日常 2026: 20260402_華人之光子生日 [2] — https://youtu.be/YnpWnJ5SyQ8 (add to daily_places.json videos)
 - 日常 2026: 20260402_華人之光子生日 [1] — https://youtu.be/8alkoH6nki8 (add to daily_places.json videos)
-- 日常 2026: 20260329_BUNA CAF'E [6] — https://youtu.be/c3NRMx0sZSQ (add to daily_places.json videos)
-- 日常 2026: 20260329_BUNA CAF'E [5] — https://youtu.be/2oRPj3Bbl-s (add to daily_places.json videos)
-- 日常 2026: 20260329_BUNA CAF'E [4] — https://youtu.be/YomTO0okIo8 (add to daily_places.json videos)
-- 日常 2026: 20260329_BUNA CAF'E [3] — https://youtu.be/muNRFT9uCWs (add to daily_places.json videos)
-- 日常 2026: 20260329_BUNA CAF'E [2] — https://youtu.be/SslwEVHoxsg (add to daily_places.json videos)
-- 日常 2026: 20260329_BUNA CAF'E [1] — https://youtu.be/7Z77oGCXVCo (add to daily_places.json videos)
 - 日常 2026: 20260328_好，掰掰~ — https://youtu.be/w17u5z3C__I (add to daily_places.json videos)
 - 日常 2026: 20260217_Scratch-off lottery ticket — https://youtu.be/-i7hbS3ODtc (add to daily_places.json videos)
 - 日常 2026: 20260220_National Highway No. 1 — https://youtu.be/daLW_JMUslU (add to daily_places.json videos)

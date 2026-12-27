@@ -756,7 +756,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 <span class="en">Guan-Zhu Tu</span><span class="zh">凃冠竹</span> · <span class="en">Hosted on GitHub Pages</span><span class="zh">架設於 GitHub Pages</span></span>
+    <span>© 2026 <span class="en">Guan-Zhu Tu</span><span class="zh">凃冠竹</span> · <span class="en">Hosted on GitHub Pages</span><span class="zh">架設於 GitHub Pages</span><span id="gc-views" hidden> · <span class="zh">總瀏覽 </span><b class="n"></b><span class="en"> views</span><span class="zh"> 次</span></span></span>
     <span class="social" style="margin:0">
       <a class="iconbtn" href="https://scholar.google.com/citations?user=ehaftlwAAAAJ" aria-label="Google Scholar"><svg class="ic" aria-hidden="true"><use href="#i-googlescholar"/></svg></a>
       <a class="iconbtn" href="https://www.linkedin.com/in/kuan-chu-tu" aria-label="LinkedIn"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
@@ -937,6 +937,13 @@ document.querySelectorAll('.links .dd').forEach(dd => {
 })();
 </script>
 <script data-goatcounter="https://justustu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+  // Site-wide view count in the footer (GoatCounter public counter; stays hidden if unavailable)
+  fetch('https://justustu.goatcounter.com/counter/TOTAL.json')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => { const e = document.getElementById('gc-views'); if (!e || !d.count) return; e.querySelector('.n').textContent = d.count; e.hidden = false; })
+    .catch(() => {});
+</script>
 <script>/* edit mode: add #edit to the address (see edit.js) */(() => { const go = () => import('./edit.js'); let on = false; try { on = !!sessionStorage.getItem('gz-edit-token'); } catch (e) {} if (on || location.hash === '#edit') go(); addEventListener('hashchange', () => { if (location.hash === '#edit') go(); }); })();</script>
 </body>
 </html>

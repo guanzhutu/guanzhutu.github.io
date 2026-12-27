@@ -439,6 +439,82 @@
           }
         }
       ]
+    },
+    {
+      "playlist": "PLANljQ5j6JyY",
+      "title": {
+        "en": "Okinawa",
+        "zh": "沖繩"
+      },
+      "stops": [
+        {
+          "place": null,
+          "city": {
+            "en": "On the way",
+            "zh": "旅途中"
+          },
+          "match": "桃園機場|Taoyuan Airport|接駁車|Shuttle Bus|租車|Rental Car"
+        },
+        {
+          "place": "JP",
+          "city": {
+            "en": "Okinawa",
+            "zh": "沖繩"
+          },
+          "match": ".*",
+          "spots": [
+            {
+              "zh": "玉泉洞",
+              "en": "Gyokusendo Cave",
+              "lat": 26.1406,
+              "lon": 127.7486
+            },
+            {
+              "zh": "海中道路",
+              "en": "Kaichu Road",
+              "lat": 26.3229,
+              "lon": 127.9062
+            },
+            {
+              "zh": "伊計島",
+              "en": "Ikei Island",
+              "lat": 26.3906,
+              "lon": 127.9939
+            },
+            {
+              "zh": "殘波岬",
+              "en": "Cape Zanpa",
+              "lat": 26.4402,
+              "lon": 127.7145
+            },
+            {
+              "zh": "萬座毛",
+              "en": "Manzamo",
+              "lat": 26.505,
+              "lon": 127.8506
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "playlist": "PLdZ8wps27Nzc",
+      "title": {
+        "en": "Yangmingshan",
+        "zh": "陽明山"
+      },
+      "stops": [
+        {
+          "place": "TW:臺北市",
+          "city": {
+            "en": "Yangmingshan",
+            "zh": "陽明山"
+          },
+          "lat": 25.16,
+          "lon": 121.548,
+          "match": ".*"
+        }
+      ]
     }
   ]
 }

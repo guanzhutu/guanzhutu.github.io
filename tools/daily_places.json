@@ -10,6 +10,146 @@
   "dates: video id -> YYYY-MM-DD upload date, used only for titles that carry no date."
  ],
  "places": {
+  "ntsec": {
+   "place": "TW:臺北市",
+   "city": {
+    "zh": "國立臺灣科學教育館",
+    "en": "National Taiwan Science Education Center"
+   },
+   "kind": "travel",
+   "lat": 25.0963,
+   "lon": 121.5155,
+   "match": "NTSEC|科學教育館|^20260118_"
+  },
+  "changhua_coast": {
+   "place": "TW:彰化縣",
+   "city": {
+    "zh": "鹿港、漢寶濕地",
+    "en": "Lukang & Hanbao Wetland"
+   },
+   "kind": "travel",
+   "lat": 24.02,
+   "lon": 120.37,
+   "match": "^20260403_"
+  },
+  "wufeng": {
+   "place": "TW:臺中市",
+   "city": {
+    "zh": "霧峰、臺中國家歌劇院",
+    "en": "Wufeng & National Taichung Theater"
+   },
+   "kind": "travel",
+   "lat": 24.06,
+   "lon": 120.7,
+   "match": "^20260404_"
+  },
+  "changhua_city": {
+   "place": "TW:彰化縣",
+   "city": {
+    "zh": "彰化市",
+    "en": "Changhua City"
+   },
+   "kind": "travel",
+   "lat": 24.0817,
+   "lon": 120.5383,
+   "match": "Changhua City|^20260405_"
+  },
+  "hutoushan": {
+   "place": "TW:桃園市",
+   "city": {
+    "zh": "虎頭山環保公園",
+    "en": "Hutoushan Environmental Park"
+   },
+   "kind": "travel",
+   "lat": 25.0,
+   "lon": 121.325,
+   "match": "虎頭山|Hutoushan"
+  },
+  "hsinchu2026": {
+   "place": "TW:新竹市",
+   "city": {
+    "zh": "新竹建功公園",
+    "en": "Jian-Gong Park, Hsinchu"
+   },
+   "kind": "travel",
+   "lat": 24.792,
+   "lon": 120.993,
+   "match": "建功|Jian-Gong|^20260418_"
+  },
+  "nsrrc": {
+   "place": "TW:新竹市",
+   "city": {
+    "zh": "同步輻射中心",
+    "en": "NSRRC"
+   },
+   "lat": 24.7905,
+   "lon": 121.004,
+   "match": "NSRRC|(?<![A-Za-z])T[PL]S(?![A-Za-z])|Taiwan Light Source|Synchrotron|RIXS|Hsinchu Science Park|^20260419_"
+  },
+  "guanyinshan": {
+   "place": "TW:新北市",
+   "city": {
+    "zh": "觀音山、淡江大橋",
+    "en": "Guanyin Mountain & Danjiang Bridge"
+   },
+   "kind": "travel",
+   "lat": 25.13,
+   "lon": 121.43,
+   "match": "觀音山|Guanyin Mountain|淡江大橋|Danjiang Bridge|關渡大橋"
+  },
+  "manyueyuan": {
+   "place": "TW:新北市",
+   "city": {
+    "zh": "滿月圓",
+    "en": "Manyueyuan National Forest"
+   },
+   "kind": "travel",
+   "lat": 24.8305,
+   "lon": 121.4475,
+   "match": "滿月圓|Manyueyuan"
+  },
+  "northcoast2026": {
+   "place": "TW:新北市",
+   "city": {
+    "zh": "東北角（鼻頭角、南雅）",
+    "en": "Northeast Coast (Bitou Cape & Nanya)"
+   },
+   "kind": "travel",
+   "lat": 25.123,
+   "lon": 121.918,
+   "match": "^20260816_"
+  },
+  "jiufen": {
+   "place": "TW:新北市",
+   "city": {
+    "zh": "九份",
+    "en": "Jiufen"
+   },
+   "kind": "travel",
+   "lat": 25.1097,
+   "lon": 121.8445,
+   "match": "九份|Jiufen|瑞芳|Ruifang"
+  },
+  "dongyanshan": {
+   "place": "TW:桃園市",
+   "city": {
+    "zh": "東眼山",
+    "en": "Dongyanshan"
+   },
+   "kind": "travel",
+   "lat": 24.8295,
+   "lon": 121.4114,
+   "match": "東眼山|Dongyanshan"
+  },
+  "chiayi2026": {
+   "place": "TW:嘉義市",
+   "city": {
+    "zh": "嘉義",
+    "en": "Chiayi"
+   },
+   "kind": "travel",
+   "match": "嘉義|Chiayi|^20260622_"
+  },
   "unboxing": {
    "place": "TW:臺北市",
    "city": {
@@ -51,16 +191,6 @@
    "match": "NTUST|臺科|台科",
    "kind": "travel"
   },
-  "nsrrc": {
-   "place": "TW:新竹市",
-   "city": {
-    "zh": "同步輻射中心",
-    "en": "NSRRC"
-   },
-   "lat": 24.7905,
-   "lon": 121.004,
-   "match": "NSRRC|(?<![A-Za-z])T[PL]S(?![A-Za-z])|Taiwan Light Source|Synchrotron|RIXS|Hsinchu Science Park"
-  },
   "nycu": {
    "place": "TW:新竹市",
    "city": {
@@ -78,7 +208,7 @@
     "zh": "林口",
     "en": "Linkou"
    },
-   "match": "Linkou|林口|林中|林口國中"
+   "match": "Linkou|林口|林中|林口國中|Zhulinshan|竹林山|Mitsui Outlet"
   },
   "cgu": {
    "place": "TW:桃園市",
@@ -100,7 +230,7 @@
     "zh": "臺北市區",
     "en": "Around Taipei"
    },
-   "match": "台北地下街|Taipei Public Library|Zhongshan Park|中正紀念堂|二二八|寶藏巖|Taipei 101|台北101|中研院|Academia Sinica"
+   "match": "台北地下街|Taipei Public Library|Zhongshan Park|中正紀念堂|二二八|寶藏巖|Taipei 101|台北101|中研院|Academia Sinica|大稻埕|Dadaocheng|西門町|Ximending|台北車站|Taipei Main Station|欣欣百貨|ShinShin|圓山 → 汐止|美國在台協會|American Institute in Taiwan"
   },
   "tamsui": {
    "place": "TW:新北市",
@@ -130,7 +260,7 @@
     "zh": "吃飯",
     "en": "Food"
    },
-   "match": "金大鋤|導生宴|海底撈|Sushiro|洋庭坊|新馬辣|早餐屋|沾麵|聚餐"
+   "match": "金大鋤|導生宴|海底撈|Sushiro|洋庭坊|新馬辣|早餐屋|沾麵|聚餐|豐 FOOD|Feng Food"
   },
   "cnm2023": {
    "place": "TW:高雄市",
@@ -184,7 +314,7 @@
     "en": "Taichung"
    },
    "kind": "travel",
-   "match": "^20250329_回台大"
+   "match": "^20250329_回台大|大坑|Dakeng|燒肉風間|Kazama|開車去台中"
   },
   "camp": {
    "place": "TW:宜蘭縣",
@@ -337,7 +467,23 @@
     "zh": "龜山",
     "en": "Guishan"
    },
-   "match": "Walking Home|回家"
+   "match": "Walking Home|回家|龜山運動公園|Guishan Sports Park|Guishan District|國立體育大學"
+  },
+  "taoyuan": {
+   "place": "TW:桃園市",
+   "city": {
+    "zh": "桃園",
+    "en": "Taoyuan"
+   },
+   "match": "華亞|Hwaya|平鎮|Pingzhen|內壢|大溪|Daxi|金蘭醬油|Kimlan"
+  },
+  "newtaipei": {
+   "place": "TW:新北市",
+   "city": {
+    "zh": "新北（新莊、樹林、鶯歌、三峽）",
+    "en": "New Taipei (Xinzhuang, Shulin, Yingge, Sanxia)"
+   },
+   "match": "新莊|Xinzhuang|泰山|Taishan|樹林|Shulin|鶯歌|Yingge|三峽|Sanxia|國家檔案館|National Archives|頂福巖|Dingfuyan|老鷹觀景台|Dagushan"
   }
  },
  "playlists": {
@@ -368,6 +514,10 @@
   "PLdTzv0UsPDUlPCPkwOvRBWQkQbjqBsSkV": {
    "zh": "2025",
    "en": "2025"
+  },
+  "PLdTzv0UsPDUkxFvYtWqEfSGCvFmFFSkpV": {
+   "zh": "2026",
+   "en": "2026"
   }
  },
  "videos": {
@@ -1413,7 +1563,14 @@
   "IAJrTlE9IGA": "ntu",
   "SDgPsgNEhiU": "ntu",
   "4bto2uUmUh0": "ntu",
-  "1eALOcaqeSE": "linkou"
+  "1eALOcaqeSE": "linkou",
+  "llTks_ZxVkk": "",
+  "455J6z5CMaw": "",
+  "OmC8hwCHvFM": "",
+  "gIuKUNGeqA0": "",
+  "e8THhqKr7bw": "",
+  "Pb632HDZ6zI": "",
+  "9qSHZbPUwRs": ""
  },
  "dates": {
   "l9L1stz1pfE": "2023-12-03",

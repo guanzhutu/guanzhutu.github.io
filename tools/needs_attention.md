@@ -5,7 +5,7 @@ Written by the nightly GitHub syncs (no Claude usage). Empty sections mean nothi
 <!-- gallery -->
 ## Gallery photos to name (1)
 
-Checked 2026-12-19 UTC.
+Checked 2026-12-27 UTC.
 
 - 仲一 → Zhongyi — auto-translated 2026-12-19; fix it in tools/gallery_titles.json if it reads oddly
 <!-- /gallery -->

@@ -11,9 +11,9 @@ Checked 2026-12-27 UTC.
 <!-- /gallery -->
 
 <!-- travel -->
-## Clips not on the Travel Map (116)
+## Clips not on the Travel Map (117)
 
-Checked 2026-12-27 UTC.
+Checked 2026-12-28 UTC.
 
 - 日常 2014–2019: 20140925_班級影片 1 — https://youtu.be/OPUnT8WrbIs (add to daily_places.json videos)
 - 日常 2014–2019: 20151016_運動會影片 4 — https://youtu.be/l-fUNisFpTY (add to daily_places.json videos)
@@ -44,6 +44,7 @@ Checked 2026-12-27 UTC.
 - 日常 2014–2019: 20151016_運動會影片 4 — https://youtu.be/l-fUNisFpTY (add to daily_places.json videos)
 - 日常 2014–2019: 20160615_運動會影片 1 — https://youtu.be/nDCt4Wx6_kM (add to daily_places.json videos)
 - 日常 2014–2019: 20151016_運動會影片 2 — https://youtu.be/uG47b8OlB_Y (add to daily_places.json videos)
+- 日常 2026: 20260717_高鐵台南站 (THSR Tainan Station) — https://youtu.be/uIlYUMuvo-4 (add to daily_places.json videos)
 - 日常 2026: 20260712_消防隱患 (Fire Hazards) — https://youtu.be/CeX5nTPl2u8 (add to daily_places.json videos)
 - 日常 2026: 20260707_火災遺跡 (Fire Ruins) — https://youtu.be/6GedzhTyXbk (add to daily_places.json videos)
 - 日常 2026: 20260704_珍珠奶茶冰炫風 (Boba Milk Tea McFlurry) — https://youtu.be/_NvgXlpQ4Rk (add to daily_places.json videos)

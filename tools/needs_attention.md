@@ -11,9 +11,9 @@ Checked 2026-12-27 UTC.
 <!-- /gallery -->
 
 <!-- travel -->
-## Clips not on the Travel Map (117)
+## Clips not on the Travel Map (121)
 
-Checked 2026-12-28 UTC.
+Checked 2026-12-29 UTC.
 
 - 日常 2014–2019: 20140925_班級影片 1 — https://youtu.be/OPUnT8WrbIs (add to daily_places.json videos)
 - 日常 2014–2019: 20151016_運動會影片 4 — https://youtu.be/l-fUNisFpTY (add to daily_places.json videos)
@@ -132,4 +132,8 @@ Checked 2026-12-28 UTC.
 - 日常 2026: 20260110_很累 — https://youtu.be/7GInTUDFFKo (add to daily_places.json videos)
 - 日常 2026: 20260110_大跳 [2] — https://youtu.be/k4y8L1K59L4 (add to daily_places.json videos)
 - 日常 2026: 20260110_大跳 [1] — https://youtu.be/rANDCJrp11U (add to daily_places.json videos)
+- 日常 2026: 20260728_馬來貘 (Malayan Tapir) [1] — https://youtu.be/j-8UZ-ZUPMA (add to daily_places.json videos)
+- 日常 2026: 20260809_新埔民生 (Xinpu Minsheng) #Shorts — https://youtu.be/MwXjZs1o5FQ (add to daily_places.json videos)
+- 日常 2026: 20260809_樂善寺孝思堂 (Leshan Temple Xiaosi Hall) #Shorts — https://youtu.be/LXxjR5L9G8o (add to daily_places.json videos)
+- 日常 2026: 20260825_到家了 (Finally Home) #Shorts — https://youtu.be/I5YFS4ZE91I (add to daily_places.json videos)
 <!-- /travel -->

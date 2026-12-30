@@ -11,9 +11,9 @@ Checked 2026-12-27 UTC.
 <!-- /gallery -->
 
 <!-- travel -->
-## Clips not on the Travel Map (121)
+## Clips not on the Travel Map (128)
 
-Checked 2026-12-29 UTC.
+Checked 2026-12-30 UTC.
 
 - 日常 2014–2019: 20140925_班級影片 1 — https://youtu.be/OPUnT8WrbIs (add to daily_places.json videos)
 - 日常 2014–2019: 20151016_運動會影片 4 — https://youtu.be/l-fUNisFpTY (add to daily_places.json videos)
@@ -133,7 +133,14 @@ Checked 2026-12-29 UTC.
 - 日常 2026: 20260110_大跳 [2] — https://youtu.be/k4y8L1K59L4 (add to daily_places.json videos)
 - 日常 2026: 20260110_大跳 [1] — https://youtu.be/rANDCJrp11U (add to daily_places.json videos)
 - 日常 2026: 20260728_馬來貘 (Malayan Tapir) [1] — https://youtu.be/j-8UZ-ZUPMA (add to daily_places.json videos)
+- 日常 2026: 20260728_國王企鵝 (King Penguin) [6] — https://youtu.be/gXXwmfD--g0 (add to daily_places.json videos)
+- 日常 2026: 20260728_國王企鵝 (King Penguin) [11] — https://youtu.be/W9M7ibFZ5Ew (add to daily_places.json videos)
+- 日常 2026: 20260728_亞洲黑熊 (Asian Black Bear) [2] — https://youtu.be/8SzkqtmcG3c (add to daily_places.json videos)
 - 日常 2026: 20260809_新埔民生 (Xinpu Minsheng) #Shorts — https://youtu.be/MwXjZs1o5FQ (add to daily_places.json videos)
 - 日常 2026: 20260809_樂善寺孝思堂 (Leshan Temple Xiaosi Hall) #Shorts — https://youtu.be/LXxjR5L9G8o (add to daily_places.json videos)
+- 日常 2026: 20260811_美光 (Micron) #Shorts — https://youtu.be/dxyAaFo8deA (add to daily_places.json videos)
+- 日常 2026: 20260823_快速熱退火 (Rapid Thermal Annealing) #Shorts — https://youtu.be/qZt_O-Gmy1Q (add to daily_places.json videos)
+- 日常 2026: 20260825_美國偷稅 (Tax Evasion in the US) #Shorts — https://youtu.be/XIEDm7lZ4p8 (add to daily_places.json videos)
 - 日常 2026: 20260825_到家了 (Finally Home) #Shorts — https://youtu.be/I5YFS4ZE91I (add to daily_places.json videos)
+- 日常 2026: 20260829_桃園77藝文町 #Shorts — https://youtu.be/lDF-nCQsEWo (add to daily_places.json videos)
 <!-- /travel -->
